@@ -1,13 +1,43 @@
-# 必备社区插件与自研插件清单
+# 插件与安装说明
 
-## 1. 包内已附带的原创插件（位于 `vault/.obsidian/plugins/` 及 `plugins-standalone/`）
-- **`quick-memo`（桌面 + 手机通用）**：左侧栏随心记工作台入口、极速输入弹窗、跨端按月流读写。
-- **`diary-reminder`（桌面端）**：基于日记/待办/反思/周期状态感知的定时提醒插件。
+想看完整示例，先用 Obsidian 打开项目中的 [vault](../vault/) 文件夹，保留隐藏目录 `.obsidian/`。已有仓库只想加入一项功能，可以从下表进入相应的独立安装指南。先在副本中试用，确认信任代码后再启用第三方插件。
 
-## 2. 需在 Obsidian 社区插件市场自行安装的公共插件
-1. **Dataview**（必须安装，并在插件设置中开启 **Enable JavaScript Queries** 与 **Enable Inline JavaScript Queries**）
-2. **Templater**（模板文件夹指向 `模板`）
-3. **QuickAdd**（快捷键与快速触发菜单，已附带干净 `quickadd/data.json` 示例）
-4. **Calendar**（点击日期直接套用 `模板/日记模板.md` / `模板/周记模板.md`）
-5. **Style Settings**（包内已自带 `obsidian-style-settings`，直接开启即可调节 `青绿墨竹 · Qingci Ink` 参数）
-6. **Advanced URI**（可选，配合手机桌面快捷方式一键打开工作台）
+## 随包提供的插件
+
+| 插件 | 版本 | 清单声明的最低 Obsidian 版本 | 适用设备 | 先试哪个命令 |
+| --- | --- | --- | --- | --- |
+| [HY Calendar](../plugins-standalone/hy-calendar/README.md) | 1.0.0 | 1.7.2 | 桌面、手机 | 检查日历依赖 |
+| [Quick Memo](../plugins-standalone/quick-memo/README.md) | 1.0.0 | 1.4.0 | 桌面、手机 | 打开极速输入弹窗 |
+| [Diary Reminder](../plugins-standalone/diary-reminder/README.md) | 1.0.0 | 1.4.0 | 仅桌面 | 打开今日打卡与反思自检窗口 |
+
+示例库还附带 **Style Settings** 和 **AnuPpuccin** 主题。需要调节青绿墨竹样式时，在「设置 → 第三方插件」启用 Style Settings。日历自身的配色、布局和背景装饰在 HY Calendar 的设置中调整。
+
+## 还需要安装什么
+
+**要看日记、周期统计和文档版随心记的动态页面，请从社区插件市场安装并启用 Dataview。** 打开它的 `Enable JavaScript Queries` 和 `Enable Inline JavaScript Queries`。原生日历、原生随心记工作台和提醒窗口可独立打开。
+
+| 可选插件 | 何时使用 | 需要核对的设置 |
+| --- | --- | --- |
+| QuickAdd | 用 `Ctrl + Alt + M` 打开文档版随心记 | 示例宏「打开随心记工作台」调用 [open_memo_workbench.js](../vault/scripts/open_memo_workbench.js)。迁移时另行合并宏和快捷键 |
+| Templater | 使用个人的扩展模板或自动化 | 模板目录设为 `模板`。为相同文件夹配置自动插入规则前，先检查日记是否已有内容 |
+| Calendar | 希望保留社区版日历的操作方式 | 完全可选。HY Calendar 可自行创建日记、周记、季记和年记 |
+
+## 对齐日记和周记位置
+
+示例库已预设核心插件「日记」的路径。迁移到已有仓库时，请在核心插件中启用「日记」，确认日期格式为 `YYYY-MM-DD`，目录为 `日记/日记`，模板为 `模板/日记模板.md`。已有插件配置请逐项合并，保留原有快捷键和个人偏好。
+
+如果也使用社区插件 Calendar，可将每周起始日设为周一，打开 `Show week number`，再设置以下三项。大写的 `GGGG` 和 `WW` 代表 ISO 周所属年份和周号，跨年时可能与日历年份不同。
+
+| Calendar 设置 | 值 |
+| --- | --- |
+| `Weekly note format` | `GGGG-[W]WW` |
+| `Weekly note folder` | `日记/周记` |
+| `Weekly note template` | `模板/周记模板` |
+
+## 确认安装结果
+
+1. 打开 [示例日记](../vault/日记/日记/2026-12-08.md) 的阅读视图，检查待办清单和三段日程。若只看到代码，先检查 Dataview 的两个开关和 `scripts/` 所在层级。
+2. 在命令面板运行「检查日历依赖」，再打开日历，定位到 2026 年 12 月。点 12 月 8 日所在行的周号可以前往 [示例周记](../vault/日记/周记/2026-W50.md)。
+3. 启用 Quick Memo 后，在 12 月 8 日的摘要中点「查看随心记」，检查当天的记录。点「清除日期」恢复原来的筛选。
+
+[返回项目说明](../README.md)
