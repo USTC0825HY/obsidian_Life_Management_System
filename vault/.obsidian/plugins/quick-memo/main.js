@@ -332,6 +332,7 @@ class QuickMemoView extends ItemView {
 
   async renderWorkbench(focusComposer = false) {
     if (!this.mountHost) return;
+    this.workbench = null;
     try {
       const { memoApi, renderSrc } = await this.plugin.loadWorkbenchScripts();
       this.mountHost.empty();
@@ -339,7 +340,8 @@ class QuickMemoView extends ItemView {
         app: this.app,
         container: this.mountHost
       };
-      await new Function("dv", "input", "memoApi", renderSrc)(dvShim, {}, memoApi);
+      const input = { onWorkbenchReady: controls => { this.workbench = controls; } };
+      await new Function("dv", "input", "memoApi", renderSrc)(dvShim, input, memoApi);
       if (focusComposer) {
         this.focusComposerInput();
       }
@@ -352,6 +354,13 @@ class QuickMemoView extends ItemView {
     }
   }
 
+  canChangeDate() {
+    if (!this.workbench?.canChangeDate()) return false;
+    const active = this.contentEl?.ownerDocument?.activeElement;
+    return !(active && this.mountHost?.contains(active) &&
+      (active.isContentEditable || ["TEXTAREA", "INPUT", "SELECT"].includes(active.tagName)));
+  }
+
   focusComposerInput() {
     const ta = this.mountHost?.querySelector("textarea.dm-composer-input, textarea.dm-textarea");
     if (ta && typeof ta.focus === "function") {
@@ -360,6 +369,7 @@ class QuickMemoView extends ItemView {
   }
 
   async onClose() {
+    this.workbench = null;
     if (this.reloadTimer) {
       clearTimeout(this.reloadTimer);
       this.reloadTimer = null;
@@ -575,6 +585,22 @@ class QuickMemoPlugin extends Plugin {
     if (this.settings.focusInputOnOpen !== false && leaf.view instanceof QuickMemoView) {
       leaf.view.focusComposerInput();
     }
+    return leaf;
+  }
+
+  async openWorkbenchForDate(date) {
+    const { workspace } = this.app;
+    const leaves = workspace.getLeavesOfType(VIEW_TYPE_QUICK_MEMO);
+    // Never take over an active capture, a draft, an editor or an assembly in progress.
+    let leaf = leaves.find(item => item.view?.canChangeDate?.());
+    if (!leaf) {
+      leaf = workspace.getLeaf("tab");
+      await leaf.setViewState({ type: VIEW_TYPE_QUICK_MEMO, active: true });
+    }
+    const controls = leaf.view?.workbench;
+    if (!controls) throw new Error("请确认随心记插件与工作台脚本均已更新。");
+    controls.showDate(date);
+    await workspace.revealLeaf(leaf);
     return leaf;
   }
 

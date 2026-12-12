@@ -294,7 +294,7 @@ function renderTagManagerPanel(host, configApi, stateObj, opts = {}) {
     const addHashRow = createEl(box, "div", "", "diary-tag-mgr-add-row");
     const hashIn = createEl(addHashRow, "input", "", "diary-sched-input");
     hashIn.type = "text";
-    hashIn.placeholder = "输入新 #标签 名，例如：实验灵感 / 芯片选型…";
+    hashIn.placeholder = "输入新 #标签 名，例如：阅读灵感 / 选书清单…";
     const doAddHash = async () => {
       const val = hashIn.value.trim();
       if (!val) return;

@@ -309,9 +309,9 @@ const memoApi = new Function("app", dataSrc)(seedApp.app);
 
 // 3a. smartNormalizeInput (长链接AI recorder card + r.qq.com URL pairing)
 const norm1 = memoApi.smartNormalizeInput(
-  "示例条目 卡死与噪声问题排查评审纪要\nhttps://example.com/voicerecorder?share_token=abc123"
+  "读书会讨论纪要\nhttps://example.com/voicerecorder?demo=one"
 );
-assert.equal(norm1, "[示例条目 卡死与噪声问题排查评审纪要](https://example.com/voicerecorder?share_token=abc123)");
+assert.equal(norm1, "[读书会讨论纪要](https://example.com/voicerecorder?demo=one)");
 
 const norm2 = memoApi.smartNormalizeInput("第一行灵感\nhttps://example.com/a\n第二行补充");
 assert.ok(norm2.includes("https://example.com/a"), "Non-paired multi-line should remain intact");
@@ -327,7 +327,7 @@ assert.equal(m1.status, "inbox");
 assert.deepEqual(m1.tags, ["工作", "灵感"]);
 
 const m2 = await memoApi.addMemo({
-  content: "示例条目 录音纪要\nhttps://example.com/voicerecorder?share_token=xyz",
+  content: "示例条目 录音纪要\nhttps://example.com/voicerecorder?demo=two",
   tags: ["工作"],
   now: new Date(2026, 11, 8, 10, 5, 0)
 });
@@ -337,7 +337,7 @@ let all = await memoApi.listMemos();
 assert.equal(all.length, 2);
 
 // 3c. appendThread transitions inbox -> growing
-await memoApi.appendThread(m1, "在 专题 调试里先把鉴相器输出接出来看频谱。", new Date(2026, 11, 8, 11, 0, 0));
+await memoApi.appendThread(m1, "在周会前先检查投影仪能否显示文稿。", new Date(2026, 11, 8, 11, 0, 0));
 all = await memoApi.listMemos();
 const m1AfterThread = all.find(x => x.id === m1.id);
 assert.equal(m1AfterThread.status, "growing");
@@ -366,7 +366,7 @@ assert.ok(promotedFile.path.startsWith("02_成长与创作/05_永久笔记/"));
 const promotedContent = seedApp.files.get(promotedFile.path);
 assert.ok(promotedContent.includes("最小实验消模糊原则"));
 assert.ok(promotedContent.includes("2026-12-08 09:15"));
-assert.ok(promotedContent.includes("在 专题 调试里"));
+assert.ok(promotedContent.includes("在周会前"));
 all = await memoApi.listMemos();
 const m1Promoted = all.find(x => x.id === m1.id);
 assert.equal(m1Promoted.status, "archived");

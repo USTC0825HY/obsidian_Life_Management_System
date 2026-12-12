@@ -895,7 +895,7 @@ return (async () => {
       const r2 = el(form, "div", "", "diary-tag-mgr-add-row");
       const descIn = el(r2, "input", "", "diary-sched-input");
       descIn.type = "text";
-      descIn.placeholder = "卡片简介（如：记录每日实验现象与波形结论）";
+      descIn.placeholder = "卡片简介（如：记录每次讨论的要点和结论）";
       descIn.value = modUi.description;
       descIn.addEventListener("input", () => { modUi.description = descIn.value; });
 

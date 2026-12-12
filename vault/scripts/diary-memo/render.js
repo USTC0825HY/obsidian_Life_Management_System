@@ -21,6 +21,8 @@ return (async () => {
       manageTagsOpen: false,
       filterStatus: "unarchived", // unarchived | all | inbox | growing | archived
       filterPeriod: "all", // all | daily | weekly | monthly | quarterly | yearly
+      filterDate: "",
+      previousFilters: null,
       filterTag: "",
       searchQuery: "",
       assembleMode: false,
@@ -47,6 +49,29 @@ return (async () => {
     });
   }
   const ui = uiStore.get(mount);
+
+  // A calendar deep link changes the list only. Drafts and capture timestamps stay intact.
+  function selectDate(date) {
+    const parsed = new Date(date + "T00:00:00Z");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(parsed.getTime()) ||
+        parsed.toISOString().slice(0, 10) !== date) return false;
+    if (!ui.filterDate) {
+      const { filterPeriod, filterStatus, filterTag, searchQuery } = ui;
+      ui.previousFilters = { filterPeriod, filterStatus, filterTag, searchQuery };
+    }
+    Object.assign(ui, {
+      filterDate: date, filterPeriod: "daily", filterStatus: "all", filterTag: "", searchQuery: ""
+    });
+    return true;
+  }
+
+  function clearDate() {
+    if (ui.previousFilters) Object.assign(ui, ui.previousFilters);
+    ui.previousFilters = null;
+    ui.filterDate = "";
+  }
+
+  if (input?.date) selectDate(input.date);
 
   const root = create(mount, "section", "", "dm-workbench");
   const toastEl = create(root, "p", "", "dm-toast");
@@ -120,7 +145,7 @@ return (async () => {
 
   function filteredMemos() {
     const q = ui.searchQuery.trim().toLowerCase();
-    const pRange = ui.filterPeriod && ui.filterPeriod !== "all" ? memoApi.periodRange(ui.filterPeriod) : null;
+    const pRange = ui.filterPeriod && ui.filterPeriod !== "all" ? memoApi.periodRange(ui.filterPeriod, ui.filterDate || "") : null;
     return memos.filter(m => {
       if (pRange?.start && pRange?.end && (m.date < pRange.start || m.date > pRange.end)) return false;
       if (ui.filterStatus === "unarchived" && m.status === "archived") return false;
@@ -137,12 +162,16 @@ return (async () => {
   function renderPeriodStrip(parent) {
     if (!memoApi.summarizeAllPeriods) return;
     const summary = memoApi.summarizeAllPeriods(memos);
+    if (ui.filterDate) {
+      const range = memoApi.periodRange("daily", ui.filterDate);
+      summary.daily = { ...range, ...memoApi.summarizeMemos(memos, range), label: ui.filterDate };
+    }
     const bar = create(parent, "div", "", "dm-period-strip");
     const pills = create(bar, "div", "", "dm-period-pills");
 
     const specs = [
       ["all", `全部 ${memos.length}`, null],
-      ["daily", `今日 ${summary.daily.total}`, summary.daily],
+      ["daily", (ui.filterDate || "今日") + " " + summary.daily.total, summary.daily],
       ["weekly", `本周 ${summary.weekly.total}`, summary.weekly],
       ["monthly", `本月 ${summary.monthly.total}`, summary.monthly],
       ["quarterly", `本季 ${summary.quarterly.total}`, summary.quarterly],
@@ -154,9 +183,19 @@ return (async () => {
       b.type = "button";
       if (st) b.title = `${st.label}：闪念 ${st.inbox} · 延伸 ${st.growing} · 归档 ${st.archived} · 追记 ${st.threadsCount}`;
       b.addEventListener("click", () => {
-        ui.filterPeriod = ui.filterPeriod === key ? "all" : key;
+        if (ui.filterDate) {
+          clearDate();
+          if (key !== "daily") ui.filterPeriod = key;
+        } else {
+          ui.filterPeriod = ui.filterPeriod === key ? "all" : key;
+        }
         draw();
       });
+    }
+    if (ui.filterDate) {
+      const clear = create(pills, "button", "清除日期 ×", "dm-period-chip dm-clear-date");
+      clear.type = "button";
+      clear.addEventListener("click", () => { clearDate(); draw(); });
     }
 
     const activeKind = ui.filterPeriod && ui.filterPeriod !== "all" ? ui.filterPeriod : "weekly";
@@ -172,7 +211,7 @@ return (async () => {
     const openDiaryBtn = create(
       meta,
       "button",
-      activeKind === "daily" ? "打开今日日记 ↗" : activeKind === "weekly" ? "打开本周周记 ↗" : activeKind === "monthly" ? "打开本月月记 ↗" : activeKind === "quarterly" ? "打开本季季记 ↗" : "打开今年年记 ↗",
+      ui.filterDate ? "打开当日日记 ↗" : activeKind === "daily" ? "打开今日日记 ↗" : activeKind === "weekly" ? "打开本周周记 ↗" : activeKind === "monthly" ? "打开本月月记 ↗" : activeKind === "quarterly" ? "打开本季季记 ↗" : "打开今年年记 ↗",
       "dm-period-link-btn"
     );
     openDiaryBtn.type = "button";
@@ -197,7 +236,7 @@ return (async () => {
     const form = create(parent, "form", "", "dm-composer");
     const head = create(form, "div", "", "dm-composer-head");
     create(head, "span", "随心捕捉 · 点开即写", "dm-composer-title");
-    create(head, "span", "像文件传输助手一样随时记下灵感、金句、摘录或录音笔链接（Ctrl+Enter 发送）", "dm-composer-sub");
+    create(head, "span", ui.filterDate ? "正在查看 " + ui.filterDate + " 的随心记，新记录仍写入今天。" : "像文件传输助手一样随时记下灵感、金句、摘录或录音笔链接（Ctrl+Enter 发送）", "dm-composer-sub");
 
     const textarea = create(form, "textarea", "", "dm-composer-input");
     textarea.rows = 3;
@@ -327,12 +366,13 @@ return (async () => {
     const bar = create(parent, "div", "", "dm-filter-bar");
 
     const top = create(bar, "div", "", "dm-filter-top");
+    const scope = ui.filterDate ? memos.filter(m => m.date === ui.filterDate) : memos;
     const counts = {
-      unarchived: memos.filter(m => m.status !== "archived").length,
-      all: memos.length,
-      inbox: memos.filter(m => m.status === "inbox").length,
-      growing: memos.filter(m => m.status === "growing").length,
-      archived: memos.filter(m => m.status === "archived").length
+      unarchived: scope.filter(m => m.status !== "archived").length,
+      all: scope.length,
+      inbox: scope.filter(m => m.status === "inbox").length,
+      growing: scope.filter(m => m.status === "growing").length,
+      archived: scope.filter(m => m.status === "archived").length
     };
 
     const tabs = create(top, "div", "", "dm-tabs");
@@ -375,7 +415,7 @@ return (async () => {
     });
 
     // Dynamic tag filter strip
-    const usedTags = memoApi.normalizeTags(memos.flatMap(m => m.tags));
+    const usedTags = memoApi.normalizeTags(scope.flatMap(m => m.tags));
     if (usedTags.length) {
       const tagStrip = create(bar, "div", "", "dm-filter-tags");
       const allTagBtn = create(tagStrip, "button", "全部标签", `dm-mini-chip${!ui.filterTag ? " is-active" : ""}`);
@@ -887,7 +927,7 @@ return (async () => {
     cardsHost.replaceChildren();
     const list = filteredMemos();
     if (!list.length) {
-      create(cardsHost, "div", memos.length ? "当前筛选条件下暂无随心记。" : "还没有随心记，在上方输入框写下今天的第一条想法吧！", "dm-empty");
+      create(cardsHost, "div", ui.filterDate ? ui.filterDate + " 没有符合筛选条件的随心记。" : memos.length ? "当前筛选条件下暂无随心记。" : "还没有随心记，在上方输入框写下今天的第一条想法吧！", "dm-empty");
       return;
     }
 
@@ -1105,4 +1145,13 @@ return (async () => {
   }
 
   await reload();
+  // The native plugin can switch a clean view without touching an editor or reloading the vault.
+  input?.onWorkbenchReady?.({
+    canChangeDate: () => !busy && !ui.draftText && !ui.draftTags.length && !ui.customTagOpen &&
+      !ui.customTagDraft && !ui.activePanel && !ui.editingThread && !ui.manageTagsOpen && !ui.assembleMode,
+    showDate(date) {
+      if (!selectDate(date)) throw new Error("无效的随心记日期。");
+      draw();
+    }
+  });
 })();

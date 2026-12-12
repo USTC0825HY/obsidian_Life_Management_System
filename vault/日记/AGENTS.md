@@ -6,4 +6,5 @@
 4. **Live Preview 防跳动**：保持 `.obsidian/plugins/dataview/data.json` 中的 `refreshEnabled: false`，避免输入停顿触发全局重绘跳转；看板通过原地局部刷新与 `↻` 手动同步源码按钮更新。
 5. **双端独立排版**：手机端字号在 `.obsidian/snippets/qingci-ink.css` 中通过 `body.is-phone` 与 Style Settings 滑块（默认 `16px`）独立控制，不与桌面端 `appearance.json` 冲突。
 6. **QuickAdd 约定**：宏脚本须采用 `module.exports = async (params) => { ... };`。
-7. **测试验收**：修改模板、样式或脚本后，运行 `node scripts/_verify/verify_memo_v1.mjs` 与 `node scripts/_verify/verify_v25.mjs` 确认无回归。
+7. **日历**：沿用共享引擎解析四态任务、日程、反思及随心记。仅在内存中缓存摘要，缺页默认先确认。
+8. **测试验收**：修改模板、样式或脚本后，运行 `node scripts/_verify/verify_memo_v1.mjs`、`node scripts/_verify/verify_v25.mjs` 和 `node scripts/_verify/verify_calendar_v1.mjs` 确认无回归。

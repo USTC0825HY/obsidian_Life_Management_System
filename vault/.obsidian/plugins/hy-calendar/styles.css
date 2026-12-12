@@ -1,0 +1,225 @@
+/* HY Calendar · palettes live on the calendar element, including floating previews. */
+.hy-cal-root {
+  --hy-cal-bg:var(--qi-paper,#eef6f0);
+  --hy-cal-surface:var(--qi-panel,#f7fbf8);
+  --hy-cal-text:var(--qi-ink,#234237);
+  --hy-cal-muted:var(--qi-muted,#48675b);
+  --hy-cal-accent:var(--qi-accent,#2f6954);
+  --hy-cal-accent-hover:var(--qi-accent-hover,#245440);
+  --hy-cal-on-accent:var(--qi-on-accent,#fff);
+  --hy-cal-border:var(--qi-border,#d3e4d9);
+  --hy-cal-done:var(--qi-success,#386a50);
+  --hy-cal-partial:var(--qi-warning,#805c2c);
+  --hy-cal-pending:#577669;
+  --hy-cal-future:#356682;
+  --hy-cal-memo:#815ba3;
+  --hy-cal-today:var(--hy-cal-accent);
+  --hy-cal-selected:color-mix(in srgb,var(--hy-cal-accent) 15%,var(--hy-cal-surface));
+  --hy-cal-reflection:var(--hy-cal-accent);
+  --hy-cal-decoration:var(--hy-cal-bamboo,none);
+  --hy-cal-shadow:0 4px 16px rgb(18 57 37 / 5%);
+  --hy-cal-small:12px;
+  --hy-cal-gap:12px;
+  --hy-cal-radius:13px;
+  font:14px/1.5 var(--font-interface);
+  font-variant-numeric:tabular-nums;
+  color:var(--hy-cal-text);
+}
+.hy-cal-root[data-theme="obsidian"] {
+  --hy-cal-bg:var(--background-secondary);
+  --hy-cal-surface:var(--background-primary);
+  --hy-cal-text:var(--text-normal);
+  --hy-cal-muted:var(--text-muted);
+  --hy-cal-border:var(--background-modifier-border);
+  --hy-cal-accent:var(--interactive-accent);
+  --hy-cal-accent-hover:var(--interactive-accent-hover);
+  --hy-cal-on-accent:var(--text-on-accent);
+  --hy-cal-done:var(--color-green,#458a61);
+  --hy-cal-partial:var(--color-orange,#ba7c21);
+  --hy-cal-pending:var(--text-muted);
+  --hy-cal-future:var(--color-blue,#497cb6);
+  --hy-cal-memo:var(--color-purple,#ae7bd5);
+}
+.theme-dark .hy-cal-root[data-theme="qingci"][data-mode="auto"],
+.hy-cal-root[data-mode="dark"] {
+  --hy-cal-bg:#152721;
+  --hy-cal-surface:#1e352d;
+  --hy-cal-text:#e3f2e7;
+  --hy-cal-muted:#afcbbd;
+  --hy-cal-accent:#91d5b2;
+  --hy-cal-accent-hover:#b0e6c9;
+  --hy-cal-on-accent:#0b2c21;
+  --hy-cal-border:#365747;
+  --hy-cal-done:#84dbab;
+  --hy-cal-partial:#edbc78;
+  --hy-cal-pending:#adcabe;
+  --hy-cal-future:#91c7ec;
+  --hy-cal-memo:#d8afea;
+}
+.hy-cal-root[data-theme="obsidian"][data-mode="dark"] {
+  --hy-cal-bg:#1d1e21;--hy-cal-surface:#27282d;--hy-cal-text:#f0f0f2;
+  --hy-cal-muted:#c1c2c8;--hy-cal-border:#43444c;
+  --hy-cal-accent:var(--interactive-accent);--hy-cal-accent-hover:var(--interactive-accent-hover);
+  --hy-cal-on-accent:var(--text-on-accent);
+}
+.hy-cal-root[data-mode="light"][data-theme="obsidian"] {
+  --hy-cal-bg:#f4f4f5;--hy-cal-surface:#fff;--hy-cal-text:#212227;
+  --hy-cal-muted:#62646b;--hy-cal-border:#d9d9de;--hy-cal-pending:#696e77;
+}
+.hy-cal-root[data-mode="light"][data-theme="qingci"] {
+  --hy-cal-bg:#eef6f0;--hy-cal-surface:#f7fbf8;--hy-cal-text:#234237;--hy-cal-muted:#48675b;
+  --hy-cal-border:#d3e4d9;--hy-cal-accent:#2f6954;--hy-cal-accent-hover:#245440;
+  --hy-cal-on-accent:white;--hy-cal-done:#386a50;--hy-cal-partial:#805c2c;
+}
+.hy-cal-root[data-decoration="none"] {--hy-cal-decoration:none}
+.hy-cal-root[data-shadow="false"] {--hy-cal-shadow:none}
+.workspace-leaf-content[data-type="hy-calendar"] > .view-content {padding:0;overflow:hidden}
+.hy-cal-root.hy-cal-view {
+  container:hy-calendar / inline-size;
+  position:relative;
+  width:100%;height:100%;min-width:0;
+  background:var(--hy-cal-bg);overflow:auto;
+  overscroll-behavior:contain;
+}
+.hy-cal-root *, .hy-cal-dialog * {box-sizing:border-box}
+.hy-cal-root :is(button,button:not(.clickable-icon)) {
+  min-width:0;min-height:0;height:auto;white-space:normal;
+  font:inherit;line-height:1.35;letter-spacing:inherit;
+  color:inherit;background:none;box-shadow:none;
+  padding:0;border:none;border-radius:7px;cursor:pointer;
+  transition:background-color 130ms ease;
+}
+.hy-cal-root button:focus-visible {outline:2px solid var(--hy-cal-accent);outline-offset:-2px}
+.hy-cal-root button:not(.hy-cal-primary):hover {background:var(--hy-cal-selected);color:var(--hy-cal-text)}
+.hy-cal-root[data-motion="reduce"] * {transition:none!important}
+@media (prefers-reduced-motion:reduce) {.hy-cal-root * {transition:none!important}}
+.hy-cal-root [hidden] {display:none!important}
+.hy-cal-layout {
+  display:grid;grid-template-columns:minmax(0,1fr);
+  align-items:start;gap:var(--hy-cal-gap);
+  max-width:1180px;padding:var(--hy-cal-gap);margin:0 auto;
+}
+.hy-cal-main,.hy-cal-side {min-width:0;display:grid;gap:var(--hy-cal-gap);grid-template-columns:minmax(0,1fr)}
+.hy-cal-bar,.hy-cal-monthbar,.hy-cal-tools,.hy-cal-actions,.hy-cal-line,.hy-cal-heading,.hy-cal-legend,.hy-cal-counts {
+  display:flex;align-items:center;justify-content:space-between;gap:5px;
+}
+.hy-cal-stamp,.hy-cal-chevron {display:flex;align-items:center;color:var(--hy-cal-accent)}
+.hy-cal-root svg {width:17px;height:17px;stroke-width:1.8;flex-shrink:0}
+.hy-cal-brand {font-size:1.06em;letter-spacing:.015em;margin-right:auto;color:var(--hy-cal-text)}
+.hy-cal-root button.hy-cal-icon {width:30px;height:30px;color:var(--hy-cal-accent);display:grid;place-items:center}
+.hy-cal-sheet,.hy-cal-day,.hy-cal-review {
+  min-width:0;position:relative;
+  border-radius:var(--hy-cal-radius);
+  background:var(--hy-cal-surface);
+  border:1px solid var(--hy-cal-border);
+  box-shadow:var(--hy-cal-shadow);
+  padding:var(--hy-cal-gap);
+}
+.hy-cal-sheet {isolation:isolate;overflow:hidden}
+.hy-cal-sheet::before {
+  content:"";position:absolute;pointer-events:none;z-index:-1;
+  bottom:0;right:0;width:42%;height:65%;opacity:.105;
+  background:var(--hy-cal-decoration) no-repeat bottom right / contain;
+}
+.hy-cal-root button.hy-cal-month {font-weight:650;font-size:1.22em;padding:4px 10px;color:var(--hy-cal-text)}
+.hy-cal-tools {justify-content:center;margin:7px auto 12px;gap:8px}
+.hy-cal-root button.hy-cal-tool {
+  color:var(--hy-cal-accent);padding:4px 12px;font-size:var(--hy-cal-small);
+  border:1px solid var(--hy-cal-border);border-radius:20px;
+}
+.hy-cal-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch;gap:3px 1px}
+.hy-cal-grid[data-week="true"] {grid-template-columns:minmax(0,.8fr) repeat(7,minmax(0,1fr))}
+.hy-cal-weekday,.hy-cal-grid span.hy-cal-week {text-align:center;font-size:var(--hy-cal-small);color:var(--hy-cal-muted);padding:3px 0 5px}
+.hy-cal-root button.hy-cal-week {font-size:var(--hy-cal-small);color:var(--hy-cal-muted);font-weight:400}
+.hy-cal-root button.hy-cal-cell {
+  display:flex;flex-direction:column;gap:1px;align-items:center;justify-content:center;
+  min-height:36px;border:1.5px solid transparent;position:relative;
+}
+.hy-cal-cell.is-outside {opacity:.53}
+.hy-cal-root .hy-cal-cell[aria-current="date"] {border-color:var(--hy-cal-today);font-weight:700}
+.hy-cal-root .hy-cal-cell[aria-pressed="true"] {background:var(--hy-cal-selected);font-weight:700;color:var(--hy-cal-text)}
+.hy-cal-flags {display:flex;justify-content:center;align-items:center;gap:1px;line-height:1;font-size:10px;min-height:10px}
+.hy-cal-done {color:var(--hy-cal-done)}
+.hy-cal-partial,.hy-cal-error,.hy-cal-warning {color:var(--hy-cal-partial)}
+.hy-cal-pending,.hy-cal-recorded,.hy-cal-skipped {color:var(--hy-cal-pending)}
+.hy-cal-future {color:var(--hy-cal-future)}
+.hy-cal-reflection {color:var(--hy-cal-reflection)}
+.hy-cal-memo {color:var(--hy-cal-memo)}
+.hy-cal-flags .hy-cal-memo {font-size:14px;line-height:10px}
+.hy-cal-legend {
+  gap:5px 10px;flex-wrap:wrap;justify-content:center;
+  border-top:1px solid var(--hy-cal-border);
+  margin-top:10px;padding-top:9px;font-size:var(--hy-cal-small);
+}
+.hy-cal-periods {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.hy-cal-root button.hy-cal-period {padding:7px 0;font-weight:550;background:var(--hy-cal-surface);border:1px solid var(--hy-cal-border);color:var(--hy-cal-accent)}
+.hy-cal-root button.hy-cal-disclosure {display:flex;align-items:center;justify-content:space-between;width:100%;font-size:1.035em;font-weight:650;text-align:left;padding:3px 0}
+.hy-cal-line {margin:6px 0}
+.hy-cal-progress-text {margin:14px 0 6px}
+.hy-cal-progress-text .hy-cal-value {font-weight:600;color:var(--hy-cal-accent)}
+.hy-cal-label,.hy-cal-muted,.hy-cal-kicker,.hy-cal-subline,.hy-cal-status {color:var(--hy-cal-muted);font-size:var(--hy-cal-small)}
+.hy-cal-track {height:6px;overflow:hidden;background:var(--hy-cal-border);border-radius:20px}
+.hy-cal-fill {display:block;height:100%;background:var(--hy-cal-accent);border-radius:20px}
+.hy-cal-counts {flex-wrap:wrap;margin:7px 0 10px;font-size:var(--hy-cal-small)}
+.hy-cal-metrics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:11px 0 4px;gap:6px}
+.hy-cal-metric {
+  display:flex;align-items:flex-start;flex-direction:column;gap:2px;
+  overflow-wrap:anywhere;min-width:0;padding:8px;border-radius:8px;
+  background:color-mix(in srgb,var(--hy-cal-bg) 78%,var(--hy-cal-border));
+}
+.hy-cal-figure {font-weight:550;font-size:.94em;line-height:1.48}
+.hy-cal-root button.hy-cal-module-link {color:var(--hy-cal-accent);font-size:var(--hy-cal-small);text-align:left}
+.hy-cal-subline,.hy-cal-muted {margin-top:8px}
+.hy-cal-plan {margin:10px 0;padding:7px 0;border-block:1px solid var(--hy-cal-border)}
+.hy-cal-root .hy-cal-plan button.hy-cal-disclosure {font-size:.93em;color:var(--hy-cal-accent);font-weight:500}
+.hy-cal-subtitle {display:block;margin-top:7px}
+.hy-cal-entry {font-size:.95em;white-space:pre-wrap;overflow-wrap:anywhere;margin:3px 0}
+.hy-cal-actions {gap:7px}
+.hy-cal-root button:is(.hy-cal-primary,.hy-cal-secondary) {
+  flex:1 1 auto;border:1px solid var(--hy-cal-border);padding:8px 3px;font-size:.94em;font-weight:550;
+}
+.hy-cal-root button.hy-cal-primary {background:var(--hy-cal-accent);color:var(--hy-cal-on-accent);border-color:transparent}
+.hy-cal-root button.hy-cal-primary:hover {background:var(--hy-cal-accent-hover)}
+.hy-cal-root button.hy-cal-secondary {color:var(--hy-cal-accent)}
+.hy-cal-root button.hy-cal-text-btn {margin-top:6px;width:100%;font-size:var(--hy-cal-small);color:var(--hy-cal-muted);padding:4px}
+.hy-cal-root.hy-cal-popover {
+  position:fixed;z-index:var(--layer-popover,40);pointer-events:none;width:min(240px,92vw);
+  padding:13px;border-radius:12px;border:1px solid var(--hy-cal-border);
+  box-shadow:0 6px 25px #0002;background:var(--hy-cal-bg);
+}
+.hy-cal-popover .hy-cal-line {font-size:.93em}
+.hy-cal-warning,.hy-cal-status {font-size:var(--hy-cal-small);overflow-wrap:anywhere}
+.hy-cal-status:empty {display:none}
+.hy-cal-dialog code {white-space:normal;overflow-wrap:anywhere}
+.hy-cal-dialog > button {display:block;white-space:normal;width:100%;height:auto;padding:10px;margin-top:6px}
+.hy-cal-year,.hy-cal-months {display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:9px}
+.hy-cal-year {grid-template-columns:1fr 2fr 1fr}
+.hy-cal-year input {min-width:0;text-align:center}
+.hy-cal-dialog :is(.hy-cal-months,.hy-cal-year) > button {width:100%}
+@container hy-calendar (min-width:720px) {
+  .hy-cal-layout {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);padding:24px;gap:20px}
+  .hy-cal-root button.hy-cal-cell {min-height:clamp(51px,6.5cqw,76px);font-size:1.12em}
+  .hy-cal-layout .hy-cal-grid {gap:6px}
+  .hy-cal-bar {padding-bottom:4px}
+  .hy-cal-main {position:sticky;top:16px}
+  .hy-cal-layout .hy-cal-sheet,.hy-cal-layout .hy-cal-day,.hy-cal-layout .hy-cal-review {padding:18px}
+  .hy-cal-main .hy-cal-tool,.hy-cal-root .hy-cal-period {padding-block:9px}
+}
+.hy-cal-root[data-density="compact"] {--hy-cal-gap:7px}
+.hy-cal-root[data-density="compact"] button.hy-cal-cell {min-height:31px}
+.hy-cal-root[data-density="compact"] .hy-cal-legend {display:none}
+@container hy-calendar (max-width:319px) {
+  .hy-cal-layout {--hy-cal-gap:7px}
+  .hy-cal-legend {display:none}
+  .hy-cal-flags {font-size:9px;gap:0}
+  .hy-cal-layout .hy-cal-period {font-size:12px}
+  .hy-cal-root button.hy-cal-tool {padding:4px 7px}
+}
+@container hy-calendar (max-width:279px) {
+  .hy-cal-layout .hy-cal-grid {grid-template-columns:repeat(7,minmax(0,1fr))}
+  .hy-cal-layout .hy-cal-week {display:none}
+  .hy-cal-metrics {grid-template-columns:minmax(0,1fr)}
+  .hy-cal-actions {flex-wrap:wrap}
+  .hy-cal-root button.hy-cal-cell {font-size:12px}
+  .hy-cal-counts {justify-content:flex-start}
+}

@@ -1,0 +1,33 @@
+{
+  "general": {
+    "desktopPosition": "right",
+    "mobilePosition": "tab",
+    "ribbon": true,
+    "openAtStartup": true
+  },
+  "appearance": {
+    "theme": "qingci",
+    "colorMode": "auto",
+    "decoration": "bamboo",
+    "density": "auto",
+    "showShadow": true,
+    "reduceMotion": "auto"
+  },
+  "display": {
+    "showWeekNumbers": true,
+    "showAdjacent": true,
+    "showTasks": true,
+    "showReflection": true,
+    "showMemo": true,
+    "showFuturePlans": true,
+    "showMonthSummary": true
+  },
+  "interaction": {
+    "followActiveDiary": true,
+    "hoverPreview": true,
+    "hoverDelay": 300,
+    "phonePreview": true,
+    "confirmBeforeCreate": true,
+    "collapsePlanDetails": true
+  }
+}

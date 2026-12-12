@@ -644,6 +644,7 @@ return {
   markFromStatus,
   nextStatus,
   sourceForPath,
+  parse,
   sources,
   list,
   onDate,

@@ -202,16 +202,16 @@ assert.ok(cfgApi, "sharedConfig API must load cleanly");
 
 await cfgApi.addSubtype("life", "obsidian开发");
 await cfgApi.renameSubtype("life", "obsidian开发", "Obsidian深度开发");
-await cfgApi.upsertDomain({ label: "工作测试", tone: "work", subtypes: ["采样分析", "板卡调试"] });
-await cfgApi.addMemoPresetTag("芯片调试");
-await cfgApi.renameMemoPresetTag("芯片调试", "电路调试");
-await cfgApi.removeMemoPresetTag("电路调试");
+await cfgApi.upsertDomain({ label: "工作测试", tone: "work", subtypes: ["整理资料", "会议准备"] });
+await cfgApi.addMemoPresetTag("准备周会");
+await cfgApi.renameMemoPresetTag("准备周会", "准备例会");
+await cfgApi.removeMemoPresetTag("准备例会");
 await cfgApi.addMemoPresetTag("系统架构");
 
 const savedJson = JSON.parse(memFiles.get("日记/配置/diary-config.json").content);
 assert.ok(savedJson.taskDomains.some(d => d.id === "life" && d.subtypes.includes("Obsidian深度开发")), "Subtype rename must persist");
-assert.ok(savedJson.taskDomains.some(d => d.label === "工作测试" && d.subtypes.includes("采样分析")), "New domain must persist");
-assert.ok(savedJson.memoPresetTags.includes("系统架构") && !savedJson.memoPresetTags.includes("电路调试"), "Memo tag CRUD must persist");
+assert.ok(savedJson.taskDomains.some(d => d.label === "工作测试" && d.subtypes.includes("整理资料")), "New domain must persist");
+assert.ok(savedJson.memoPresetTags.includes("系统架构") && !savedJson.memoPresetTags.includes("准备例会"), "Memo tag CRUD must persist");
 console.log("OK Persistent Tag & Category CRUD saved to 日记/配置/diary-config.json.");
 
 // 4. Multi-Tag Insertion & Parsing across Todos, Schedule, Period Goals & Reminder
@@ -315,7 +315,7 @@ console.log("OK Multi-tag Todo, Schedule, Period Goal & Reminder stripping verif
 
 // 5. Extensible Custom Diary Modules Verification
 await cfgApi.upsertCustomModule({
-  name: "实验室巡检",
+  name: "办公室巡检",
   tone: "work",
   badge: "工程",
   schemaType: "table",
@@ -328,14 +328,14 @@ await cfgApi.upsertCustomModule({
   schemaType: "checklist"
 });
 await planApi.ensureSharedConfig();
-assert.ok(planApi.customModuleDef("实验室巡检") && planApi.modules[planApi.customModuleDef("实验室巡检").id] === "实验室巡检");
+assert.ok(planApi.customModuleDef("办公室巡检") && planApi.modules[planApi.customModuleDef("办公室巡检").id] === "办公室巡检");
 
-const labId = planApi.customModuleDef("实验室巡检").id;
+const officeId = planApi.customModuleDef("办公室巡检").id;
 const habitId = planApi.customModuleDef("作息打卡").id;
-await planApi.addCustomModuleEntry(targetDate, labId, ["稳频激光器", "正常", "锁频 4h 无失锁"]);
+await planApi.addCustomModuleEntry(targetDate, officeId, ["会议室投影仪", "正常", "连续播放 4 小时正常"]);
 await planApi.addCustomModuleEntry(targetDate, habitId, "23:30 前入睡");
 let daySummary = await planApi.readDay(targetDate);
-assert.equal(daySummary.customModules[labId].count, 1, "Custom table module must record rows in readDay");
+assert.equal(daySummary.customModules[officeId].count, 1, "Custom table module must record rows in readDay");
 assert.equal(daySummary.customModules[habitId].count, 1, "Custom checklist module must record items in readDay");
 
 // Toggle checklist custom module item to partial -> done
@@ -358,7 +358,7 @@ function makeDv(filePath) {
 }
 const planViewSrc = memFiles.get("scripts/diary-plan/view.js").content;
 await new Function("dv", "input", planViewSrc)(makeDv(`日记/日记/${targetDate}.md`), { view: "modules" });
-await new Function("dv", "input", planViewSrc)(makeDv(`日记/模块/实验室巡检/${targetDate} 实验室巡检.md`), { view: "detail" });
+await new Function("dv", "input", planViewSrc)(makeDv(`日记/模块/办公室巡检/${targetDate} 办公室巡检.md`), { view: "detail" });
 console.log("OK Custom Diary Modules (table + 4-state checklist + Bento + detail rendering) verified.");
 
 // 6. Quick Memo: Thread Edit/Delete Bugfix & Custom Promote Directory/Filename

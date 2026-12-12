@@ -488,6 +488,7 @@ function tableRows(text) {
 }
 
 const reflectionPrompts = new Set([
+  "*记录今日状态与认知觉察（详细工作进展与待跟进事项可沉淀至下方「工作」模块）*",
   "*今天有什么值得调整，明天准备怎么做？*",
   "*记录今日状态与认知觉察（详细工作进展与待跟进事项可沉淀至下方「工作」模块）*"
 ]);
@@ -1237,6 +1238,7 @@ return {
   formatTypeToken,
   formatScheduleTags,
   parseSchedule,
+  parseReflection,
   mutateSchedule,
   addScheduleItem,
   validDate,
