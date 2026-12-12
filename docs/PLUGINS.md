@@ -6,15 +6,16 @@
 
 | 插件 | 版本 | 清单声明的最低 Obsidian 版本 | 适用设备 | 先试哪个命令 |
 | --- | --- | --- | --- | --- |
+| [HY Theme](../plugins-standalone/hy-theme/README.md) | 1.0.0 | 1.8.7 | 桌面、手机 | 打开主题中心 |
 | [HY Calendar](../plugins-standalone/hy-calendar/README.md) | 1.0.0 | 1.7.2 | 桌面、手机 | 检查日历依赖 |
 | [Quick Memo](../plugins-standalone/quick-memo/README.md) | 1.0.0 | 1.4.0 | 桌面、手机 | 打开极速输入弹窗 |
 | [Diary Reminder](../plugins-standalone/diary-reminder/README.md) | 1.0.0 | 1.4.0 | 仅桌面 | 打开今日打卡与反思自检窗口 |
 
-示例库还附带 **Style Settings** 和 **AnuPpuccin** 主题。需要调节青绿墨竹样式时，在「设置 → 第三方插件」启用 Style Settings。日历自身的配色、布局和背景装饰在 HY Calendar 的设置中调整。
+示例库还附带 **Style Settings** 和 **AnuPpuccin** 主题。需要调节青绿墨竹样式时，在「设置 → 第三方插件」启用 Style Settings。HY Calendar 的配色选「跟随 Diary & Memo OS」时，日历会跟着 HY Theme 一起换色。布局和明暗仍可在日历里单独调整。
 
 ## 还需要安装什么
 
-**要看日记、周期统计和文档版随心记的动态页面，请从社区插件市场安装并启用 Dataview。** 打开它的 `Enable JavaScript Queries` 和 `Enable Inline JavaScript Queries`。原生日历、原生随心记工作台和提醒窗口可独立打开。
+**要看日记、周期统计和文档版随心记的动态页面，请从社区插件市场安装并启用 Dataview。** 打开它的 `Enable JavaScript Queries` 和 `Enable Inline JavaScript Queries`。主题中心、原生日历、原生随心记工作台和提醒窗口可独立打开。
 
 | 可选插件 | 何时使用 | 需要核对的设置 |
 | --- | --- | --- |
@@ -39,5 +40,14 @@
 1. 打开 [示例日记](../vault/日记/日记/2026-12-08.md) 的阅读视图，检查待办清单和三段日程。若只看到代码，先检查 Dataview 的两个开关和 `scripts/` 所在层级。
 2. 在命令面板运行「检查日历依赖」，再打开日历，定位到 2026 年 12 月。点 12 月 8 日所在行的周号可以前往 [示例周记](../vault/日记/周记/2026-W50.md)。
 3. 启用 Quick Memo 后，在 12 月 8 日的摘要中点「查看随心记」，检查当天的记录。点「清除日期」恢复原来的筛选。
+4. 点调色板，选「深海湛蓝」。文件树、日记和右侧的日历应该一起变蓝。
+
+## 在已有仓库里使用 HY Theme
+
+[HY Theme 1.0.0](../plugins-standalone/hy-theme/README.md) 支持桌面和手机，最低需要 Obsidian 1.8.7。示例库已包含插件、11 套主题与全部装饰。启用插件后，运行「打开主题中心」，点卡片即可切换。所有主题都有浅色和深色版本，明暗跟随当前设备。
+
+迁移到已有仓库时，请把插件放到 `.obsidian/plugins/hy-theme/`，同时复制 [scripts/diary-theme/](../vault/scripts/diary-theme/) 整个目录，启用 [qingci-ink.css](../vault/.obsidian/snippets/qingci-ink.css)。升级时保留已有的 `data.json`。HY Theme 可独立换色，无需安装 Dataview。
+
+示例库中的 HY Calendar 已设为跟随主题。已有日历可以单独选择配色和明暗。若想让一台设备使用不同的配色，先勾选「仅本机」再切换。插件设置里的「检查主题兼容性」可以帮助排查缺失的配色和装饰文件。
 
 [返回项目说明](../README.md)

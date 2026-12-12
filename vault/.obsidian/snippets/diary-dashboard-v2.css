@@ -95,7 +95,7 @@
 
 .dashboard-note .callout[data-callout="summary"] .callout-title,
 .dashboard-note .callout[data-callout="abstract"] .callout-title {
-  color: var(--qi-accent, var(--dash-accent));
+  color: var(--hu-link, var(--qi-accent, var(--dash-accent)));
   font-weight: 700;
 }
 
@@ -109,7 +109,7 @@
 }
 
 .dashboard-note .callout[data-callout="reading-book"] .callout-title {
-  color: var(--qi-accent, #2a5f97);
+  color: var(--hu-link, var(--qi-accent, #2a5f97));
   font-weight: 700;
 }
 
@@ -123,7 +123,7 @@
 }
 
 .dashboard-note .callout[data-callout="reading-news"] .callout-title {
-  color: var(--qi-accent, #2d6a4f);
+  color: var(--hu-link, var(--qi-accent, #2d6a4f));
   font-weight: 700;
 }
 
@@ -179,7 +179,7 @@
   font-size: 0.82em;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--qi-accent, #50627e);
+  color: var(--hu-link, var(--qi-accent, #50627e));
 }
 
 .dashboard-note .reading-card-main {
@@ -235,12 +235,12 @@
   color: var(--qi-ink, #465a77);
 }
 
-.dashboard-week .week-goal-chip-work { border-color: rgba(232, 93, 117, 0.28); color: #aa2f46; background: linear-gradient(180deg, #fff4f6, #ffebef); }
-.dashboard-week .week-goal-chip-sport { border-color: rgba(76, 154, 255, 0.28); color: #2564b8; background: linear-gradient(180deg, #f2f8ff, #e9f2ff); }
-.dashboard-week .week-goal-chip-diet { border-color: rgba(87, 192, 132, 0.28); color: #2d7a55; background: linear-gradient(180deg, #f2fbf6, #eaf7ef); }
-.dashboard-week .week-goal-chip-expense { border-color: rgba(216, 161, 75, 0.28); color: #8a6221; background: linear-gradient(180deg, #fff9ef, #fff2da); }
-.dashboard-week .week-goal-chip-read { border-color: rgba(142, 125, 255, 0.28); color: #5443b0; background: linear-gradient(180deg, #f7f5ff, #f0ecff); }
-.dashboard-week .week-goal-chip-photo { border-color: rgba(255, 140, 66, 0.28); color: #a95a17; background: linear-gradient(180deg, #fff7f2, #ffede1); }
+.dashboard-week .week-goal-chip-work { border-color: var(--hu-border, rgba(232, 93, 117, 0.28)); color: var(--hu-link, #aa2f46); background: var(--hu-accent-soft, linear-gradient(180deg, #fff4f6, #ffebef)); }
+.dashboard-week .week-goal-chip-sport { border-color: var(--hu-border, rgba(76, 154, 255, 0.28)); color: var(--hu-success, #2564b8); background: var(--hu-success-soft, linear-gradient(180deg, #f2f8ff, #e9f2ff)); }
+.dashboard-week .week-goal-chip-diet { border-color: var(--hu-border, rgba(87, 192, 132, 0.28)); color: var(--hu-success, #2d7a55); background: var(--hu-success-soft, linear-gradient(180deg, #f2fbf6, #eaf7ef)); }
+.dashboard-week .week-goal-chip-expense { border-color: var(--hu-border, rgba(216, 161, 75, 0.28)); color: var(--hu-warning, #8a6221); background: var(--hu-warning-soft, linear-gradient(180deg, #fff9ef, #fff2da)); }
+.dashboard-week .week-goal-chip-read { border-color: var(--hu-border, rgba(142, 125, 255, 0.28)); color: var(--hu-link, #5443b0); background: var(--hu-accent-soft, linear-gradient(180deg, #f7f5ff, #f0ecff)); }
+.dashboard-week .week-goal-chip-photo { border-color: var(--hu-border, rgba(255, 140, 66, 0.28)); color: var(--hu-warning, #a95a17); background: var(--hu-warning-soft, linear-gradient(180deg, #fff7f2, #ffede1)); }
 
 .dashboard-week .callout[data-callout^="week-goal-"] {
   border-radius: 14px;
@@ -248,12 +248,12 @@
   box-shadow: var(--qi-shadow, 0 8px 22px rgba(35, 52, 80, 0.08));
 }
 
-.dashboard-week .callout[data-callout="week-goal-work"] { border-color: rgba(232, 93, 117, 0.26); background: linear-gradient(160deg, rgba(255, 247, 249, 0.98), rgba(255, 238, 242, 0.95)); }
-.dashboard-week .callout[data-callout="week-goal-sport"] { border-color: rgba(76, 154, 255, 0.24); background: linear-gradient(160deg, rgba(246, 250, 255, 0.98), rgba(236, 244, 255, 0.95)); }
-.dashboard-week .callout[data-callout="week-goal-diet"] { border-color: rgba(87, 192, 132, 0.24); background: linear-gradient(160deg, rgba(246, 252, 248, 0.98), rgba(236, 247, 240, 0.95)); }
-.dashboard-week .callout[data-callout="week-goal-expense"] { border-color: rgba(216, 161, 75, 0.24); background: linear-gradient(160deg, rgba(255, 251, 245, 0.98), rgba(255, 245, 231, 0.95)); }
-.dashboard-week .callout[data-callout="week-goal-read"] { border-color: rgba(142, 125, 255, 0.24); background: linear-gradient(160deg, rgba(250, 248, 255, 0.98), rgba(241, 237, 255, 0.95)); }
-.dashboard-week .callout[data-callout="week-goal-photo"] { border-color: rgba(255, 140, 66, 0.24); background: linear-gradient(160deg, rgba(255, 249, 244, 0.98), rgba(255, 239, 227, 0.95)); }
+.dashboard-week .callout[data-callout="week-goal-work"] { border-color: var(--hu-border, rgba(232, 93, 117, 0.26)); background: var(--hu-accent-soft, linear-gradient(160deg, rgba(255, 247, 249, 0.98), rgba(255, 238, 242, 0.95))); }
+.dashboard-week .callout[data-callout="week-goal-sport"] { border-color: var(--hu-border, rgba(76, 154, 255, 0.24)); background: var(--hu-success-soft, linear-gradient(160deg, rgba(246, 250, 255, 0.98), rgba(236, 244, 255, 0.95))); }
+.dashboard-week .callout[data-callout="week-goal-diet"] { border-color: var(--hu-border, rgba(87, 192, 132, 0.24)); background: var(--hu-success-soft, linear-gradient(160deg, rgba(246, 252, 248, 0.98), rgba(236, 247, 240, 0.95))); }
+.dashboard-week .callout[data-callout="week-goal-expense"] { border-color: var(--hu-border, rgba(216, 161, 75, 0.24)); background: var(--hu-warning-soft, linear-gradient(160deg, rgba(255, 251, 245, 0.98), rgba(255, 245, 231, 0.95))); }
+.dashboard-week .callout[data-callout="week-goal-read"] { border-color: var(--hu-border, rgba(142, 125, 255, 0.24)); background: var(--hu-accent-soft, linear-gradient(160deg, rgba(250, 248, 255, 0.98), rgba(241, 237, 255, 0.95))); }
+.dashboard-week .callout[data-callout="week-goal-photo"] { border-color: var(--hu-border, rgba(255, 140, 66, 0.24)); background: var(--hu-warning-soft, linear-gradient(160deg, rgba(255, 249, 244, 0.98), rgba(255, 239, 227, 0.95))); }
 
 .dashboard-week .finance-bar-list {
   display: grid;
@@ -284,7 +284,7 @@
   margin-top: 6px;
   height: 8px;
   border-radius: 999px;
-  background: var(--qi-panel, rgba(129, 147, 177, 0.2));
+  background: var(--hu-track, var(--qi-panel, rgba(129, 147, 177, 0.2)));
   overflow: hidden;
 }
 
@@ -307,9 +307,9 @@
   padding: 9px 12px;
 }
 
-.dashboard-week .finance-detail-main { font-size: 0.88em; font-weight: 700; color: #244267; }
-.dashboard-week .finance-detail-sub { margin-top: 3px; font-size: 0.84em; color: #4f6385; word-break: break-word; }
-.dashboard-week .finance-detail-tail { margin-top: 4px; font-size: 0.78em; color: #6a7ea1; }
+.dashboard-week .finance-detail-main { font-size: 0.88em; font-weight: 700; color: var(--hu-text, #244267); }
+.dashboard-week .finance-detail-sub { margin-top: 3px; font-size: 0.84em; color: var(--hu-muted, #4f6385); word-break: break-word; }
+.dashboard-week .finance-detail-tail { margin-top: 4px; font-size: 0.78em; color: var(--hu-muted, #6a7ea1); }
 
 .dashboard-month .finance-bar-list,
 .dashboard-year .finance-bar-list {
@@ -345,7 +345,7 @@
   margin-top: 6px;
   height: 8px;
   border-radius: 999px;
-  background: var(--qi-panel, rgba(129, 147, 177, 0.2));
+  background: var(--hu-track, var(--qi-panel, rgba(129, 147, 177, 0.2)));
   overflow: hidden;
 }
 
@@ -372,11 +372,11 @@
 }
 
 .dashboard-month .finance-detail-main,
-.dashboard-year .finance-detail-main { font-size: 0.88em; font-weight: 700; color: #244267; }
+.dashboard-year .finance-detail-main { font-size: 0.88em; font-weight: 700; color: var(--hu-text, #244267); }
 .dashboard-month .finance-detail-sub,
-.dashboard-year .finance-detail-sub { margin-top: 3px; font-size: 0.84em; color: #4f6385; word-break: break-word; }
+.dashboard-year .finance-detail-sub { margin-top: 3px; font-size: 0.84em; color: var(--hu-muted, #4f6385); word-break: break-word; }
 .dashboard-month .finance-detail-tail,
-.dashboard-year .finance-detail-tail { margin-top: 4px; font-size: 0.78em; color: #6a7ea1; }
+.dashboard-year .finance-detail-tail { margin-top: 4px; font-size: 0.78em; color: var(--hu-muted, #6a7ea1); }
 
 .dashboard-note .dashboard-metric-grid {
   display: grid;
@@ -539,7 +539,7 @@
 }
 
 .dashboard-daily .callout[data-callout="summary"] .callout-title {
-  color: var(--qi-accent, #2d6a4f);
+  color: var(--hu-link, var(--qi-accent, #2d6a4f));
 }
 
 .dashboard-daily .callout[data-callout="note"] {
@@ -620,8 +620,8 @@
 .dashboard-daily .meal-chip-clear,
 .dashboard-daily .meal-chip--clear {
   border-color: var(--qi-border, rgba(181, 101, 87, 0.18));
-  color: var(--qi-ink, #8a4338) !important;
-  background: var(--qi-panel, linear-gradient(180deg, rgba(255, 249, 248, 0.98), rgba(252, 241, 239, 0.99)));
+  color: var(--hu-danger, var(--qi-ink, #8a4338)) !important;
+  background: var(--hu-danger-soft, var(--qi-panel, linear-gradient(180deg, rgba(255, 249, 248, 0.98), rgba(252, 241, 239, 0.99))));
 }
 
 .dashboard-daily h5 {
@@ -689,14 +689,14 @@
 }
 
 .dashboard-daily .meal-chip--exercise-clear {
-  background: var(--qi-panel, linear-gradient(180deg, #fff5f2, #ffe7e0));
-  color: var(--qi-ink, #a45140) !important;
+  background: var(--hu-danger-soft, var(--qi-panel, linear-gradient(180deg, #fff5f2, #ffe7e0)));
+  color: var(--hu-danger, var(--qi-ink, #a45140)) !important;
   border-color: var(--qi-border, rgba(180, 93, 72, 0.24));
 }
 
 .dashboard-daily .meal-chip--clear {
-  background: var(--qi-panel, linear-gradient(180deg, #fff4f0, #ffe5de));
-  color: var(--qi-ink, #a34b3b) !important;
+  background: var(--hu-danger-soft, var(--qi-panel, linear-gradient(180deg, #fff4f0, #ffe5de)));
+  color: var(--hu-danger, var(--qi-ink, #a34b3b)) !important;
   border-color: var(--qi-border, rgba(184, 97, 80, 0.22));
 }
 
@@ -726,8 +726,8 @@
 }
 
 .dashboard-daily .manual-stat-action-group .meal-chip--stat-clear {
-  background: var(--qi-panel, linear-gradient(180deg, #fff3ef, #ffe3db));
-  color: var(--qi-ink, #a14e42) !important;
+  background: var(--hu-danger-soft, var(--qi-panel, linear-gradient(180deg, #fff3ef, #ffe3db)));
+  color: var(--hu-danger, var(--qi-ink, #a14e42)) !important;
   border-color: var(--qi-border, rgba(182, 100, 82, 0.26));
 }
 
@@ -876,7 +876,7 @@
 
 .dashboard-daily .finance-cat-title {
   font-size: 0.8em;
-  color: var(--qi-accent, #435575);
+  color: var(--hu-link, var(--qi-accent, #435575));
   letter-spacing: 0.03em;
 }
 
@@ -1047,7 +1047,7 @@
   margin-top: 6px;
   height: 8px;
   border-radius: 999px;
-  background: var(--qi-panel, rgba(129, 147, 177, 0.2));
+  background: var(--hu-track, var(--qi-panel, rgba(129, 147, 177, 0.2)));
   overflow: hidden;
 }
 
@@ -1158,7 +1158,7 @@
   line-height: 1.05;
   font-weight: 800;
   letter-spacing: 0.01em;
-  color: var(--qi-accent, #22304f);
+  color: var(--hu-link, var(--qi-accent, #22304f));
 }
 
 .dashboard-home .home-mission {
@@ -1204,13 +1204,13 @@
 }
 
 .dashboard-home .home-mini-link {
-  color: var(--qi-accent, #2b5f9b);
+  color: var(--hu-link, var(--qi-accent, #2b5f9b));
   font-weight: 700;
   text-decoration: none !important;
 }
 
 .dashboard-home .home-mini-link:hover {
-  color: var(--qi-accent, #1f4774);
+  color: var(--hu-link, var(--qi-accent, #1f4774));
 }
 
 .dashboard-home .home-entry-grid {
@@ -1246,7 +1246,7 @@
 .dashboard-home .home-entry-title {
   font-size: 1.02em;
   font-weight: 800;
-  color: var(--qi-accent, #23395e);
+  color: var(--hu-link, var(--qi-accent, #23395e));
 }
 
 .dashboard-home .home-entry-meta {
@@ -1328,14 +1328,14 @@
   font-size: clamp(1.2rem, 1vw + 1rem, 1.7rem);
   line-height: 1.18;
   font-weight: 800;
-  color: var(--qi-accent, #223553);
+  color: var(--hu-link, var(--qi-accent, #223553));
 }
 
 .dashboard-home .home-flow-subtitle {
   margin-top: 8px;
   font-size: 0.92em;
   line-height: 1.62;
-  color: var(--qi-accent, #5d6f8e);
+  color: var(--hu-link, var(--qi-accent, #5d6f8e));
 }
 
 .dashboard-home .home-flow-grid {
@@ -1699,7 +1699,7 @@
 .dashboard-home .home-feature-title {
   font-size: 1.08em;
   font-weight: 800;
-  color: var(--qi-accent, #203758);
+  color: var(--hu-link, var(--qi-accent, #203758));
 }
 
 .dashboard-home .home-feature-meta {
@@ -1806,7 +1806,7 @@
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--qi-accent, #465b7b);
+  color: var(--hu-link, var(--qi-accent, #465b7b));
 }
 
 .dashboard-home .home-resource-list {
@@ -1924,7 +1924,7 @@
   border-radius: 12px;
   border: 1px solid var(--dp-border);
   border-left: 3.5px solid var(--dp-accent);
-  background: linear-gradient(135deg, rgba(47, 105, 84, 0.08), rgba(238, 246, 240, 0.62));
+  background: linear-gradient(135deg, var(--hu-accent-soft, rgba(47, 105, 84, 0.08)), var(--hu-panel, rgba(238, 246, 240, 0.62)));
   box-shadow: var(--dp-shadow);
 }
 :is(.diary-plan, .diary-plan-module) .callout[data-callout="summary"] .callout-title {
@@ -1950,7 +1950,7 @@
   transition: background-color 120ms ease;
 }
 :is(.diary-plan, .diary-plan-module) .callout[data-callout="summary"] a.internal-link:hover {
-  background: rgba(47, 105, 84, 0.12);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.12));
 }
 
 /* 统一阅读模式与实时预览画布宽度、留白与子块防溢出 */
@@ -2018,7 +2018,7 @@
   border-block: 2px solid var(--dp-accent);
   border-inline: 0;
   border-radius: 0;
-  background: rgba(255, 255, 255, 0.28);
+  background: var(--hu-panel, rgba(255, 255, 255, 0.28));
   box-shadow: none;
   margin-block: 0.5em 1.1em;
 }
@@ -2036,7 +2036,7 @@
 }
 .diary-plan :is(.markdown-rendered, .cm-table-widget) table:not(.dataview):not(.diary-clean-table) thead th,
 .markdown-rendered.diary-plan table:not(.dataview):not(.diary-clean-table) thead th {
-  background: rgba(47, 105, 84, 0.065);
+  background: var(--hu-panel, rgba(47, 105, 84, 0.065));
   color: var(--dp-ink);
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -2048,7 +2048,7 @@
 }
 .diary-plan :is(.markdown-rendered, .cm-table-widget) table:not(.dataview):not(.diary-clean-table) :is(th, td) + :is(th, td),
 .markdown-rendered.diary-plan table:not(.dataview):not(.diary-clean-table) :is(th, td) + :is(th, td) {
-  border-inline-start: 1.5px solid rgba(47, 105, 84, 0.34);
+  border-inline-start: 1.5px solid var(--hu-border, rgba(47, 105, 84, 0.34));
 }
 .diary-plan :is(.cm-table-widget, .cm-table-widget .table-wrapper, .table-wrapper) {
   width: 100%;
@@ -2069,7 +2069,7 @@
   border: 1px solid var(--dp-border);
   border-radius: 12px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.42);
+  background: var(--hu-panel, rgba(255, 255, 255, 0.42));
   margin-block: 0.55em 1em;
   font-variant-numeric: tabular-nums;
 }
@@ -2086,7 +2086,7 @@
 .diary-clean-table td {
   padding: 0.52em 0.75em;
   font-size: 0.88em;
-  border-bottom: 1px solid rgba(71, 108, 94, 0.12);
+  border-bottom: 1px solid var(--hu-border, rgba(71, 108, 94, 0.12));
 }
 .diary-plan-module table tr:last-child td,
 .diary-clean-table tr:last-child td {
@@ -2145,15 +2145,15 @@
 .diary-bento-card:hover {
   transform: translateY(-2px);
   border-color: var(--dp-accent);
-  box-shadow: 0 8px 22px rgba(35, 66, 55, 0.09);
+  box-shadow: var(--hu-shadow, 0 8px 22px rgba(35, 66, 55, 0.09));
 }
 .diary-bento-card.is-work {
   border-top: 3px solid var(--dp-accent);
-  background: linear-gradient(165deg, rgba(47, 105, 84, 0.07), var(--dp-surface) 52%);
+  background: linear-gradient(165deg, var(--hu-accent-soft, rgba(47, 105, 84, 0.07)), var(--dp-surface) 52%);
 }
 .diary-bento-card.is-sport {
-  border-top: 3px solid #286675;
-  background: linear-gradient(165deg, rgba(40, 102, 117, 0.07), var(--dp-surface) 52%);
+  border-top: 3px solid var(--hu-success, #286675);
+  background: linear-gradient(165deg, var(--hu-success-soft, rgba(40, 102, 117, 0.07)), var(--dp-surface) 52%);
 }
 .diary-bento-head {
   display: flex;
@@ -2180,12 +2180,12 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--dp-muted);
-  background: rgba(255, 255, 255, 0.62);
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.62));
   border: 1px solid var(--dp-border);
 }
 .diary-mini-chip.is-accent {
-  color: var(--dp-accent);
-  background: rgba(47, 105, 84, 0.09);
+  color: var(--hu-link, var(--dp-accent));
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.09));
 }
 .diary-bento-desc {
   margin: 0.1em 0 !important;
@@ -2202,7 +2202,7 @@
   align-items: center;
   justify-content: space-between;
   padding-top: 0.35em;
-  border-top: 1px dashed rgba(71, 108, 94, 0.16);
+  border-top: 1px dashed var(--hu-border, rgba(71, 108, 94, 0.16));
   font-size: 0.78em;
   color: var(--dp-muted);
 }
@@ -2212,7 +2212,7 @@
 }
 .diary-bento-arrow {
   font-weight: 700;
-  color: var(--dp-accent);
+  color: var(--hu-link, var(--dp-accent));
   transition: transform 140ms ease;
 }
 .diary-bento-card:hover .diary-bento-arrow {
@@ -2299,7 +2299,7 @@
 button.diary-chip {
   appearance: none;
   border: 1px solid var(--dp-border);
-  background: rgba(255, 255, 255, 0.66);
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.66));
   color: var(--dp-ink);
   border-radius: 999px;
   padding: 0.26em 0.78em;
@@ -2310,7 +2310,7 @@ button.diary-chip {
 }
 button.diary-chip:hover {
   border-color: var(--dp-accent);
-  color: var(--dp-accent);
+  color: var(--hu-link, var(--dp-accent));
 }
 button.diary-chip.is-active {
   background: var(--dp-accent);
@@ -2356,7 +2356,7 @@ button.diary-chip.is-active {
 .diary-quick-feedback {
   margin: 0.2em 0 0;
   font-size: 0.8em;
-  color: var(--dp-accent);
+  color: var(--hu-link, var(--dp-accent));
 }
 .diary-quick-feedback:empty {
   display: none;
@@ -2399,7 +2399,7 @@ button.diary-chip.is-active {
 .diary-task-panel .diary-task-status {
   margin: 0.2em 0 0.45em;
   font-size: 0.82em;
-  color: var(--dt-accent);
+  color: var(--hu-link, var(--dt-accent));
 }
 .diary-task-panel .diary-task-status[data-tone="error"] {
   color: var(--qi-danger, #924e48);
@@ -2430,20 +2430,20 @@ button.diary-chip.is-active {
   color: var(--dt-muted);
 }
 .diary-pill.is-work {
-  color: var(--qi-accent, #2f6954);
-  border-color: rgba(47, 105, 84, 0.28);
-  background: rgba(47, 105, 84, 0.10);
+  color: var(--hu-link, var(--qi-accent, #2f6954));
+  border-color: var(--hu-border, rgba(47, 105, 84, 0.28));
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.10));
 }
 .diary-pill.is-sport {
-  color: #26606e;
-  border-color: rgba(38, 96, 110, 0.26);
-  background: rgba(38, 96, 110, 0.09);
+  color: var(--hu-success, #26606e);
+  border-color: var(--hu-border, rgba(38, 96, 110, 0.26));
+  background: var(--hu-success-soft, rgba(38, 96, 110, 0.09));
 }
 .diary-pill.is-done,
 .diary-pill.is-work-done,
 .diary-pill.is-sport-done {
   color: var(--qi-success, #386a50);
-  border-color: rgba(56, 106, 80, 0.30);
+  border-color: var(--hu-border, rgba(56, 106, 80, 0.30));
   background: var(--qi-success-soft, rgba(226, 238, 229, 0.85));
 }
 
@@ -2477,7 +2477,7 @@ button.diary-chip.is-active {
   letter-spacing: 0.04em;
   padding: 0.12em 0.55em;
   border-radius: 6px;
-  background: rgba(128, 92, 44, 0.14);
+  background: var(--hu-warning-soft, rgba(128, 92, 44, 0.14));
   color: var(--qi-warning, #805c2c);
 }
 .diary-carryover-date {
@@ -2604,14 +2604,14 @@ button.diary-chip.is-active {
   white-space: nowrap;
 }
 .diary-badge.is-work {
-  color: var(--qi-accent, #2f6954);
-  background: rgba(47, 105, 84, 0.11);
-  border-color: rgba(47, 105, 84, 0.24);
+  color: var(--hu-link, var(--qi-accent, #2f6954));
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.11));
+  border-color: var(--hu-border, rgba(47, 105, 84, 0.24));
 }
 .diary-badge.is-sport {
-  color: #245e6d;
-  background: rgba(36, 94, 109, 0.10);
-  border-color: rgba(36, 94, 109, 0.24);
+  color: var(--hu-success, #245e6d);
+  background: var(--hu-success-soft, rgba(36, 94, 109, 0.10));
+  border-color: var(--hu-border, rgba(36, 94, 109, 0.24));
 }
 .diary-badge.is-project {
   color: var(--dt-muted);
@@ -2621,27 +2621,27 @@ button.diary-chip.is-active {
 .diary-badge.is-ok {
   color: var(--qi-success, #386a50);
   background: var(--qi-success-soft, rgba(226, 238, 229, 0.85));
-  border-color: rgba(56, 106, 80, 0.25);
+  border-color: var(--hu-border, rgba(56, 106, 80, 0.25));
 }
 .diary-badge.is-muted {
   color: var(--dt-muted);
-  background: rgba(120, 140, 132, 0.08);
-  border-color: rgba(120, 140, 132, 0.18);
+  background: var(--hu-bg-secondary, rgba(120, 140, 132, 0.08));
+  border-color: var(--hu-border, rgba(120, 140, 132, 0.18));
 }
 .diary-badge.is-p1 {
   color: var(--qi-danger, #924e48);
   background: var(--qi-danger-soft, #f4e8e4);
-  border-color: rgba(146, 78, 72, 0.28);
+  border-color: var(--hu-border, rgba(146, 78, 72, 0.28));
 }
 .diary-badge.is-p2 {
-  color: var(--qi-accent, #2f6954);
+  color: var(--hu-link, var(--qi-accent, #2f6954));
   background: var(--qi-accent-soft, rgba(47, 105, 84, 0.10));
-  border-color: rgba(47, 105, 84, 0.24);
+  border-color: var(--hu-border, rgba(47, 105, 84, 0.24));
 }
 .diary-badge.is-p3 {
   color: var(--qi-warning, #805c2c);
   background: var(--qi-warning-soft, #f2eddf);
-  border-color: rgba(128, 92, 44, 0.26);
+  border-color: var(--hu-border, rgba(128, 92, 44, 0.26));
 }
 
 .diary-task-panel .diary-task-source {
@@ -2651,7 +2651,7 @@ button.diary-chip.is-active {
   text-decoration: none;
 }
 .diary-task-panel .diary-task-source:hover {
-  color: var(--dt-accent);
+  color: var(--hu-link, var(--dt-accent));
   text-decoration: underline;
 }
 
@@ -2661,7 +2661,7 @@ button.diary-chip.is-active {
   padding: 0.48em 0.75em;
   border-radius: 10px;
   border: 1px dashed var(--dt-border);
-  background: rgba(238, 246, 240, 0.42);
+  background: var(--hu-panel, rgba(238, 246, 240, 0.42));
 }
 .diary-task-panel .diary-task-history > summary {
   cursor: pointer;
@@ -2704,7 +2704,7 @@ button.diary-chip.is-active {
   padding: 0.18em;
   border-radius: 999px;
   border: 1px solid var(--dt-border);
-  background: rgba(255, 255, 255, 0.45);
+  background: var(--hu-panel, rgba(255, 255, 255, 0.45));
 }
 .diary-scope-tab {
   appearance: none;
@@ -2773,7 +2773,7 @@ button.diary-chip.is-active {
 .diary-ghost-btn {
   appearance: none;
   border: 1px solid var(--dt-border) !important;
-  background: rgba(255, 255, 255, 0.55) !important;
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.55)) !important;
   color: var(--dt-muted) !important;
   border-radius: 999px !important;
   padding: 0.18em 0.72em !important;
@@ -2782,7 +2782,7 @@ button.diary-chip.is-active {
   cursor: pointer;
 }
 .diary-ghost-btn:hover {
-  color: var(--dt-accent) !important;
+  color: var(--hu-link, var(--dt-accent)) !important;
   border-color: var(--dt-accent) !important;
 }
 
@@ -2791,7 +2791,7 @@ button.diary-chip.is-active {
    ========================================================================== */
 .dashboard-quarter {
   --dash-accent: var(--qi-accent, #2f6954);
-  --dash-accent-2: #286675;
+  --dash-accent-2: var(--hu-memo, #286675);
 }
 
 .diary-period-nav {
@@ -2804,7 +2804,7 @@ button.diary-chip.is-active {
   border-radius: 12px;
   border: 1px solid var(--qi-border, rgba(71, 108, 94, 0.24));
   border-left: 3.5px solid var(--qi-accent, #2f6954);
-  background: linear-gradient(135deg, rgba(47, 105, 84, 0.08), rgba(238, 246, 240, 0.65));
+  background: linear-gradient(135deg, var(--hu-accent-soft, rgba(47, 105, 84, 0.08)), var(--hu-panel, rgba(238, 246, 240, 0.65)));
   box-shadow: var(--qi-shadow, 0 3px 12px rgba(35, 66, 55, 0.04));
 }
 
@@ -2825,8 +2825,8 @@ a.diary-nav-pill {
   border-radius: 999px;
   font-size: 0.8em;
   font-weight: 600;
-  color: var(--qi-accent, #2f6954) !important;
-  background: rgba(255, 255, 255, 0.62);
+  color: var(--hu-link, var(--qi-accent, #2f6954)) !important;
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.62));
   border: 1px solid var(--qi-border, rgba(71, 108, 94, 0.22));
   text-decoration: none !important;
   transition: all 120ms ease;
@@ -2839,7 +2839,7 @@ a.diary-nav-pill:hover {
 a.diary-nav-pill.is-pending {
   border-style: dashed;
   color: var(--qi-muted, var(--text-muted)) !important;
-  background: rgba(255, 255, 255, 0.36);
+  background: var(--hu-panel, rgba(255, 255, 255, 0.36));
 }
 
 .diary-goal-cascade {
@@ -2848,7 +2848,7 @@ a.diary-nav-pill.is-pending {
   border-radius: 12px;
   border: 1px solid var(--qi-border, rgba(71, 108, 94, 0.24));
   border-left: 3.5px solid var(--qi-accent, #2f6954);
-  background: linear-gradient(135deg, rgba(47, 105, 84, 0.075), rgba(238, 246, 240, 0.78));
+  background: linear-gradient(135deg, var(--hu-accent-soft, rgba(47, 105, 84, 0.075)), var(--hu-panel, rgba(238, 246, 240, 0.78)));
   box-shadow: var(--qi-shadow, 0 3px 12px rgba(35, 66, 55, 0.04));
 }
 .diary-goal-cascade.is-compact {
@@ -2867,8 +2867,8 @@ a.diary-nav-pill.is-pending {
   letter-spacing: 0.04em;
   padding: 0.12em 0.55em;
   border-radius: 6px;
-  background: rgba(47, 105, 84, 0.13);
-  color: var(--qi-accent, #2f6954);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.13));
+  color: var(--hu-link, var(--qi-accent, #2f6954));
 }
 .diary-goal-title {
   font-size: 0.86em;
@@ -2934,23 +2934,23 @@ a.diary-nav-pill.is-pending {
 /* 扩展五大类徽章与胶囊色阶 */
 .diary-pill.is-study,
 .diary-badge.is-study {
-  color: #365278;
-  border-color: rgba(54, 82, 120, 0.28);
-  background: rgba(54, 82, 120, 0.10);
+  color: var(--hu-link, #365278);
+  border-color: var(--hu-border, rgba(54, 82, 120, 0.28));
+  background: var(--hu-accent-soft, rgba(54, 82, 120, 0.10));
 }
 .diary-pill.is-read,
 .diary-badge.is-read {
-  color: #7a5628;
-  border-color: rgba(122, 86, 40, 0.28);
-  background: rgba(122, 86, 40, 0.11);
+  color: var(--hu-warning, #7a5628);
+  border-color: var(--hu-border, rgba(122, 86, 40, 0.28));
+  background: var(--hu-warning-soft, rgba(122, 86, 40, 0.11));
 }
 .diary-pill.is-life,
 .diary-pill.is-other,
 .diary-badge.is-life,
 .diary-badge.is-other {
-  color: #4d6258;
-  border-color: rgba(77, 98, 88, 0.26);
-  background: rgba(77, 98, 88, 0.10);
+  color: var(--hu-muted, #4d6258);
+  border-color: var(--hu-border, rgba(77, 98, 88, 0.26));
+  background: var(--hu-bg-secondary, rgba(77, 98, 88, 0.10));
 }
 
 button.diary-badge.is-clickable {
@@ -2972,8 +2972,8 @@ button.diary-badge.is-clickable:hover {
   margin: 0.35em 0 0.55em;
   padding: 0.38em 0.78em;
   border-radius: 10px;
-  border: 1px dashed rgba(71, 108, 94, 0.24);
-  background: rgba(238, 246, 240, 0.42);
+  border: 1px dashed var(--hu-border, rgba(71, 108, 94, 0.24));
+  background: var(--hu-panel, rgba(238, 246, 240, 0.42));
   box-shadow: none;
 }
 :is(.diary-plan, .diary-plan-module) .callout:is([data-callout="todo"], [data-callout="note"]) .callout-title {
@@ -2992,7 +2992,7 @@ button.diary-badge.is-clickable:hover {
   padding: 0.35em 0.72em;
   border-radius: 12px;
   border: 1px solid var(--qi-border, rgba(71, 108, 94, 0.22));
-  background: rgba(255, 255, 255, 0.52);
+  background: var(--hu-panel, rgba(255, 255, 255, 0.52));
 }
 .diary-task-main {
   display: flex;
@@ -3053,9 +3053,9 @@ button.diary-badge.is-clickable:hover {
   margin: 0.5em 0 0.65em;
   padding: 0.72em 0.92em;
   border-radius: 12px;
-  border: 1px solid rgba(47, 105, 84, 0.24);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(238, 246, 240, 0.86));
-  box-shadow: 0 3px 12px rgba(35, 66, 55, 0.04);
+  border: 1px solid var(--hu-border, rgba(47, 105, 84, 0.24));
+  background: linear-gradient(145deg, var(--hu-surface, rgba(255, 255, 255, 0.78)), var(--hu-panel, rgba(238, 246, 240, 0.86)));
+  box-shadow: var(--hu-shadow, 0 3px 12px rgba(35, 66, 55, 0.04));
   display: grid;
   gap: 0.48em;
 }
@@ -3065,8 +3065,8 @@ button.diary-badge.is-clickable:hover {
   min-width: 0;
   box-sizing: border-box;
   padding: 0.35em 0.85em 0.72em;
-  border-top: 1px dashed rgba(47, 105, 84, 0.24);
-  background: linear-gradient(180deg, rgba(238, 246, 240, 0.42), rgba(246, 250, 247, 0.62));
+  border-top: 1px dashed var(--hu-border, rgba(47, 105, 84, 0.24));
+  background: linear-gradient(180deg, var(--hu-panel, rgba(238, 246, 240, 0.42)), var(--hu-surface, rgba(246, 250, 247, 0.62)));
 }
 .diary-sched-row-editor > .diary-sched-composer {
   margin: 0;
@@ -3077,18 +3077,18 @@ button.diary-badge.is-clickable:hover {
   justify-content: space-between;
   gap: 0.6em;
   padding-bottom: 0.28em;
-  border-bottom: 1px dashed rgba(47, 105, 84, 0.18);
+  border-bottom: 1px dashed var(--hu-border, rgba(47, 105, 84, 0.18));
 }
 .diary-sched-editor-title {
   font-size: 0.84em;
   font-weight: 700;
-  color: var(--qi-accent, #2f6954);
+  color: var(--hu-link, var(--qi-accent, #2f6954));
 }
 .diary-sched-item.is-being-edited {
-  background: rgba(47, 105, 84, 0.08);
-  border-color: rgba(47, 105, 84, 0.36);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.08));
+  border-color: var(--hu-accent, rgba(47, 105, 84, 0.36));
   border-radius: 8px;
-  box-shadow: 0 0 0 1px rgba(47, 105, 84, 0.12);
+  box-shadow: 0 0 0 1px var(--hu-focus, rgba(47, 105, 84, 0.12));
 }
 .diary-type-picker,
 .diary-type-row,
@@ -3117,7 +3117,7 @@ button.diary-badge.is-clickable:hover {
   align-items: center;
   gap: 0.3em;
   padding-left: 0.45em;
-  border-left: 1px solid rgba(71, 108, 94, 0.2);
+  border-left: 1px solid var(--hu-border, rgba(71, 108, 94, 0.2));
 }
 
 .diary-type-label {
@@ -3155,8 +3155,8 @@ button.diary-import-chip {
   font-weight: 600;
   line-height: 1.35;
   cursor: pointer;
-  border: 1px solid rgba(71, 108, 94, 0.22);
-  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.22));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.68));
   color: var(--qi-ink, #234237);
   box-shadow: none;
   transition: all 110ms ease;
@@ -3166,43 +3166,43 @@ button.diary-type-chip:hover,
 button.diary-subtype-chip:hover,
 button.diary-import-chip:hover {
   border-color: var(--qi-accent, #2f6954);
-  background: rgba(47, 105, 84, 0.09);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.09));
 }
 
 button.diary-type-chip.is-active {
   background: var(--qi-accent, #2f6954);
   border-color: var(--qi-accent, #2f6954);
-  color: #ffffff !important;
+  color: var(--hu-on-accent, #ffffff) !important;
 }
 button.diary-type-chip.is-sport.is-active {
-  background: #245e6d;
-  border-color: #245e6d;
+  background: var(--hu-accent, #245e6d);
+  border-color: var(--hu-accent, #245e6d);
 }
 button.diary-type-chip.is-study.is-active {
-  background: #365278;
-  border-color: #365278;
+  background: var(--hu-accent, #365278);
+  border-color: var(--hu-accent, #365278);
 }
 button.diary-type-chip.is-read.is-active {
-  background: #7a5628;
-  border-color: #7a5628;
+  background: var(--hu-accent, #7a5628);
+  border-color: var(--hu-accent, #7a5628);
 }
 button.diary-type-chip.is-life.is-active,
 button.diary-type-chip.is-muted.is-active {
-  background: #4d6258;
-  border-color: #4d6258;
+  background: var(--hu-accent, #4d6258);
+  border-color: var(--hu-accent, #4d6258);
 }
 
 button.diary-subtype-chip.is-active {
-  background: rgba(47, 105, 84, 0.16);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.16));
   border-color: var(--qi-accent, #2f6954);
-  color: var(--qi-accent, #2f6954);
+  color: var(--hu-link, var(--qi-accent, #2f6954));
   font-weight: 700;
 }
 
 button.diary-import-chip {
   border-style: dashed;
   font-size: 0.75em;
-  color: var(--qi-accent, #2f6954);
+  color: var(--hu-link, var(--qi-accent, #2f6954));
 }
 
 input.diary-subtype-custom-input {
@@ -3214,7 +3214,7 @@ input.diary-subtype-custom-input {
   font-size: 0.8em;
   border-radius: 999px;
   border: 1px solid var(--qi-accent, #2f6954);
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.92));
   box-sizing: border-box;
 }
 
@@ -3228,8 +3228,8 @@ textarea.diary-sched-textarea {
   line-height: 1.55;
   color: var(--qi-ink, #23302b);
   border-radius: 10px;
-  border: 1px solid rgba(47, 105, 84, 0.26);
-  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--hu-border, rgba(47, 105, 84, 0.26));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.94));
   resize: vertical;
   box-sizing: border-box;
   font-family: inherit;
@@ -3239,7 +3239,7 @@ textarea.diary-sched-textarea {
 textarea.diary-sched-textarea:focus {
   outline: none;
   border-color: var(--qi-accent, #2f6954);
-  box-shadow: 0 0 0 2px rgba(47, 105, 84, 0.16);
+  box-shadow: 0 0 0 2px var(--hu-focus, rgba(47, 105, 84, 0.16));
 }
 
 .diary-sched-input-row {
@@ -3275,14 +3275,14 @@ input.diary-sched-input {
   height: 32px;
   padding: 4px 10px;
   border-radius: 8px;
-  border: 1px solid rgba(71, 108, 94, 0.28);
-  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.28));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.88));
   color: var(--qi-ink, #234237);
   font-size: 0.86em;
 }
 input.diary-sched-input:focus {
   border-color: var(--qi-accent, #2f6954);
-  box-shadow: 0 0 0 2px rgba(47, 105, 84, 0.14);
+  box-shadow: 0 0 0 2px var(--hu-focus, rgba(47, 105, 84, 0.14));
   outline: none;
 }
 
@@ -3293,7 +3293,7 @@ button.diary-primary-btn.is-compact {
   font-size: 0.82em;
   font-weight: 600;
   background: var(--qi-accent, #2f6954);
-  color: #ffffff !important;
+  color: var(--hu-on-accent, #ffffff) !important;
   border: 1px solid var(--qi-accent, #2f6954);
   cursor: pointer;
   box-shadow: none;
@@ -3310,7 +3310,7 @@ button.diary-primary-btn.is-compact:hover {
 .diary-schedule-toast {
   margin: 0 0 0.35em !important;
   font-size: 0.8em;
-  color: var(--qi-accent, #2f6954);
+  color: var(--hu-link, var(--qi-accent, #2f6954));
 }
 .diary-schedule-toast[data-tone="error"] {
   color: var(--qi-danger, #924e48);
@@ -3335,13 +3335,13 @@ button.diary-primary-btn.is-compact:hover {
   overflow: hidden;
   border-top: 2px solid var(--qi-accent, #2f6954);
   border-bottom: 2px solid var(--qi-accent, #2f6954);
-  background: rgba(255, 255, 255, 0.34);
+  background: var(--hu-panel, rgba(255, 255, 255, 0.34));
 }
 
 .diary-schedule-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  background: rgba(47, 105, 84, 0.075);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.075));
   border-bottom: 1.5px solid var(--qi-accent, #2f6954);
 }
 
@@ -3356,7 +3356,7 @@ button.diary-primary-btn.is-compact:hover {
   color: var(--qi-ink, #234237);
 }
 .diary-schedule-col-title + .diary-schedule-col-title {
-  border-left: 1.5px solid rgba(47, 105, 84, 0.32);
+  border-left: 1.5px solid var(--hu-border, rgba(47, 105, 84, 0.32));
 }
 
 .diary-sched-head-pill {
@@ -3365,8 +3365,8 @@ button.diary-primary-btn.is-compact:hover {
   font-variant-numeric: tabular-nums;
   padding: 0.1em 0.55em;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.68);
-  border: 1px solid rgba(71, 108, 94, 0.2);
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.68));
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.2));
   color: var(--qi-muted, #48675b);
 }
 
@@ -3393,8 +3393,8 @@ button.diary-primary-btn.is-compact:hover {
   gap: 0.38em;
 }
 .diary-sched-cell.is-actual {
-  border-left: 1.5px solid rgba(47, 105, 84, 0.32);
-  background: rgba(238, 246, 240, 0.24);
+  border-left: 1.5px solid var(--hu-border, rgba(47, 105, 84, 0.32));
+  background: var(--hu-panel, rgba(238, 246, 240, 0.24));
 }
 
 .diary-sched-cell-head {
@@ -3417,7 +3417,7 @@ button.diary-primary-btn.is-compact:hover {
   color: var(--qi-ink, #234237);
   padding: 0.08em 0.52em;
   border-radius: 6px;
-  background: rgba(47, 105, 84, 0.11);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.11));
   border-left: 3px solid var(--qi-accent, #2f6954);
 }
 
@@ -3437,16 +3437,16 @@ button.diary-sched-add-btn {
   border-radius: 999px;
   font-size: 0.75em;
   font-weight: 600;
-  color: var(--qi-accent, #2f6954);
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(47, 105, 84, 0.24);
+  color: var(--hu-link, var(--qi-accent, #2f6954));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.72));
+  border: 1px solid var(--hu-border, rgba(47, 105, 84, 0.24));
   cursor: pointer;
   box-shadow: none;
   transition: all 110ms ease;
 }
 button.diary-sched-add-btn:hover {
   background: var(--qi-accent, #2f6954);
-  color: #ffffff !important;
+  color: var(--hu-on-accent, #ffffff) !important;
 }
 
 ol.diary-sched-list {
@@ -3480,7 +3480,7 @@ li.diary-sched-item {
   transition: background-color 110ms ease;
 }
 li.diary-sched-item:hover {
-  background: rgba(255, 255, 255, 0.58);
+  background: var(--hu-accent-soft, rgba(255, 255, 255, 0.58));
 }
 
 .diary-sched-num {
@@ -3496,8 +3496,8 @@ li.diary-sched-item:hover {
   font-size: 0.75em;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  background: rgba(47, 105, 84, 0.12);
-  color: var(--qi-accent, #2f6954);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.12));
+  color: var(--hu-link, var(--qi-accent, #2f6954));
 }
 
 .diary-sched-body {
@@ -3556,17 +3556,17 @@ button.diary-sched-icon-btn {
   box-shadow: none;
 }
 button.diary-sched-icon-btn:hover {
-  background: rgba(47, 105, 84, 0.11);
-  border-color: rgba(47, 105, 84, 0.22);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.11));
+  border-color: var(--hu-border, rgba(47, 105, 84, 0.22));
   color: var(--qi-ink, #234237);
 }
 button.diary-sched-icon-btn.is-accent {
-  color: var(--qi-accent, #2f6954);
-  background: rgba(47, 105, 84, 0.08);
+  color: var(--hu-link, var(--qi-accent, #2f6954));
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.08));
 }
 button.diary-sched-icon-btn.is-danger:hover {
-  background: rgba(146, 78, 72, 0.12);
-  border-color: rgba(146, 78, 72, 0.28);
+  background: var(--hu-danger-soft, rgba(146, 78, 72, 0.12));
+  border-color: var(--hu-danger, rgba(146, 78, 72, 0.28));
   color: var(--qi-danger, #924e48);
 }
 
@@ -3578,8 +3578,8 @@ button.diary-sched-empty-trigger {
   margin: 0.1em 0 0;
   padding: 0.46em 0.7em;
   border-radius: 8px;
-  border: 1px dashed rgba(71, 108, 94, 0.24);
-  background: rgba(255, 255, 255, 0.28);
+  border: 1px dashed var(--hu-border, rgba(71, 108, 94, 0.24));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.28));
   color: var(--qi-muted, #48675b);
   font-size: 0.8em;
   text-align: left;
@@ -3589,8 +3589,8 @@ button.diary-sched-empty-trigger {
 }
 button.diary-sched-empty-trigger:hover {
   border-color: var(--qi-accent, #2f6954);
-  background: rgba(255, 255, 255, 0.56);
-  color: var(--qi-accent, #2f6954);
+  background: var(--hu-accent-soft, rgba(255, 255, 255, 0.56));
+  color: var(--hu-link, var(--qi-accent, #2f6954));
 }
 
 .diary-sched-refbar {
@@ -3601,7 +3601,7 @@ button.diary-sched-empty-trigger:hover {
   gap: 0.4em;
   padding: 0.28em 0.58em;
   border-radius: 8px;
-  background: rgba(47, 105, 84, 0.09);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.09));
   font-size: 0.78em;
   color: var(--qi-ink, #234237);
 }
@@ -3615,7 +3615,7 @@ button.diary-sched-quickdone {
   font-size: 0.95em;
   font-weight: 600;
   background: var(--qi-accent, #2f6954);
-  color: #ffffff !important;
+  color: var(--hu-on-accent, #ffffff) !important;
   border: 0;
   cursor: pointer;
   box-shadow: none;
@@ -3664,7 +3664,7 @@ button.diary-sched-quickdone {
   padding: 0.56em 0.85em;
   border-radius: 12px;
   border: 1px solid var(--qi-border, rgba(71, 108, 94, 0.22));
-  background: linear-gradient(135deg, rgba(47, 105, 84, 0.065), rgba(255, 255, 255, 0.66));
+  background: linear-gradient(135deg, var(--hu-accent-soft, rgba(47, 105, 84, 0.065)), var(--hu-panel, rgba(255, 255, 255, 0.66)));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -3723,7 +3723,7 @@ button.diary-check-btn {
   transition: transform 110ms ease, background-color 130ms ease;
 }
 button.diary-check-btn:hover {
-  background: rgba(47, 105, 84, 0.09);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.09));
   transform: scale(1.06);
 }
 button.diary-check-btn:active {
@@ -3735,24 +3735,24 @@ button.diary-check-btn svg.diary-check-svg {
   display: block;
 }
 button.diary-check-btn .dc-frame {
-  fill: rgba(255, 255, 255, 0.88);
-  stroke: rgba(71, 108, 94, 0.56);
+  fill: var(--hu-surface-raised, rgba(255, 255, 255, 0.88));
+  stroke: var(--hu-muted, rgba(71, 108, 94, 0.56));
   stroke-width: 1.55;
   transition: stroke 120ms ease, fill 120ms ease;
 }
 button.diary-check-btn:hover .dc-frame {
   stroke: var(--qi-accent, #2f6954);
-  fill: #ffffff;
+  fill: var(--hu-surface-raised, #ffffff);
 }
 button.diary-check-btn.is-partial .dc-frame {
-  fill: rgba(242, 237, 223, 0.86);
-  stroke: #a86d24;
+  fill: var(--hu-warning-soft, rgba(242, 237, 223, 0.86));
+  stroke: var(--hu-warning, #a86d24);
 }
 button.diary-check-btn.is-partial .dc-half {
-  fill: #b67626;
+  fill: var(--hu-warning, #b67626);
 }
 button.diary-check-btn.is-partial:hover {
-  background: rgba(182, 118, 38, 0.12);
+  background: var(--hu-warning-soft, rgba(182, 118, 38, 0.12));
 }
 button.diary-check-btn.is-done .dc-fill {
   fill: var(--qi-accent, #2f6954);
@@ -3761,18 +3761,18 @@ button.diary-check-btn.is-done .dc-fill {
 }
 button.diary-check-btn.is-done .dc-tick {
   fill: none;
-  stroke: #ffffff;
+  stroke: var(--hu-on-accent, #ffffff);
   stroke-width: 2.15;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 button.diary-check-btn.is-canceled .dc-frame {
-  fill: rgba(120, 140, 132, 0.12);
-  stroke: rgba(120, 140, 132, 0.55);
+  fill: var(--hu-bg-secondary, rgba(120, 140, 132, 0.12));
+  stroke: var(--hu-muted, rgba(120, 140, 132, 0.55));
 }
 button.diary-check-btn.is-canceled .dc-dash {
   fill: none;
-  stroke: rgba(96, 114, 106, 0.9);
+  stroke: var(--hu-muted, rgba(96, 114, 106, 0.9));
   stroke-width: 2;
   stroke-linecap: round;
 }
@@ -3790,30 +3790,30 @@ button.diary-check-btn.is-canceled .dc-dash {
 
 .diary-pill.is-partial,
 .diary-badge.is-partial {
-  color: #8f5716;
-  background: rgba(182, 118, 38, 0.13);
-  border-color: rgba(182, 118, 38, 0.34);
+  color: var(--hu-warning, #8f5716);
+  background: var(--hu-warning-soft, rgba(182, 118, 38, 0.13));
+  border-color: var(--hu-border, rgba(182, 118, 38, 0.34));
 }
 
 button.diary-subtype-chip.is-status-partial.is-active {
-  background: rgba(182, 118, 38, 0.18);
-  border-color: #a86d24;
-  color: #8a5111;
+  background: var(--hu-warning-soft, rgba(182, 118, 38, 0.18));
+  border-color: var(--hu-warning, #a86d24);
+  color: var(--hu-warning, #8a5111);
 }
 button.diary-subtype-chip.is-status-done.is-active {
-  background: rgba(47, 105, 84, 0.18);
-  border-color: var(--qi-accent, #2f6954);
-  color: var(--qi-accent, #2f6954);
+  background: var(--hu-success-soft, rgba(47, 105, 84, 0.18));
+  border-color: var(--hu-success, var(--qi-accent, #2f6954));
+  color: var(--hu-success, var(--qi-accent, #2f6954));
 }
 button.diary-subtype-chip.is-status-canceled.is-active {
-  background: rgba(120, 140, 132, 0.18);
-  border-color: rgba(100, 118, 110, 0.55);
-  color: #4d6258;
+  background: var(--hu-bg-secondary, rgba(120, 140, 132, 0.18));
+  border-color: var(--hu-muted, rgba(100, 118, 110, 0.55));
+  color: var(--hu-muted, #4d6258);
 }
 
 .diary-task-item .diary-sched-icon-btn.is-quick-done {
   opacity: 0.36;
-  color: var(--qi-accent, #2f6954);
+  color: var(--hu-link, var(--qi-accent, #2f6954));
 }
 .diary-task-item:hover .diary-sched-icon-btn.is-quick-done {
   opacity: 1;
@@ -3836,7 +3836,7 @@ button.diary-subtype-chip.is-status-canceled.is-active {
 .dm-toast {
   margin: 0 !important;
   font-size: 0.84em;
-  color: var(--dm-accent);
+  color: var(--hu-link, var(--dm-accent));
 }
 .dm-toast[data-tone="error"] {
   color: var(--qi-danger, #924e48);
@@ -3848,8 +3848,8 @@ button.diary-subtype-chip.is-status-canceled.is-active {
 .dm-composer {
   padding: 0.85em 1em;
   border-radius: 14px;
-  border: 1px solid rgba(47, 105, 84, 0.28);
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.86), rgba(238, 246, 240, 0.92));
+  border: 1px solid var(--hu-border, rgba(47, 105, 84, 0.28));
+  background: linear-gradient(155deg, var(--hu-surface, rgba(255, 255, 255, 0.86)), var(--hu-panel, rgba(238, 246, 240, 0.92)));
   box-shadow: var(--qi-shadow, 0 4px 16px rgba(35, 66, 55, 0.05));
   display: grid;
   gap: 0.55em;
@@ -3875,8 +3875,8 @@ button.diary-subtype-chip.is-status-canceled.is-active {
   resize: vertical;
   padding: 0.65em 0.8em;
   border-radius: 10px;
-  border: 1px solid rgba(71, 108, 94, 0.28);
-  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.28));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.92));
   color: var(--dm-ink);
   font-family: inherit;
   font-size: 0.94em;
@@ -3885,7 +3885,7 @@ button.diary-subtype-chip.is-status-canceled.is-active {
 .dm-composer-input:focus {
   outline: none;
   border-color: var(--dm-accent);
-  box-shadow: 0 0 0 2px rgba(47, 105, 84, 0.14);
+  box-shadow: 0 0 0 2px var(--hu-focus, rgba(47, 105, 84, 0.14));
 }
 .dm-tag-row {
   display: flex;
@@ -3923,7 +3923,7 @@ button.diary-subtype-chip.is-status-canceled.is-active {
   padding: 0.65em 0.82em;
   border-radius: 12px;
   border: 1px solid var(--dm-border);
-  background: rgba(255, 255, 255, 0.52);
+  background: var(--hu-panel, rgba(255, 255, 255, 0.52));
 }
 .dm-filter-top {
   display: flex;
@@ -3949,8 +3949,8 @@ button.diary-subtype-chip.is-status-canceled.is-active {
   height: 32px;
   padding: 4px 10px;
   border-radius: 8px;
-  border: 1px solid rgba(71, 108, 94, 0.26);
-  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.26));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.9));
   color: var(--dm-ink);
   font-size: 0.84em;
 }
@@ -3975,7 +3975,7 @@ button.diary-subtype-chip.is-status-canceled.is-active {
   padding: 0.65em 0.8em;
   border-radius: 10px;
   border: 1px dashed var(--dm-accent);
-  background: rgba(47, 105, 84, 0.075);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.075));
 }
 .dm-assemble-row {
   display: flex;
@@ -3986,7 +3986,7 @@ button.diary-subtype-chip.is-status-canceled.is-active {
 .dm-assemble-count {
   font-size: 0.82em;
   font-weight: 700;
-  color: var(--dm-accent);
+  color: var(--hu-link, var(--dm-accent));
 }
 .dm-assemble-title {
   flex: 1 1 220px;
@@ -4006,21 +4006,21 @@ button.diary-subtype-chip.is-status-canceled.is-active {
   border-radius: 13px;
   border: 1px solid var(--dm-border);
   border-left: 3.5px solid var(--dm-accent);
-  background: rgba(255, 255, 255, 0.74);
-  box-shadow: 0 3px 12px rgba(35, 66, 55, 0.04);
+  background: var(--hu-surface, rgba(255, 255, 255, 0.74));
+  box-shadow: var(--hu-shadow, 0 3px 12px rgba(35, 66, 55, 0.04));
   display: grid;
   gap: 0.45em;
 }
 .dm-card.is-growing {
-  border-left-color: #245e6d;
+  border-left-color: var(--hu-success, #245e6d);
 }
 .dm-card.is-archived {
-  border-left-color: rgba(71, 108, 94, 0.45);
-  background: rgba(238, 246, 240, 0.56);
+  border-left-color: var(--hu-muted, rgba(71, 108, 94, 0.45));
+  background: var(--hu-bg-secondary, rgba(238, 246, 240, 0.56));
 }
 .dm-card.is-selected {
   border-color: var(--dm-accent);
-  box-shadow: 0 0 0 2px rgba(47, 105, 84, 0.16);
+  box-shadow: 0 0 0 2px var(--hu-focus, rgba(47, 105, 84, 0.16));
 }
 .dm-card-head {
   display: flex;
@@ -4050,7 +4050,7 @@ button.diary-subtype-chip.is-status-canceled.is-active {
 .dm-threads {
   margin-top: 0.12em;
   padding-left: 0.75em;
-  border-left: 2px solid rgba(47, 105, 84, 0.28);
+  border-left: 2px solid var(--hu-border, rgba(47, 105, 84, 0.28));
   display: grid;
   gap: 0.26em;
 }
@@ -4066,7 +4066,7 @@ button.diary-subtype-chip.is-status-canceled.is-active {
   font-size: 0.8em;
   font-variant-numeric: tabular-nums;
   color: var(--dm-muted);
-  background: rgba(47, 105, 84, 0.08);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.08));
   padding: 0.05em 0.42em;
   border-radius: 5px;
 }
@@ -4087,8 +4087,8 @@ button.diary-subtype-chip.is-status-canceled.is-active {
   font-weight: 700;
   padding: 0.06em 0.48em;
   border-radius: 999px;
-  background: rgba(56, 106, 80, 0.13);
-  color: #386a50;
+  background: var(--hu-success-soft, rgba(56, 106, 80, 0.13));
+  color: var(--hu-success, #386a50);
 }
 .dm-card-actions {
   display: flex;
@@ -4101,8 +4101,8 @@ button.diary-subtype-chip.is-status-canceled.is-active {
   margin-top: 0.25em;
   padding: 0.65em 0.78em;
   border-radius: 10px;
-  border: 1px dashed rgba(47, 105, 84, 0.3);
-  background: rgba(238, 246, 240, 0.72);
+  border: 1px dashed var(--hu-border, rgba(47, 105, 84, 0.3));
+  background: var(--hu-panel, rgba(238, 246, 240, 0.72));
   display: grid;
   gap: 0.48em;
 }
@@ -4139,15 +4139,15 @@ button.dm-append-candidate {
   text-align: left;
   padding: 0.34em 0.65em;
   border-radius: 8px;
-  border: 1px solid rgba(71, 108, 94, 0.2);
-  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.2));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.82));
   color: var(--dm-ink);
   font-size: 0.82em;
   cursor: pointer;
 }
 button.dm-append-candidate:hover {
   border-color: var(--dm-accent);
-  background: rgba(47, 105, 84, 0.08);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.08));
 }
 
 button.dm-primary-btn,
@@ -4176,7 +4176,7 @@ button.dm-primary-btn {
   font-size: 0.85em;
   font-weight: 600;
   background: var(--dm-accent);
-  color: #ffffff !important;
+  color: var(--hu-on-accent, #ffffff) !important;
   border: 1px solid var(--dm-accent);
 }
 button.dm-primary-btn.is-sm {
@@ -4191,32 +4191,32 @@ button.dm-accent-btn {
   border-radius: 8px;
   font-size: 0.79em;
   font-weight: 600;
-  background: rgba(47, 105, 84, 0.11);
-  color: var(--dm-accent);
-  border: 1px solid rgba(47, 105, 84, 0.26);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.11));
+  color: var(--hu-link, var(--dm-accent));
+  border: 1px solid var(--hu-border, rgba(47, 105, 84, 0.26));
 }
 button.dm-accent-btn.is-active,
 button.dm-accent-btn:hover {
   background: var(--dm-accent);
-  color: #ffffff !important;
+  color: var(--hu-on-accent, #ffffff) !important;
 }
 button.dm-ghost-btn {
   padding: 0.24em 0.64em;
   border-radius: 8px;
   font-size: 0.78em;
   font-weight: 600;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.72));
   color: var(--dm-muted);
-  border: 1px solid rgba(71, 108, 94, 0.22);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.22));
 }
 button.dm-ghost-btn:hover {
   border-color: var(--dm-accent);
   color: var(--dm-ink);
 }
 button.dm-ghost-btn.is-danger:hover {
-  border-color: #924e48;
-  color: #924e48;
-  background: rgba(146, 78, 72, 0.08);
+  border-color: var(--hu-danger, #924e48);
+  color: var(--hu-danger, #924e48);
+  background: var(--hu-danger-soft, rgba(146, 78, 72, 0.08));
 }
 
 button.dm-tag-chip,
@@ -4229,9 +4229,9 @@ button.dm-select-pill {
   border-radius: 999px;
   font-size: 0.76em;
   font-weight: 600;
-  background: rgba(255, 255, 255, 0.75);
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.75));
   color: var(--dm-ink);
-  border: 1px solid rgba(71, 108, 94, 0.22);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.22));
 }
 button.dm-tag-chip.is-dashed {
   border-style: dashed;
@@ -4243,25 +4243,25 @@ button.dm-tab.is-active,
 button.dm-select-pill.is-active {
   background: var(--dm-accent);
   border-color: var(--dm-accent);
-  color: #ffffff !important;
+  color: var(--hu-on-accent, #ffffff) !important;
 }
 button.dm-card-tag {
   font-size: 0.74em;
-  color: var(--dm-accent);
-  background: rgba(47, 105, 84, 0.08);
-  border-color: rgba(47, 105, 84, 0.2);
+  color: var(--hu-link, var(--dm-accent));
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.08));
+  border-color: var(--hu-border, rgba(47, 105, 84, 0.2));
 }
 button.dm-status-pill.is-inbox {
-  color: #2f6954;
-  background: rgba(47, 105, 84, 0.10);
+  color: var(--hu-link, #2f6954);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.10));
 }
 button.dm-status-pill.is-growing {
-  color: #245e6d;
-  background: rgba(36, 94, 109, 0.11);
+  color: var(--hu-success, #245e6d);
+  background: var(--hu-success-soft, rgba(36, 94, 109, 0.11));
 }
 button.dm-status-pill.is-archived {
-  color: #48675b;
-  background: rgba(120, 140, 132, 0.12);
+  color: var(--hu-muted, #48675b);
+  background: var(--hu-bg-secondary, rgba(120, 140, 132, 0.12));
 }
 
 .dm-empty {
@@ -4275,17 +4275,17 @@ button.dm-status-pill.is-archived {
 
 .dm-ext-link,
 .dm-wiki-link {
-  color: var(--dm-accent);
+  color: var(--hu-link, var(--dm-accent));
   font-weight: 600;
   text-decoration: none;
-  border-bottom: 1px dashed rgba(47, 105, 84, 0.35);
+  border-bottom: 1px dashed var(--hu-border, rgba(47, 105, 84, 0.35));
   word-break: break-word;
   overflow-wrap: anywhere;
 }
 .dm-ext-link:hover,
 .dm-wiki-link:hover {
   border-bottom-style: solid;
-  color: var(--dm-accent-strong);
+  color: var(--hu-link, var(--dm-accent-strong));
 }
 
 .dm-muted {
@@ -4299,8 +4299,8 @@ button.dm-status-pill.is-archived {
   gap: 0.45em;
   padding: 0.65em 0.85em;
   border-radius: 12px;
-  border: 1px solid rgba(71, 108, 94, 0.22);
-  background: rgba(244, 249, 246, 0.88);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.22));
+  background: var(--hu-panel, rgba(244, 249, 246, 0.88));
 }
 
 .dm-period-pills {
@@ -4314,15 +4314,15 @@ button.dm-period-chip {
   border-radius: 999px;
   font-size: 0.78em;
   font-weight: 600;
-  border: 1px solid rgba(71, 108, 94, 0.24);
-  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.24));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.82));
   color: var(--dm-ink, #1d3228);
   cursor: pointer;
 }
 button.dm-period-chip.is-active {
   background: var(--dm-accent, #2f6954);
   border-color: var(--dm-accent, #2f6954);
-  color: #ffffff;
+  color: var(--hu-on-accent, #ffffff);
 }
 
 .dm-period-meta {
@@ -4341,14 +4341,14 @@ button.dm-card-date-btn {
   border-radius: 999px;
   font-size: 0.78em;
   font-weight: 600;
-  border: 1px dashed rgba(47, 105, 84, 0.35);
-  background: rgba(47, 105, 84, 0.06);
-  color: var(--dm-accent, #2f6954);
+  border: 1px dashed var(--hu-border, rgba(47, 105, 84, 0.35));
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.06));
+  color: var(--hu-link, var(--dm-accent, #2f6954));
   cursor: pointer;
 }
 button.dm-period-link-btn:hover,
 button.dm-card-date-btn:hover {
-  background: rgba(47, 105, 84, 0.14);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.14));
   border-style: solid;
 }
 
@@ -4359,9 +4359,9 @@ button.dm-card-date-btn:hover {
   margin-top: 0.85em;
   padding: 0.82em 0.95em;
   border-radius: 13px;
-  border: 1px solid rgba(71, 108, 94, 0.22);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.22));
   border-left: 3.5px solid var(--qi-accent, #2f6954);
-  background: rgba(246, 250, 247, 0.86);
+  background: var(--hu-panel, rgba(246, 250, 247, 0.86));
 }
 
 .dm-diary-daily-head,
@@ -4400,8 +4400,8 @@ button.dm-card-date-btn:hover {
   min-width: 0;
   padding: 0.4em 0.7em;
   border-radius: 8px;
-  border: 1px solid rgba(71, 108, 94, 0.28);
-  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.28));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.92));
   font-size: 0.88em;
   color: var(--qi-ink, #1d3228);
 }
@@ -4426,8 +4426,8 @@ button.dm-card-date-btn:hover {
   font-size: 0.84em;
   padding: 0.34em 0.55em;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(71, 108, 94, 0.12);
+  background: var(--hu-surface, rgba(255, 255, 255, 0.78));
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.12));
 }
 
 .dm-diary-memo-time {
@@ -4504,10 +4504,10 @@ button.dm-card-date-btn:hover {
 }
 
 .diary-bento-card.is-custom.is-work { border-top: 3px solid var(--qi-accent, #2f6954); }
-.diary-bento-card.is-custom.is-sport { border-top: 3px solid #286675; }
-.diary-bento-card.is-custom.is-study { border-top: 3px solid #2e7a6d; }
-.diary-bento-card.is-custom.is-read { border-top: 3px solid #6b5699; }
-.diary-bento-card.is-custom.is-life { border-top: 3px solid #8a6221; }
+.diary-bento-card.is-custom.is-sport { border-top: 3px solid var(--hu-success, #286675); }
+.diary-bento-card.is-custom.is-study { border-top: 3px solid var(--hu-future, #2e7a6d); }
+.diary-bento-card.is-custom.is-read { border-top: 3px solid var(--hu-memo, #6b5699); }
+.diary-bento-card.is-custom.is-life { border-top: 3px solid var(--hu-warning, #8a6221); }
 .diary-bento-card.is-custom.is-other { border-top: 3px solid var(--qi-muted, #5c756b); }
 
 .diary-custom-mod-builder,
@@ -4515,8 +4515,8 @@ button.dm-card-date-btn:hover {
   margin-top: 0.65em;
   padding: 0.8em 0.95em;
   border-radius: 12px;
-  border: 1px dashed rgba(47, 105, 84, 0.34);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(238, 246, 240, 0.88));
+  border: 1px dashed var(--hu-border, rgba(47, 105, 84, 0.34));
+  background: linear-gradient(145deg, var(--hu-surface, rgba(255, 255, 255, 0.86)), var(--hu-panel, rgba(238, 246, 240, 0.88)));
   display: grid;
   gap: 0.52em;
 }
@@ -4540,8 +4540,8 @@ button.dm-card-date-btn:hover {
 .diary-custom-mod-form {
   padding: 0.58em 0.72em;
   border-radius: 10px;
-  border: 1px solid rgba(71, 108, 94, 0.18);
-  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.18));
+  background: var(--hu-surface, rgba(255, 255, 255, 0.68));
   display: grid;
   gap: 0.45em;
 }
@@ -4568,8 +4568,8 @@ button.dm-card-date-btn:hover {
   gap: 0.3em;
   padding: 0.18em 0.55em;
   border-radius: 999px;
-  border: 1px solid rgba(71, 108, 94, 0.24);
-  background: rgba(238, 246, 240, 0.85);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.24));
+  background: var(--hu-accent-soft, rgba(238, 246, 240, 0.85));
   font-size: 0.78em;
   color: var(--qi-ink, #234237);
 }
@@ -4587,7 +4587,7 @@ button.diary-mgr-pill-act {
   box-shadow: none;
 }
 button.diary-mgr-pill-act:hover {
-  color: var(--qi-accent, #2f6954);
+  color: var(--hu-link, var(--qi-accent, #2f6954));
 }
 button.diary-mgr-pill-act.is-danger:hover {
   color: var(--qi-danger, #924e48);
@@ -4606,15 +4606,15 @@ button.diary-mgr-pill-act.is-danger:hover {
   height: 30px;
   padding: 0 0.55em;
   border-radius: 8px;
-  border: 1px solid rgba(71, 108, 94, 0.28);
-  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.28));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.9));
   font-size: 0.82em;
   color: var(--qi-ink, #234237);
 }
 
 .diary-selected-tags-row {
   padding-bottom: 0.3em;
-  border-bottom: 1px dashed rgba(71, 108, 94, 0.18);
+  border-bottom: 1px dashed var(--hu-border, rgba(71, 108, 94, 0.18));
 }
 .diary-type-hint {
   font-size: 0.76em;
@@ -4631,14 +4631,14 @@ button.diary-selected-pill {
   font-weight: 600;
   border: 1px solid var(--qi-accent, #2f6954);
   background: var(--qi-accent, #2f6954);
-  color: #ffffff !important;
+  color: var(--hu-on-accent, #ffffff) !important;
   cursor: pointer;
   box-shadow: none;
 }
 button.diary-selected-pill.is-hash {
-  background: rgba(47, 105, 84, 0.15);
-  color: var(--qi-accent, #2f6954) !important;
-  border-color: rgba(47, 105, 84, 0.38);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.15));
+  color: var(--hu-link, var(--qi-accent, #2f6954)) !important;
+  border-color: var(--hu-border, rgba(47, 105, 84, 0.38));
 }
 .diary-hash-badge {
   display: inline-flex;
@@ -4647,9 +4647,9 @@ button.diary-selected-pill.is-hash {
   border-radius: 999px;
   font-size: 0.74em;
   font-weight: 600;
-  color: var(--qi-accent, #2f6954);
-  background: rgba(47, 105, 84, 0.09);
-  border: 1px solid rgba(47, 105, 84, 0.24);
+  color: var(--hu-link, var(--qi-accent, #2f6954));
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.09));
+  border: 1px solid var(--hu-border, rgba(47, 105, 84, 0.24));
 }
 button.diary-hash-badge.is-clickable {
   appearance: none;
@@ -4660,7 +4660,7 @@ button.diary-hash-badge.is-clickable {
   box-shadow: none;
 }
 button.diary-type-chip.is-focused {
-  box-shadow: 0 0 0 2px rgba(47, 105, 84, 0.34);
+  box-shadow: 0 0 0 2px var(--hu-focus, rgba(47, 105, 84, 0.34));
 }
 
 /* Quick-Memo 追记行内编辑与升华自定义目录预览 */
@@ -4692,11 +4692,11 @@ button.dm-thread-act-btn {
   box-shadow: none;
 }
 button.dm-thread-act-btn:hover {
-  background: rgba(47, 105, 84, 0.12);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.12));
   color: var(--qi-ink, #234237);
 }
 button.dm-thread-act-btn.is-danger:hover {
-  background: rgba(146, 78, 72, 0.12);
+  background: var(--hu-danger-soft, rgba(146, 78, 72, 0.12));
   color: var(--qi-danger, #924e48);
 }
 .dm-thread-edit-input {
@@ -4709,8 +4709,8 @@ button.dm-thread-act-btn.is-danger:hover {
   gap: 0.42em;
   padding: 0.5em 0.62em;
   border-radius: 8px;
-  border: 1px solid rgba(71, 108, 94, 0.18);
-  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.18));
+  background: var(--hu-surface, rgba(255, 255, 255, 0.6));
 }
 .dm-promote-field-row {
   display: flex;
@@ -4725,7 +4725,7 @@ button.dm-thread-act-btn.is-danger:hover {
 .dm-promote-preview {
   font-size: 0.76em;
   font-family: ui-monospace, monospace;
-  color: var(--qi-accent, #2f6954);
+  color: var(--hu-link, var(--qi-accent, #2f6954));
   word-break: break-all;
 }
 .dm-folder-picker {
@@ -4735,8 +4735,8 @@ button.dm-thread-act-btn.is-danger:hover {
   overflow-y: auto;
   padding: 0.35em;
   border-radius: 8px;
-  border: 1px solid rgba(71, 108, 94, 0.2);
-  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.2));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.9));
 }
 .diary-sched-sync-btn,
 .diary-task-sync-btn {
@@ -4745,4 +4745,127 @@ button.dm-thread-act-btn.is-danger:hover {
 }
 .workspace-leaf-content[data-type="markdown"] .cm-scroller {
   overflow-anchor: auto;
+}
+
+/* HY Theme · 随心记。弹窗、侧栏和周期页上的快捷按钮不一定在 .dm-workbench 内。 */
+body[data-hu-theme] {
+  --dm-accent: var(--hu-accent);
+  --dm-accent-hover: var(--hu-accent-hover);
+  --dm-accent-strong: var(--hu-link);
+  --dm-danger: var(--hu-danger);
+  --dm-ink: var(--hu-text);
+  --dm-muted: var(--hu-muted);
+  --dm-border: var(--hu-border);
+  --dm-panel: var(--hu-panel);
+}
+
+body[data-hu-theme] :is(.dm-workbench, .quick-memo-modal, .quick-memo-view-shell,
+  .dm-diary-daily-box, .diary-home-memo-bar, .diary-memo-period-box, .diary-tag-manager) {
+  color: var(--hu-text);
+}
+
+body[data-hu-theme] :is(.dm-workbench, .quick-memo-modal, .dm-diary-daily-box, .diary-tag-manager)
+  :is(input:not([type="checkbox"]), textarea, select) {
+  color: var(--hu-text);
+  background-color: var(--hu-surface-raised);
+  border-color: var(--hu-border);
+  caret-color: var(--hu-link);
+}
+
+body[data-hu-theme] :is(.dm-workbench, .quick-memo-modal, .dm-diary-daily-box, .diary-tag-manager)
+  :is(input, textarea)::placeholder {
+  color: var(--hu-muted);
+  opacity: 1;
+}
+
+body[data-hu-theme] :is(.dm-workbench, .quick-memo-modal, .dm-diary-daily-box, .diary-tag-manager)
+  :is(input:not([type="checkbox"]), textarea, select):focus {
+  border-color: var(--hu-focus);
+  box-shadow: 0 0 0 1px var(--hu-focus);
+}
+
+body[data-hu-theme] :is(.dm-tab, .dm-period-chip, .dm-tag-chip, .dm-mini-chip, .dm-select-pill):not(.is-active):hover {
+  background: var(--hu-accent-soft);
+  border-color: var(--hu-link);
+  color: var(--hu-link);
+}
+
+body[data-hu-theme] :is(.dm-ext-link, .dm-wiki-link):hover {
+  text-decoration: underline;
+}
+
+body[data-hu-theme] .dm-thread-actions {
+  opacity: 1;
+}
+
+/* HY Theme · 任务控件也用于日记首页、周期页与标签管理。 */
+body[data-hu-theme] {
+  --dt-accent: var(--hu-accent);
+  --dt-ink: var(--hu-text);
+  --dt-muted: var(--hu-muted);
+  --dt-border: var(--hu-border);
+  --dt-surface: var(--hu-panel);
+}
+
+body[data-hu-theme] .diary-task-add :is(input:not([type="checkbox"]), select) {
+  color: var(--hu-text);
+  background-color: var(--hu-surface-raised);
+  border-color: var(--hu-border);
+}
+
+body[data-hu-theme] .diary-task-add :is(input:not([type="checkbox"]), select):focus {
+  border-color: var(--hu-focus);
+  box-shadow: 0 0 0 1px var(--hu-focus);
+}
+
+body[data-hu-theme] :is(.diary-scope-tab, .diary-check-btn, .diary-primary-btn, .diary-ghost-btn):focus-visible {
+  outline: 2px solid var(--hu-focus);
+  outline-offset: 2px;
+}
+
+/* HY Theme · 表单、首页与脚本生成的卡片。旧青瓷样式对标题和选项使用了 !important。 */
+body[data-hu-theme] :is(.diary-form-field, .diary-custom-mod-form, .diary-task-inline-editor,
+  .diary-todo-composer, .diary-sched-composer, .diary-sched-row-editor)
+  :is(input:not([type="checkbox"]), textarea, select) {
+  color: var(--hu-text);
+  background-color: var(--hu-surface-raised);
+  border-color: var(--hu-border);
+  caret-color: var(--hu-link);
+}
+
+body[data-hu-theme] :is(.diary-form-field, .diary-custom-mod-form, .diary-task-inline-editor,
+  .diary-todo-composer, .diary-sched-composer, .diary-sched-row-editor)
+  :is(input:not([type="checkbox"]), textarea, select):focus {
+  border-color: var(--hu-focus);
+  box-shadow: 0 0 0 1px var(--hu-focus);
+}
+
+body[data-hu-theme] :is(.diary-task-add, .diary-form-field, .diary-custom-mod-form,
+  .diary-task-inline-editor, .diary-todo-composer, .diary-sched-composer, .diary-sched-row-editor)
+  :is(input, textarea)::placeholder {
+  color: var(--hu-muted);
+  opacity: 1;
+}
+
+body[data-hu-theme] .dashboard-home .home-action-primary,
+body[data-hu-theme] .dashboard-home .home-action-primary :is(.home-action-kicker, strong, .home-action-meta),
+body[data-hu-theme] .dashboard-daily .meal-chip[data-active="1"] {
+  color: var(--hu-on-accent) !important;
+}
+
+body[data-hu-theme] .dashboard-home .home-action-primary:hover {
+  background: var(--hu-accent-hover);
+}
+
+body[data-hu-theme] .dashboard-note .work-time-grid .dashboard-metric-value {
+  color: var(--diary-work-tone, var(--hu-text)) !important;
+}
+
+body[data-hu-theme] .dashboard-note .reading-card.diary-review-card {
+  border-color: var(--hu-border) !important;
+  background: linear-gradient(180deg, var(--hu-surface), var(--diary-review-tint)) !important;
+}
+
+body[data-hu-theme] .dashboard-note .diary-review-card .reading-card-title {
+  color: var(--diary-review-title) !important;
 }

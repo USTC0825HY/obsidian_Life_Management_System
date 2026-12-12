@@ -1,0 +1,9 @@
+{
+  "id": "hy-theme",
+  "name": "HY Theme",
+  "version": "1.0.0",
+  "minAppVersion": "1.8.7",
+  "description": "统一切换仓库、日记、日历和工作台配色，支持本机覆盖与自定义主题。",
+  "author": "Obsidian Diary & Memo OS",
+  "isDesktopOnly": false
+}

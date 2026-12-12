@@ -1,0 +1,246 @@
+/* Colour bridge. Removing the body's markers restores the original theme and all snippet defaults. */
+@media screen {
+body[data-hu-theme][data-hu-plain] {
+  --qi-paper:var(--hu-bg);
+  --qi-mist:var(--hu-bg-secondary);
+  --qi-panel:var(--hu-panel);
+  --qi-ink:var(--hu-text);
+  --qi-muted:var(--hu-muted);
+  --qi-accent:var(--hu-accent);
+  --qi-accent-hover:var(--hu-accent-hover);
+  --qi-on-accent:var(--hu-on-accent);
+  --qi-accent-soft:var(--hu-accent-soft);
+  --qi-success:var(--hu-success);
+  --qi-danger:var(--hu-danger);
+  --qi-warning:var(--hu-warning);
+  --qi-success-soft:var(--hu-success-soft);
+  --qi-warning-soft:var(--hu-warning-soft);
+  --qi-danger-soft:var(--hu-danger-soft);
+  --qi-border:var(--hu-border);
+  --qi-track:var(--hu-track);
+  --qi-shadow:var(--hu-shadow);
+  --qi-nav-ink:var(--hu-text);
+  --qi-sidebar-base:var(--hu-bg-secondary);
+  --qi-root-surface:var(--hu-bg);
+  --background-primary:var(--hu-bg);
+  --background-primary-alt:var(--hu-bg-secondary);
+  --background-secondary:var(--hu-bg-secondary);
+  --background-secondary-alt:var(--hu-bg-secondary);
+  --background-modifier-form-field:var(--hu-surface);
+  --background-modifier-border:var(--hu-border);
+  --background-modifier-border-hover:var(--hu-focus);
+  --background-modifier-border-focus:var(--hu-focus);
+  --background-modifier-hover:var(--hu-accent-soft);
+  --text-normal:var(--hu-text);
+  --text-muted:var(--hu-muted);
+  --text-faint:var(--hu-muted);
+  --text-on-accent:var(--hu-on-accent);
+  --text-accent:var(--hu-link);
+  --text-accent-hover:var(--hu-heading);
+  --text-error:var(--hu-danger);
+  --text-success:var(--hu-success);
+  --text-selection:var(--hu-selection);
+  --text-highlight-bg:var(--hu-warning-soft);
+  --interactive-normal:var(--hu-surface);
+  --interactive-hover:var(--hu-track);
+  --interactive-accent:var(--hu-accent);
+  --interactive-accent-hover:var(--hu-accent-hover);
+  --interactive-accent-rgb:var(--hu-accent-rgb);
+  --color-accent:var(--hu-accent);
+  --color-accent-1:var(--hu-accent);
+  --color-accent-2:var(--hu-accent-hover);
+  --link-color:var(--hu-link);
+  --link-color-hover:var(--hu-heading);
+  --link-external-color:var(--hu-link);
+  --link-unresolved-color:var(--hu-link);
+  --icon-color:var(--hu-muted);
+  --icon-color-hover:var(--hu-link);
+  --icon-color-focused:var(--hu-link);
+  --nav-item-color:var(--hu-muted);
+  --nav-item-color-active:var(--hu-text);
+  --nav-item-color-hover:var(--hu-text);
+  --nav-item-background-active:var(--hu-track);
+  --nav-item-background-hover:var(--hu-accent-soft);
+  --tab-text-color:var(--hu-muted);
+  --tab-text-color-active:var(--hu-text);
+  --tab-text-color-focused-active:var(--hu-text);
+  --tab-background-active:var(--hu-bg);
+  --tab-container-background:var(--hu-bg-secondary);
+  --titlebar-background:var(--hu-bg-secondary);
+  --titlebar-background-focused:var(--hu-bg-secondary);
+  --titlebar-text-color:var(--hu-muted);
+  --status-bar-background:var(--hu-bg-secondary);
+  --status-bar-text-color:var(--hu-muted);
+  --modal-background:var(--hu-bg);
+  --menu-background:var(--hu-surface-raised);
+  --prompt-background:var(--hu-surface-raised);
+  --code-background:var(--hu-code-bg);
+  --code-normal:var(--hu-text);
+  --table-header-background:var(--hu-bg-secondary);
+  --table-border-color:var(--hu-border);
+  --table-row-alt-background:var(--hu-surface);
+  --tag-background:var(--hu-accent-soft);
+  --tag-color:var(--hu-link);
+  --checkbox-color:var(--hu-accent);
+  --checkbox-color-hover:var(--hu-accent-hover);
+  --checkbox-marker-color:var(--hu-on-accent);
+  --blockquote-border-color:var(--hu-link);
+  --h1-color:var(--hu-heading);
+  --h2-color:var(--hu-heading);
+  --h3-color:var(--hu-link);
+  --h4-color:var(--hu-heading);
+  --h5-color:var(--hu-heading);
+  --h6-color:var(--hu-muted);
+  --inline-title-color:var(--hu-heading);
+  --search-result-background:var(--hu-surface);
+  --search-result-background-hover:var(--hu-track);
+  --search-highlight-bg:var(--hu-selection);
+  --search-highlight-fg:var(--hu-text);
+  --toggle-thumb-color:var(--hu-on-accent);
+  --code-styler-codeblock-background-colour:var(--hu-code-bg);
+  --code-styler-gutter-background-colour:var(--hu-code-bg);
+  --code-styler-gutter-text-colour:var(--hu-muted);
+  --code-styler-codeblock-text-colour:var(--hu-text);
+}
+body[data-hu-theme][data-hu-plain] .callout:is([data-callout="summary"],[data-callout="note"],[data-callout="info"],[data-callout="quote"]) {
+  --callout-color:var(--hu-accent-rgb);
+}
+body[data-hu-theme] :is(button,input,textarea,select,.clickable-icon):focus-visible {
+  outline-color:var(--hu-focus);
+}
+body[data-hu-theme][data-hu-plain] .workspace-split.mod-left-split :is(.nav-file-title-content,.nav-folder-title-content,.tree-item-inner,.search-result-file-title) {
+  background-color:rgba(var(--hu-bg-rgb),.24);
+}
+body[data-hu-theme] .workspace-split.mod-left-split,
+body[data-hu-theme] .workspace-leaf-content[data-type="markdown"] > .view-content {
+  position:relative; isolation:isolate;
+}
+body[data-hu-theme][data-hu-plain][data-hu-decoration] .workspace-split.mod-left-split::before,
+body[data-hu-theme][data-hu-plain][data-hu-decoration] .workspace-leaf-content[data-type="markdown"] > .view-content::before {
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  inset:auto 0 0 auto; width:min(36%,220px);height:auto;aspect-ratio:2/3;max-height:min(82%,330px);
+  opacity:var(--hu-art-opacity);background:var(--hu-decoration) right bottom / contain no-repeat;
+}
+body[data-hu-theme][data-hu-plain][data-hu-decoration] .workspace-split.mod-left-split::before {
+  inset:auto auto 0 0;width:min(85%,200px);aspect-ratio:1/2;max-height:min(80%,400px);
+  opacity:calc(var(--hu-art-opacity) * .6);background:var(--hu-side-art) left bottom / contain no-repeat;
+}
+body.theme-dark[data-hu-theme][data-hu-plain][data-hu-decoration] .workspace-split.mod-left-split::before,
+body.theme-dark[data-hu-theme][data-hu-plain][data-hu-decoration] .workspace-leaf-content[data-type="markdown"] > .view-content::before {
+  filter:brightness(1.75) saturate(.8); opacity:calc(var(--hu-art-opacity) * .76);
+}
+body[data-hu-theme][data-hu-plain] .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view,.markdown-source-view) {
+  background-color:transparent;
+  --hu-page-fill:linear-gradient(to right,rgba(var(--hu-bg-rgb),.50),var(--hu-panel) min(28px,12%),var(--hu-panel) max(calc(100% - 28px),88%),rgba(var(--hu-bg-rgb),.50));
+}
+body[data-hu-theme][data-hu-plain="true"] .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view,.markdown-source-view) {--hu-page-fill:var(--hu-bg)}
+body[data-hu-theme][data-hu-plain] .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-sizer,.cm-contentContainer),
+body[data-hu-theme][data-hu-plain] .workspace-leaf-content[data-type="markdown"] :is(.diary-plan,.diary-plan-module,.dashboard-note,.dashboard-home) .cm-sizer {
+  background:var(--hu-page-fill);
+}
+body[data-hu-theme][data-hu-plain] .workspace-leaf-content[data-type="markdown"] :is(.diary-plan,.diary-plan-module,.dashboard-note,.dashboard-home) .cm-contentContainer {background:transparent}
+body[data-hu-theme] .workspace-leaf-content[data-type="markdown"] .embedded-backlinks {background:var(--hu-panel)}
+body[data-hu-theme][data-hu-plain="true"] :is(.dashboard-metric-card,.diary-schedule-row,.diary-module-card,.dm-card,.hy-cal-sheet) {background-image:none!important}
+}
+@media print {
+  body[data-hu-theme] .workspace-split.mod-left-split::before,
+  body[data-hu-theme] .workspace-leaf-content[data-type="markdown"] > .view-content::before {display:none!important}
+}
+
+/* Theme centre. The editor and previews have their own, isolated scale. */
+.modal.hy-theme-modal{width:min(910px,94vw);max-width:94vw;max-height:92dvh;background:var(--hu-bg);color:var(--hu-text)}
+.hy-theme-modal .modal-title{color:var(--hu-heading);font-weight:650;letter-spacing:.04em;font-size:21px}
+.hy-theme-panel{color:var(--hu-text);font-size:14px;line-height:1.55;overflow-wrap:anywhere;min-width:0}
+.hy-theme-modal .modal-content.hy-theme-panel{overflow:auto;overscroll-behavior:contain;padding:2px 4px 8px}
+.hy-theme-panel *{box-sizing:border-box;min-width:0}
+.hy-theme-panel button{font-size:inherit;cursor:pointer;max-width:100%;color:var(--hu-text);min-height:32px}
+.hy-theme-panel button[hidden]{display:none}
+.hy-theme-panel :is(button,input,select,summary):focus-visible{outline:2px solid var(--hu-focus);outline-offset:1px}
+.hy-theme-panel button.mod-cta,.hy-theme-panel button.mod-cta:hover{color:var(--hu-on-accent);background:var(--hu-accent)}
+.hy-theme-panel button.mod-warning{background:var(--hu-danger-soft);color:var(--hu-danger)}
+.hy-theme-panel :is(.ht-tabs,.ht-aux,.ht-head,.ht-section,.ht-actions,.ht-dots,.ht-row,.ht-score){display:flex;align-items:center;gap:8px}
+.hy-theme-panel :is(.ht-head,.ht-section,.ht-actions){flex-wrap:wrap}
+.hy-theme-panel .ht-head{margin-bottom:16px}
+.hy-theme-panel .ht-meta{color:var(--hu-muted);font-size:.93em}
+.hy-theme-panel .ht-tabs{margin-right:auto;gap:3px;border-radius:10px;padding:3px;background:var(--hu-bg-secondary)}
+.hy-theme-panel :is(.ht-tabs button,.ht-icon,.ht-pick,.ht-add){box-shadow:none;background:transparent;border:0}
+.hy-theme-panel .ht-tabs button{padding:4px 14px;border-radius:8px}
+.hy-theme-panel .ht-tabs .is-selected{background:var(--hu-surface);color:var(--hu-link);font-weight:600;box-shadow:var(--hu-shadow)}
+.hy-theme-panel button.ht-icon{display:inline-flex;align-items:center;justify-content:center;padding:0;width:30px;border-radius:6px;color:var(--hu-muted)}
+.hy-theme-panel .ht-icon svg{width:17px;height:17px}
+.hy-theme-panel .ht-icon[aria-pressed=true] svg{fill:var(--hu-accent);stroke:var(--hu-accent)}
+.hy-theme-panel .ht-icon:hover,.hy-theme-panel .ht-add:hover{background:var(--hu-accent-soft);color:var(--hu-heading)}
+.hy-theme-panel .ht-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:13px}
+.hy-theme-panel .ht-card,.hy-theme-panel button.ht-add{background:var(--hu-surface);border:1px solid var(--hu-border);border-radius:14px;padding:5px;box-shadow:var(--hu-shadow)}
+.hy-theme-panel .ht-card:is(:hover,.is-current){border-color:var(--hu-accent)}
+.hy-theme-panel .ht-card.is-current{box-shadow:inset 0 0 0 1px var(--hu-accent)}
+.hy-theme-panel button.ht-pick{display:block;width:100%;height:auto;white-space:normal;padding:0;text-align:left;border-radius:10px}
+.hy-theme-panel .ht-card .ht-name{display:block;color:var(--hu-heading);line-height:1.45;font-weight:600;padding:8px 5px 0}
+.hy-theme-panel button.ht-add{height:100%;min-height:115px;color:var(--hu-link);background:transparent;border:1px dashed var(--hu-muted);white-space:normal}
+.hy-theme-panel .ht-aux{gap:0;padding:1px 1px 0 5px}
+.hy-theme-panel .ht-dots{margin-right:auto;gap:4px}
+.hy-theme-panel .ht-dots i{border-radius:50%;width:11px;aspect-ratio:1;border:1px solid var(--hu-border)}
+.hy-theme-panel .ht-thumb{isolation:isolate;position:relative;display:flex;height:109px;overflow:hidden;background:var(--hu-bg);border-radius:9px;color:var(--hu-text);text-align:left;font-size:11px;line-height:1.45;font-weight:400}
+.hy-theme-panel .ht-thumb::after{content:"";position:absolute;inset:0 0 0 auto;width:65%;z-index:-1;pointer-events:none;opacity:var(--ht-alpha);background:var(--ht-art) right bottom / contain no-repeat;filter:var(--ht-filter)}
+.hy-theme-panel .ht-rail{display:flex;align-items:center;flex-direction:column;width:14%;gap:8%;padding:10px 0;background:var(--hu-bg-secondary)}
+.hy-theme-panel .ht-rail i{width:40%;aspect-ratio:1;border-radius:3px;background:var(--hu-accent);opacity:.26}
+.hy-theme-panel .ht-rail i:first-child{opacity:1}
+.hy-theme-panel .ht-mini{padding:10px 9px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;white-space:nowrap}
+.hy-theme-panel .ht-mini strong{font-size:1.14em;color:var(--hu-heading);font-weight:650}
+.hy-theme-panel .ht-task::before{content:"○";color:var(--hu-pending);margin-right:.38em}
+.hy-theme-panel .ht-mid::before{content:"◐";color:var(--hu-warning)}
+.hy-theme-panel .ht-done::before{content:"✓";color:var(--hu-success)}
+.hy-theme-panel .ht-sample{margin-top:3px;background:var(--hu-accent);color:var(--hu-on-accent);padding:2px 10px;border-radius:5px;font-size:.95em}
+.hy-theme-panel .ht-section{gap:20px;margin-top:15px}
+.hy-theme-panel .ht-section>button{margin-left:auto}
+.hy-theme-panel .ht-actions{margin:14px 0}
+.hy-theme-panel .ht-ed+.ht-actions{justify-content:flex-end}
+.hy-theme-panel .ht-heading{margin:1.35em 0 .45em;font-size:1.12em;color:var(--hu-heading)}
+.hy-theme-panel .ht-heading:first-child{margin-top:0}
+.hy-theme-panel .ht-row,.hy-theme-panel .ht-score{justify-content:space-between;min-height:42px}
+.hy-theme-panel .ht-row>span{margin-right:auto}
+.hy-theme-panel :is(select,input,textarea){max-width:100%}
+.hy-theme-panel .ht-row input[type=range]{width:min(40%,182px)}
+.hy-theme-panel .ht-row select{max-width:65%;text-overflow:ellipsis}
+.hy-theme-panel .ht-check{accent-color:var(--hu-accent);min-width:18px;min-height:18px;cursor:pointer}
+.hy-theme-panel .ht-note{font-size:.95em;color:var(--hu-muted);margin:.5em 0 .8em}
+.hy-theme-panel .ht-ed{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.hy-theme-panel .ht-controls .ht-tabs{margin:12px 0;width:fit-content}
+.hy-theme-panel .ht-input,.hy-theme-panel .ht-json{width:100%}
+.hy-theme-panel .ht-json{height:45dvh;resize:vertical;font:13px/1.5 var(--font-monospace)}
+.hy-theme-panel .ht-edit-preview{position:sticky;top:2px;background:var(--hu-surface);border-radius:15px;padding:12px}
+.hy-theme-panel .ht-edit-preview .ht-large{height:202px;font-size:15px}
+.hy-theme-panel .ht-large .ht-mini{padding:17px}
+.hy-theme-panel .ht-score{border-bottom:1px solid var(--hu-border)}
+.hy-theme-panel .ht-score strong{color:var(--hu-success);font-weight:500}
+.hy-theme-panel .ht-error,.hy-theme-panel .ht-low strong{color:var(--hu-danger)}
+.hy-theme-panel .ht-color{display:grid;grid-template-columns:minmax(0,1fr) 40px 7em 52px;gap:8px;align-items:center;margin:5px 0}
+.hy-theme-panel .ht-color input:not([type=color]){font-family:var(--font-monospace);padding:4px 6px;width:100%}
+.hy-theme-panel .ht-color button{padding:3px 4px}
+.hy-theme-panel .ht-color input[type=color]{width:100%;cursor:pointer}
+.hy-theme-panel .ht-color button:disabled{opacity:.4;cursor:default}
+.hy-theme-panel .ht-advanced,.hy-theme-panel .ht-divider{margin:12px 0;border-top:1px solid var(--hu-border);padding-top:10px}
+.hy-theme-panel .ht-advanced summary{cursor:pointer;color:var(--hu-link)}
+
+/* Keep the file tree transparent over the local illustration, even in dark mode. */
+@media screen {
+body[data-hu-theme][data-hu-plain] .mod-left-split .workspace-leaf:has(> .workspace-leaf-content[data-type="file-explorer"]) {background-color:transparent}
+body[data-hu-theme] .hy-theme-panel .ht-thumb::after {mask-image:linear-gradient(to left,#000 40%,transparent 95%)}
+body[data-hu-theme] .hy-theme-panel .ht-large::after {mask-image:linear-gradient(to left,#000 50%,transparent 100%)}
+body[data-hu-theme] .hy-theme-panel .ht-grid {align-items:stretch}
+}
+
+.hy-theme-panel .ht-card{display:flex;flex-direction:column}
+.hy-theme-panel .ht-card .ht-aux{margin-top:auto}
+.hy-theme-panel :is(.ht-input,.ht-color input:not([type=color]),.ht-json){
+ color:var(--hu-text);background:var(--hu-surface);border:1px solid var(--hu-border);
+ border-radius:7px;min-height:32px;padding:5px 9px;
+}
+.hy-theme-panel .ht-input{font-weight:550;font-size:1.05em;margin:2px 0 7px}
+.hy-theme-panel .ht-card .ht-name{text-wrap:balance}
+
+.hy-theme-panel .ht-large .ht-mini {
+  margin:10px 0 10px 10px;padding:9px 13px;border-radius:8px;
+  background:color-mix(in srgb,var(--hu-surface) 70%,var(--hu-panel));
+  border:1px solid var(--hu-border);box-shadow:var(--hu-shadow);
+}

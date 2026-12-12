@@ -40,6 +40,7 @@
   --hy-cal-future:var(--color-blue,#497cb6);
   --hy-cal-memo:var(--color-purple,#ae7bd5);
 }
+.theme-dark .hy-cal-root[data-theme="hu"][data-mode="auto"],
 .theme-dark .hy-cal-root[data-theme="qingci"][data-mode="auto"],
 .hy-cal-root[data-mode="dark"] {
   --hy-cal-bg:#152721;
@@ -223,3 +224,79 @@
   .hy-cal-root button.hy-cal-cell {font-size:12px}
   .hy-cal-counts {justify-content:flex-start}
 }
+
+/* HY Theme opt-in. No UI state changes or index rebuilds when the host changes colour. */
+@media screen {
+body[data-hu-theme] .hy-cal-root[data-theme="qingci"]:not([data-mode="dark"]) {
+  --hy-cal-bg:#eef6f0;--hy-cal-surface:#f7fbf8;--hy-cal-text:#234237;
+  --hy-cal-muted:#48675b;--hy-cal-border:#d3e4d9;--hy-cal-accent:#2f6954;
+  --hy-cal-accent-hover:#245440;--hy-cal-on-accent:white;--hy-cal-done:#386a50;
+  --hy-cal-partial:#805c2c;
+}
+body.theme-dark[data-hu-theme] .hy-cal-root[data-theme="qingci"][data-mode="auto"] {
+  --hy-cal-bg:#152721;--hy-cal-surface:#1e352d;--hy-cal-text:#e3f2e7;--hy-cal-muted:#afcbbd;
+  --hy-cal-accent:#91d5b2;--hy-cal-accent-hover:#b0e6c9;--hy-cal-on-accent:#0b2c21;
+  --hy-cal-border:#365747;--hy-cal-done:#84dbab;--hy-cal-partial:#edbc78;
+}
+body[data-hu-theme] .hy-cal-root:is([data-theme="hu"],[data-theme="obsidian"])[data-decoration="bamboo"] {
+  --hy-cal-decoration:var(--hu-calendar-art,none);
+}
+body[data-hu-theme] .hy-cal-root:is([data-theme="hu"],[data-theme="obsidian"]) .hy-cal-sheet::before {opacity:calc(var(--hu-art-opacity) * .33)}
+body.theme-dark[data-hu-theme] .hy-cal-root:is([data-theme="hu"],[data-theme="obsidian"]) .hy-cal-sheet::before {filter:brightness(1.8)}
+body[data-hu-plain="true"] .hy-cal-root .hy-cal-sheet::before {display:none}
+body[data-hu-theme] .hy-cal-root:is([data-theme="hu"],[data-theme="obsidian"])[data-mode="auto"] {
+  --hy-cal-bg:var(--hu-bg);
+  --hy-cal-surface:var(--hu-surface);
+  --hy-cal-text:var(--hu-text);
+  --hy-cal-muted:var(--hu-muted);
+  --hy-cal-accent:var(--hu-accent);
+  --hy-cal-accent-hover:var(--hu-accent-hover);
+  --hy-cal-on-accent:var(--hu-on-accent);
+  --hy-cal-border:var(--hu-border);
+  --hy-cal-done:var(--hu-success);
+  --hy-cal-partial:var(--hu-warning);
+  --hy-cal-pending:var(--hu-pending);
+  --hy-cal-future:var(--hu-future);
+  --hy-cal-memo:var(--hu-memo);
+  --hy-cal-reflection:var(--hu-reflection);
+  --hy-cal-today:var(--hu-focus);
+  --hy-cal-selected:var(--hu-accent-soft);
+}
+body[data-hu-theme] .hy-cal-root[data-theme="hu"][data-mode="light"] {
+  --hy-cal-bg:var(--hu-light-bg);
+  --hy-cal-surface:var(--hu-light-surface);
+  --hy-cal-text:var(--hu-light-text);
+  --hy-cal-muted:var(--hu-light-muted);
+  --hy-cal-accent:var(--hu-light-accent);
+  --hy-cal-accent-hover:var(--hu-light-accent-hover);
+  --hy-cal-on-accent:var(--hu-light-on-accent);
+  --hy-cal-border:var(--hu-light-border);
+  --hy-cal-done:var(--hu-light-success);
+  --hy-cal-partial:var(--hu-light-warning);
+  --hy-cal-pending:var(--hu-light-pending);
+  --hy-cal-future:var(--hu-light-future);
+  --hy-cal-memo:var(--hu-light-memo);
+  --hy-cal-reflection:var(--hu-light-reflection);
+  --hy-cal-today:var(--hu-light-focus);
+  --hy-cal-selected:var(--hu-light-accent-soft);
+}
+body[data-hu-theme] .hy-cal-root[data-theme="hu"][data-mode="dark"] {
+  --hy-cal-bg:var(--hu-dark-bg);
+  --hy-cal-surface:var(--hu-dark-surface);
+  --hy-cal-text:var(--hu-dark-text);
+  --hy-cal-muted:var(--hu-dark-muted);
+  --hy-cal-accent:var(--hu-dark-accent);
+  --hy-cal-accent-hover:var(--hu-dark-accent-hover);
+  --hy-cal-on-accent:var(--hu-dark-on-accent);
+  --hy-cal-border:var(--hu-dark-border);
+  --hy-cal-done:var(--hu-dark-success);
+  --hy-cal-partial:var(--hu-dark-warning);
+  --hy-cal-pending:var(--hu-dark-pending);
+  --hy-cal-future:var(--hu-dark-future);
+  --hy-cal-memo:var(--hu-dark-memo);
+  --hy-cal-reflection:var(--hu-dark-reflection);
+  --hy-cal-today:var(--hu-dark-focus);
+  --hy-cal-selected:var(--hu-dark-accent-soft);
+}
+}
+@media print {.hy-cal-root .hy-cal-sheet::before {display:none!important}}

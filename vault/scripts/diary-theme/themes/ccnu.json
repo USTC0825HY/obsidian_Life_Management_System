@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "name": "华中师大·忠诚博雅",
+  "base": "ccnu",
+  "light": {
+    "accent": "#2B614D",
+    "background": "#F5F6E9",
+    "surface": "#FDFDF6",
+    "text": "#243C32",
+    "heading": "#714B16",
+    "link": "#785117",
+    "muted": "#475F55"
+  },
+  "dark": {
+    "accent": "#98D6B3",
+    "background": "#162620",
+    "surface": "#25352C",
+    "text": "#F1F0DE",
+    "heading": "#F4D193",
+    "link": "#EAC079"
+  },
+  "decoration": {
+    "id": "laurel",
+    "enabled": true,
+    "opacity": 0.31,
+    "panel": 0.86
+  }
+}

@@ -4,9 +4,9 @@
 
 我写日记时经常遇到一个问题。早上列了三件事，晚上只勾掉一件，另外两件呢？有时是做了一半，有时是临时改了安排。只看那两个空框，过几天我自己也想不起来。
 
-所以我给任务加了「阶段完成」和「略过」，又把日程分成两栏。左边留着早上的打算，右边写实际做了什么。最近我还写了个日历，翻到上周就能看出哪几天有事没做完。
+所以我给任务加了「阶段完成」和「略过」，又把日程分成两栏。左边留着早上的打算，右边记实际做了什么。翻到上周，日历上哪天的事情还没做完，也能一眼看到。
 
-[下载示例库 ZIP](https://github.com/USTC0825HY/obsidian_Life_Management_System/archive/refs/heads/main.zip) · [功能预览](#功能预览) · [安装与迁移](#安装与迁移) · [快捷键](#快捷键与命令) · [常见问题](#常见问题)
+[下载示例库 ZIP](https://github.com/USTC0825HY/obsidian_Life_Management_System/archive/refs/heads/main.zip) · [功能预览](#功能预览) · [11 套主题实拍](#11-套主题实拍) · [安装与迁移](#安装与迁移) · [快捷键](#快捷键与命令) · [常见问题](#常见问题)
 
 ## 功能预览
 
@@ -18,7 +18,15 @@
 
 *同一天的日记。上午、下午、晚上各有一行，临时改过的安排也看得出来。图片都可以点开看原图。*
 
-想动手试试，可以先看[安装步骤](#安装与迁移)。打开下载包里的 `vault/`，在 HY Calendar 里选 **2026 年 12 月**。示例和截图都用了虚构的记录。日历截图以 12 月 12 日为当天，其他截图还演示了编辑、追记和改计划的过程。你打开时，今天的边框和未来安排会随本机日期变化。
+截图用的是包里的虚构记录。想跟着试，可以先看[安装步骤](#安装与迁移)，再打开 HY Calendar，选 **2026 年 12 月 8 日**。日历里的「今天」和未来安排会随本机日期变化。
+
+### 换个颜色看看
+
+最初这套日记只有青瓷墨竹一个配色。后来加了日历和随心记，几处颜色得分开调。我把这些设置放到 **HY Theme** 里。点左侧的调色板，选一张卡片，文件树、日记和日历就一起换了。
+
+[![HY Theme 主题中心，11 张内置配色卡片及创建主题入口](docs/images/theme-center.png)](docs/images/theme-center.png)
+
+[对照看 11 套主题的浅色和深色](#11-套主题实拍) · [只安装 HY Theme](plugins-standalone/hy-theme/README.md)
 
 ## 每天怎么安排事情
 
@@ -82,9 +90,9 @@
 
 [![HY Calendar 深色模式下的日期标记、当日数据与月度回顾](docs/images/hy-calendar-dark.png)](docs/images/hy-calendar-dark.png)
 
-*日历可以用青瓷墨竹，也可以跟随 Obsidian 配色。明暗和竹叶背景分别调，改动只影响日历。*
+*示例库里的日历默认跟着 HY Theme 换色。喜欢一直用这张图里的绿色，可以在日历设置里单独选「青瓷墨竹」。*
 
-默认先显示数字，点「展开当日计划」才看任务和日程。日历里能看出有没有写反思，想读原文就从下方跳过去。财务只留入口，不显示金额。其他配色和年度热力图还在计划里。
+默认先显示数字，点「展开当日计划」才看任务和日程。日历里能看出有没有写反思，想读原文就从下方跳过去。财务只留入口，不显示金额。年度热力图还在计划里。
 
 ## 随手记下的想法
 
@@ -156,6 +164,7 @@
 
 | 随包插件 | 电脑上 | 手机上 |
 | --- | --- | --- |
+| [HY Theme](plugins-standalone/hy-theme/) | 点调色板切换配色，支持复制和编辑 | 可跟随仓库，也可选「仅本机」 |
 | [HY Calendar](plugins-standalone/hy-calendar/) | 侧边栏或独立标签页 | 默认独立标签页，先选日期再进日记 |
 | [Quick Memo](plugins-standalone/quick-memo/) | 羽毛笔、侧栏、极速输入 | 可以记录、追记和整理 |
 | [Diary Reminder](plugins-standalone/diary-reminder/) | 打卡和反思提醒 | 仅桌面端可用 |
@@ -164,7 +173,44 @@
 
 *随心记在窄屏上的排版预览。示例库电脑字号为 15px，手机正文和界面字号默认都是 16px，能分开调。*
 
-HY Calendar 的手机图来自 Obsidian 移动模式模拟，Android 真机还没验收。电脑和手机读写同一套 Markdown 文件，跨设备同步需要自己配置。
+电脑和手机共用同一套 Markdown 文件，跨设备同步需要自己配置。手机截图来自 Obsidian 移动布局模拟。主题中心测过 320、360、390、430px 四种宽度，Android 和 iOS 真机还没验收。
+
+## 11 套主题实拍
+
+我用 12 月 8 日那篇示例日记拍了下面这组图。每张图的左边是文件树，右边是同一个月的日历。选颜色时，我会先看中间那条只做了一半的任务，看看小字和半格的勾选框在深色背景下够不够清楚。
+
+这些图截自 Windows 上的 Obsidian 1.15.1。点图可以看原尺寸。明暗跟随你这台设备上的 Obsidian，晚上切到深色，选过的配色会保留。
+
+| 浅色 | 深色 |
+| :---: | :---: |
+| [![青瓷墨竹浅色，竹叶和浅青纸面，左侧为文件树，中间是日记，右侧为日历](docs/images/theme-qingci-light.png)](docs/images/theme-qingci-light.png)<br>**青瓷墨竹** | [![青瓷墨竹深色，12 月 8 日的任务、标签和日历](docs/images/theme-qingci-dark.png)](docs/images/theme-qingci-dark.png)<br>竹叶和浅青纸面 |
+| [![深海湛蓝浅色，远山、海浪，左侧为文件树，中间是日记，右侧为日历](docs/images/theme-ocean-light.png)](docs/images/theme-ocean-light.png)<br>**深海湛蓝** | [![深海湛蓝深色，12 月 8 日的任务、标签和日历](docs/images/theme-ocean-dark.png)](docs/images/theme-ocean-dark.png)<br>远山、海浪 |
+| [![紫藤暮色浅色，藤架上的花串，左侧为文件树，中间是日记，右侧为日历](docs/images/theme-wisteria-light.png)](docs/images/theme-wisteria-light.png)<br>**紫藤暮色** | [![紫藤暮色深色，12 月 8 日的任务、标签和日历](docs/images/theme-wisteria-dark.png)](docs/images/theme-wisteria-dark.png)<br>藤架上的花串 |
+| [![樱花浅绯浅色，樱花枝与落瓣，左侧为文件树，中间是日记，右侧为日历](docs/images/theme-sakura-light.png)](docs/images/theme-sakura-light.png)<br>**樱花浅绯** | [![樱花浅绯深色，12 月 8 日的任务、标签和日历](docs/images/theme-sakura-dark.png)](docs/images/theme-sakura-dark.png)<br>樱花枝与落瓣 |
+| [![秋日琥珀浅色，米黄书页和枫叶，左侧为文件树，中间是日记，右侧为日历](docs/images/theme-amber-light.png)](docs/images/theme-amber-light.png)<br>**秋日琥珀** | [![秋日琥珀深色，12 月 8 日的任务、标签和日历](docs/images/theme-amber-dark.png)](docs/images/theme-amber-dark.png)<br>米黄书页和枫叶 |
+| [![森林松绿浅色，雾里的松林，左侧为文件树，中间是日记，右侧为日历](docs/images/theme-forest-light.png)](docs/images/theme-forest-light.png)<br>**森林松绿** | [![森林松绿深色，12 月 8 日的任务、标签和日历](docs/images/theme-forest-dark.png)](docs/images/theme-forest-dark.png)<br>雾里的松林 |
+| [![暗夜星辰浅色，弯月与星轨，左侧为文件树，中间是日记，右侧为日历](docs/images/theme-midnight-light.png)](docs/images/theme-midnight-light.png)<br>**暗夜星辰** | [![暗夜星辰深色，12 月 8 日的任务、标签和日历](docs/images/theme-midnight-dark.png)](docs/images/theme-midnight-dark.png)<br>弯月与星轨 |
+| [![极简黑白浅色，细线网格，左侧为文件树，中间是日记，右侧为日历](docs/images/theme-monochrome-light.png)](docs/images/theme-monochrome-light.png)<br>**极简黑白** | [![极简黑白深色，12 月 8 日的任务、标签和日历](docs/images/theme-monochrome-dark.png)](docs/images/theme-monochrome-dark.png)<br>细线网格 |
+| [![中科大·红专并进浅色，红砖楼、书页与原子轨道，左侧为文件树，中间是日记，右侧为日历](docs/images/theme-campus-light.png)](docs/images/theme-campus-light.png)<br>**中科大·红专并进** | [![中科大·红专并进深色，12 月 8 日的任务、标签和日历](docs/images/theme-campus-dark.png)](docs/images/theme-campus-dark.png)<br>红砖楼、书页与原子轨道 |
+| [![华中师大·忠诚博雅浅色，桂花和校舍，左侧为文件树，中间是日记，右侧为日历](docs/images/theme-ccnu-light.png)](docs/images/theme-ccnu-light.png)<br>**华中师大·忠诚博雅** | [![华中师大·忠诚博雅深色，12 月 8 日的任务、标签和日历](docs/images/theme-ccnu-dark.png)](docs/images/theme-ccnu-dark.png)<br>桂花和校舍 |
+| [![卫星·宇宙浅色，太阳翼和地球弧光，左侧为文件树，中间是日记，右侧为日历](docs/images/theme-satellite-light.png)](docs/images/theme-satellite-light.png)<br>**卫星·宇宙** | [![卫星·宇宙深色，12 月 8 日的任务、标签和日历](docs/images/theme-satellite-dark.png)](docs/images/theme-satellite-dark.png)<br>太阳翼和地球弧光 |
+
+两套校园配色里，中科大的「红专并进」用了红砖楼和深蓝标题，华中师大的「忠诚博雅」配了桂花和校园绿。图案是为这套日记画的，没用学校的校徽。「暗夜星辰」画的是月亮和星轨，「卫星·宇宙」里能看到太阳翼和地球的弧光。
+
+<details>
+<summary>怎么调竹影、给手机单独换色，或者做一套自己的配色？</summary>
+
+[![深色主题中心，当前选中卫星·宇宙](docs/images/theme-center-dark.png)](docs/images/theme-center-dark.png)
+
+- **想留着颜色，去掉底图**，在命令面板里搜「切换纯色模式」。如果只是日历上的装饰挡了日期，在「设置 → HY Theme」里单独关掉「日历背景装饰」。
+- **只想改手机**，先勾「仅本机」，再选卡片。以后想跟电脑用同一套，运行「恢复仓库配色」。两边要同步配色，所用的同步工具还得传输 HY Theme 的插件设置。
+- **想自己调色**，点卡片旁的「…」，选「复制为新主题」。改完主色和底色，分别看看浅色和深色下的文字、链接和按钮。点「保存并使用」才会应用到仓库。
+
+[![复制华中师大配色后的编辑窗口，左侧调整色值和装饰，右侧预览并显示对比度](docs/images/theme-editor.png)](docs/images/theme-editor.png)
+
+分享时用「导出主题」得到一份 JSON。接收方可以粘贴，也可以选择本地文件，先预览再保存。重名会另存一份。自己的收藏和设备设置不用一起发出去。
+
+</details>
 
 ## 安装与迁移
 
@@ -173,16 +219,17 @@ HY Calendar 的手机图来自 Obsidian 移动模式模拟，Android 真机还�
 我建议先试着改一条示例待办，再决定要把哪些功能带到自己的库里。勾选任务、追加随心记、保存反思都会改动 Markdown 文件，所以请把下载的 ZIP 解压到现有 Obsidian 库之外。
 
 1. 在 Obsidian 里选择「打开本地仓库」，找到和 `README.md` 同级的 **`vault` 文件夹**。打开后应该直接看到 `日记`、`模板` 和 `scripts`。复制文件时记得带上隐藏目录 `.obsidian`。
-2. 打开「设置 → 第三方插件」。先检查包里的脚本，确认可信后再允许第三方插件运行。想把三款插件都试一遍，建议使用 Obsidian **1.7.2 或更高版本**。
-3. 先按下面的表启用你感兴趣的部分。三款自研插件已经随包提供。首次使用日记看板，还需要从社区插件市场安装 Dataview。
+2. 打开「设置 → 第三方插件」。先检查包里的脚本，确认可信后再允许第三方插件运行。四款插件都想试，桌面版请用 **Obsidian 1.8.7 或更高版本**。
+3. 四款自研插件都在包里，按需启用。只想换配色，可以直接试第一项。
 
 | 想先试什么 | 需要什么 |
 | --- | --- |
+| 切换整套配色 | 启用 **HY Theme**，点调色板或运行「打开主题中心」。先试配色无需安装 Dataview。 |
 | 选日期、看进度、翻周记 | 启用 **HY Calendar**。月历自己读取库里的脚本，无需先装 Dataview 或社区插件 Calendar。 |
 | 记一条随心记、追记、整理草稿 | 启用 **Quick Memo**，点功能区的羽毛笔。原生工作台可独立打开。 |
 | 桌面定时打卡、写反思 | 启用 **Diary Reminder**，先看一遍提醒时间和免打扰时段。 |
 | 日记看板、周期统计、文档版随心记 | 安装并启用 **Dataview**，在设置里打开 `Enable JavaScript Queries` 和 `Enable Inline JavaScript Queries`。 |
-| 调整竹影、配色和手机字号 | 启用随包提供的 **Style Settings**，在「外观」里核对主题与样式片段。 |
+| 调整青瓷竹影和手机字号 | 启用随包提供的 **Style Settings**，在「外观」里核对主题与样式片段。 |
 
 **试一遍日期跳转。** 打开 HY Calendar，点「年月」，输入 `2026`，选 12 月，再点 **8 日**。桌面会打开[示例日记](vault/日记/日记/2026-12-08.md)，手机默认先显示摘要，再点「打开日记」。切到阅读视图，可以看到三条进度不同的待办和早、中、晚三段日程。把一条任务改成已完成，关掉这篇日记再打开，看看状态有没有保存。
 
@@ -217,6 +264,7 @@ HY Calendar 的手机图来自 Obsidian 移动模式模拟，Android 真机还�
 
 在目标库的 `.obsidian/plugins/` 下放入所选插件的完整目录。下面的其他路径都以目标库根目录为起点。插件最低版本要求可在各自的 `manifest.json` 里查看。
 
+- **[HY Theme](plugins-standalone/hy-theme/)** 要求 Obsidian 1.8.7。连同 [scripts/diary-theme/](vault/scripts/diary-theme/) 一起复制，保留其中的主题和装饰文件。启用 [qingci-ink.css](vault/.obsidian/snippets/qingci-ink.css) 可使用原有竹叶和手机触控样式。升级时保留自己的 `data.json`，里面有收藏和自定义主题。
 - **[HY Calendar](plugins-standalone/hy-calendar/)** 要求 Obsidian 1.7.2。保留 `scripts/diary-calendar/` 和 `scripts/diary-shared/`，以及 `diary-plan`、`diary-tasks`、`diary-memo` 各自的 `data.js` 与 `diary-period/model.js`，它们都在 `scripts/` 下。带上日、周、季、年四套模板与共享配置。装好后运行「检查日历依赖」。要打开并使用完整日记看板，建议保留整个 `scripts/` 并安装 Dataview。
 - **[Quick Memo](plugins-standalone/quick-memo/)** 要求 Obsidian 1.4.0。复制 `scripts/diary-memo/`、`scripts/diary-shared/`、随心记卡片模板和作品孵化模板，合并共享配置。使用文档版时还要保留[工作台笔记](vault/00_Inbox_收集箱/个人随记/00_随心记工作台.md)的相对路径，并安装 Dataview。
 - **[Diary Reminder](plugins-standalone/diary-reminder/)** 要求桌面版 Obsidian 1.4.0。按下文的目录放置笔记和模板。需要在弹窗中写回反思时，保留日记里的二级标题 `## 反思`。使用周期提醒时也要带上对应的周期模板。
@@ -237,7 +285,7 @@ vault/
 │   └── 随心记流/              每月一个 YYYY-MM.md
 ├── 00_工作与项目/             示例项目页
 ├── 02_成长与创作/             阅读、永久笔记与作品输出
-├── scripts/                   日历、看板、随心记和测试
+├── scripts/                   主题、日历、看板、随心记和测试
 ├── 日记/
 │   ├── 00_日记中心.md
 │   ├── 日记/                  每日计划与反思
@@ -264,9 +312,9 @@ vault/
 
 ### 按设备调整外观和提醒
 
-在「设置 → HY Calendar」里可以分别指定桌面和手机的打开位置。配色可选青瓷墨竹或跟随 Obsidian，明暗、竹叶装饰、布局密度和动画都能单独调。共享屏幕时，可以关闭悬停预览，保持任务和计划正文折叠。
+在「设置 → HY Calendar」里能分别指定电脑和手机的打开位置。日历配色有「跟随 Diary & Memo OS」「青瓷墨竹」「跟随 Obsidian」三项。选第一项，明暗设为自动，就能跟着主题中心一起切换。共享屏幕时，可以关掉悬停预览，保持任务和计划正文折叠。
 
-示例库的桌面基础字号为 `15px`。手机上可在「Style Settings → 青绿墨竹 · Qingci Ink」分别调整正文字号、工作台与界面字号，默认都是 `16px`。**本次更新尚未在 Android 真机上验证**，建议先用示例库试一下点击日期、展开摘要和输入长文本。
+示例库的桌面基础字号为 `15px`。手机上可在「Style Settings → 青绿墨竹 · Qingci Ink」分别调整正文字号、工作台与界面字号，默认都是 `16px`。
 
 桌面提醒可按作息修改时刻、重复周期和免打扰时段。希望写完反思就跳过提醒，可以开启「仅在事项未完成时提醒」，同时取消对应规则的「忽略已完成直接强制提醒」。点「立即测试提醒弹窗」检查效果。
 
@@ -286,6 +334,7 @@ vault/
 
 从命令面板先搜插件名，再选操作。常用的可以在「设置 → 快捷键」里自己绑定。
 
+- **HY Theme** 可以搜「打开主题中心」「切换收藏主题」「切换纯色模式」「恢复青瓷墨竹」或「恢复仓库配色」。默认没绑快捷键。
 - **HY Calendar** 提供「打开日历」「在右侧边栏打开」「在独立标签页打开」「返回今天」「打开今日日记」「定位当前日记」「打开本周周记」「刷新日历」「检查日历依赖」。「返回今天」只改变选中的日期。
 - **Quick Memo** 可按默认配置打开，也能指定主标签页、左侧栏或右侧栏。另有「打开极速输入弹窗」与「打开当月灵感流文件」。后一条命令会在当月文件缺失时写入一条初始化记录。只想查看某天时，用日历的「查看随心记」即可。
 - **Diary Reminder** 可搜索「打开今日打卡与反思自检窗口」「快速记录今日总结与反思」或「测试当前打卡定时提醒」。
@@ -293,6 +342,15 @@ vault/
 </details>
 
 ## 常见问题
+
+<details>
+<summary>找不到调色板，或者日历没跟着换色</summary>
+
+在命令面板里搜「打开主题中心」。能打开就检查「设置 → HY Theme → 显示侧边栏图标」。找不到命令时，请确认已启用插件，且仓库里有 `scripts/diary-theme/registry.js`。只复制插件文件夹会缺少配色和脚本。
+
+日历一直是绿色时，先看看是否固定选了「青瓷墨竹」。缺图可以运行 HY Theme 设置页里的「检查主题兼容性」，再核对 `qingci-ink` 和 `assets/`。想恢复原来的样式，停用 HY Theme 即可，保留插件配置就能留下自定义配色。
+
+</details>
 
 <details>
 <summary>日历没有图标、选错日期、周记跨年或统计不完整</summary>
@@ -342,23 +400,26 @@ Diary Reminder 只在桌面运行，使用这个发行包时请保持 Obsidian �
 
 ## 开发与贡献
 
+[diary-theme](vault/scripts/diary-theme/) 负责配色。内置主题在 `themes/`，装饰在 `assets/`，对应关系写在 `registry.js`。换色只更新样式，日历仍停在原来的日期，写到一半的追记也会保留。
+
 [脚本目录](vault/scripts/)中，`diary-calendar` 负责日历，`diary-shared/note-navigation.js` 负责日期跳转和确认创建。`diary-tasks` 与 `diary-plan` 处理待办、日程和模块，`diary-period` 与 `diary-views` 负责周期汇总。原生和文档版工作台共用 `diary-memo`。调整解析规则后，请在两个入口都试一次。
 
-在项目根目录打开终端，使用 **Node.js 22** 运行下面三套测试，只需内置模块。
+在项目根目录打开终端，使用 **Node.js 22** 运行下面四套测试，只需内置模块。
 
 ```sh
 cd vault
 node scripts/_verify/verify_memo_v1.mjs
 node scripts/_verify/verify_v25.mjs
 node scripts/_verify/verify_calendar_v1.mjs
+node scripts/_verify/verify_theme_v1.mjs
 ```
 
-三套测试分别覆盖随心记和创作、共享配置与模块、日历导航与隐私。确认退出码均为 `0`，再用独立副本试一遍改过的操作。请注明实际测试的平台，特别是手机上的交互。
+四套测试依次检查随心记与创作、共享配置与模块、日历导航与隐私，以及主题切换、导入和恢复。确认退出码均为 `0`，再用独立副本试一遍改过的操作。请注明实际测试的平台，特别是手机上的交互。
 
 <details>
 <summary>提交前检查代码和隐私</summary>
 
-- 核对 `vault/.obsidian/plugins/` 与 `plugins-standalone/` 中同一插件的程序和样式。Quick Memo 与 HY Calendar 使用 Obsidian 仓库接口，避免引入桌面专用依赖。
+- 核对 `vault/.obsidian/plugins/` 与 `plugins-standalone/` 中同一插件的程序和样式。HY Theme、Quick Memo 和 HY Calendar 使用 Obsidian 仓库接口，避免引入桌面专用依赖。
 - 改随心记样式时，核对 `scripts/diary-memo/view.css`、`diary-dashboard-v2.css` 中的随心记区块和 `quick-memo/styles.css`。日历样式只作用于日历自身。
 - 请用虚构数据复现问题。检查文件列表、截图四周和暂存差异，排除真实日记、随心记、账单、个人配置、账号、同步凭据和本地备份。`.gitignore` 只能过滤其中一部分。
 

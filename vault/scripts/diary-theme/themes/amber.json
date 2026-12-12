@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "name": "秋日琥珀",
+  "base": "amber",
+  "light": {
+    "accent": "#986022",
+    "background": "#FAF4E9",
+    "surface": "#FEF9F1",
+    "text": "#49331C",
+    "link": "#88511C",
+    "muted": "#715537",
+    "secondary": "#F4E8D4"
+  },
+  "dark": {
+    "accent": "#F0BD80",
+    "background": "#2A2117",
+    "text": "#F8ECD7",
+    "surface": "#382D21"
+  },
+  "decoration": {
+    "id": "maple",
+    "enabled": true,
+    "opacity": 0.29,
+    "panel": 0.86
+  }
+}

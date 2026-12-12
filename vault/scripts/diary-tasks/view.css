@@ -11,7 +11,7 @@
 .diary-task-panel .diary-task-status {
   margin: 0.2em 0 0.45em;
   font-size: 0.82em;
-  color: var(--dt-accent);
+  color: var(--hu-link, var(--dt-accent));
 }
 .diary-task-panel .diary-task-status[data-tone="error"] {
   color: var(--qi-danger, #924e48);
@@ -42,20 +42,20 @@
   color: var(--dt-muted);
 }
 .diary-pill.is-work {
-  color: var(--qi-accent, #2f6954);
-  border-color: rgba(47, 105, 84, 0.28);
-  background: rgba(47, 105, 84, 0.10);
+  color: var(--hu-link, var(--qi-accent, #2f6954));
+  border-color: var(--hu-border, rgba(47, 105, 84, 0.28));
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.10));
 }
 .diary-pill.is-sport {
-  color: #26606e;
-  border-color: rgba(38, 96, 110, 0.26);
-  background: rgba(38, 96, 110, 0.09);
+  color: var(--hu-success, #26606e);
+  border-color: var(--hu-border, rgba(38, 96, 110, 0.26));
+  background: var(--hu-success-soft, rgba(38, 96, 110, 0.09));
 }
 .diary-pill.is-done,
 .diary-pill.is-work-done,
 .diary-pill.is-sport-done {
   color: var(--qi-success, #386a50);
-  border-color: rgba(56, 106, 80, 0.30);
+  border-color: var(--hu-border, rgba(56, 106, 80, 0.30));
   background: var(--qi-success-soft, rgba(226, 238, 229, 0.85));
 }
 
@@ -89,7 +89,7 @@
   letter-spacing: 0.04em;
   padding: 0.12em 0.55em;
   border-radius: 6px;
-  background: rgba(128, 92, 44, 0.14);
+  background: var(--hu-warning-soft, rgba(128, 92, 44, 0.14));
   color: var(--qi-warning, #805c2c);
 }
 .diary-carryover-date {
@@ -185,14 +185,14 @@
   white-space: nowrap;
 }
 .diary-badge.is-work {
-  color: var(--qi-accent, #2f6954);
-  background: rgba(47, 105, 84, 0.11);
-  border-color: rgba(47, 105, 84, 0.24);
+  color: var(--hu-link, var(--qi-accent, #2f6954));
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.11));
+  border-color: var(--hu-border, rgba(47, 105, 84, 0.24));
 }
 .diary-badge.is-sport {
-  color: #245e6d;
-  background: rgba(36, 94, 109, 0.10);
-  border-color: rgba(36, 94, 109, 0.24);
+  color: var(--hu-success, #245e6d);
+  background: var(--hu-success-soft, rgba(36, 94, 109, 0.10));
+  border-color: var(--hu-border, rgba(36, 94, 109, 0.24));
 }
 .diary-badge.is-project {
   color: var(--dt-muted);
@@ -202,27 +202,27 @@
 .diary-badge.is-ok {
   color: var(--qi-success, #386a50);
   background: var(--qi-success-soft, rgba(226, 238, 229, 0.85));
-  border-color: rgba(56, 106, 80, 0.25);
+  border-color: var(--hu-border, rgba(56, 106, 80, 0.25));
 }
 .diary-badge.is-muted {
   color: var(--dt-muted);
-  background: rgba(120, 140, 132, 0.08);
-  border-color: rgba(120, 140, 132, 0.18);
+  background: var(--hu-bg-secondary, rgba(120, 140, 132, 0.08));
+  border-color: var(--hu-border, rgba(120, 140, 132, 0.18));
 }
 .diary-badge.is-p1 {
   color: var(--qi-danger, #924e48);
   background: var(--qi-danger-soft, #f4e8e4);
-  border-color: rgba(146, 78, 72, 0.28);
+  border-color: var(--hu-border, rgba(146, 78, 72, 0.28));
 }
 .diary-badge.is-p2 {
-  color: var(--qi-accent, #2f6954);
+  color: var(--hu-link, var(--qi-accent, #2f6954));
   background: var(--qi-accent-soft, rgba(47, 105, 84, 0.10));
-  border-color: rgba(47, 105, 84, 0.24);
+  border-color: var(--hu-border, rgba(47, 105, 84, 0.24));
 }
 .diary-badge.is-p3 {
   color: var(--qi-warning, #805c2c);
   background: var(--qi-warning-soft, #f2eddf);
-  border-color: rgba(128, 92, 44, 0.26);
+  border-color: var(--hu-border, rgba(128, 92, 44, 0.26));
 }
 
 .diary-task-panel .diary-task-source {
@@ -232,7 +232,7 @@
   text-decoration: none;
 }
 .diary-task-panel .diary-task-source:hover {
-  color: var(--dt-accent);
+  color: var(--hu-link, var(--dt-accent));
   text-decoration: underline;
 }
 
@@ -242,7 +242,7 @@
   padding: 0.48em 0.75em;
   border-radius: 10px;
   border: 1px dashed var(--dt-border);
-  background: rgba(238, 246, 240, 0.42);
+  background: var(--hu-panel, rgba(238, 246, 240, 0.42));
 }
 .diary-task-panel .diary-task-history > summary {
   cursor: pointer;
@@ -285,7 +285,7 @@
   padding: 0.18em;
   border-radius: 999px;
   border: 1px solid var(--dt-border);
-  background: rgba(255, 255, 255, 0.45);
+  background: var(--hu-panel, rgba(255, 255, 255, 0.45));
 }
 .diary-scope-tab {
   appearance: none;
@@ -354,7 +354,7 @@
 .diary-ghost-btn {
   appearance: none;
   border: 1px solid var(--dt-border) !important;
-  background: rgba(255, 255, 255, 0.55) !important;
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.55)) !important;
   color: var(--dt-muted) !important;
   border-radius: 999px !important;
   padding: 0.18em 0.72em !important;
@@ -363,7 +363,7 @@
   cursor: pointer;
 }
 .diary-ghost-btn:hover {
-  color: var(--dt-accent) !important;
+  color: var(--hu-link, var(--dt-accent)) !important;
   border-color: var(--dt-accent) !important;
 }
 
@@ -372,7 +372,7 @@
    ========================================================================== */
 .dashboard-quarter {
   --dash-accent: var(--qi-accent, #2f6954);
-  --dash-accent-2: #286675;
+  --dash-accent-2: var(--hu-memo, #286675);
 }
 
 .diary-period-nav {
@@ -385,7 +385,7 @@
   border-radius: 12px;
   border: 1px solid var(--qi-border, rgba(71, 108, 94, 0.24));
   border-left: 3.5px solid var(--qi-accent, #2f6954);
-  background: linear-gradient(135deg, rgba(47, 105, 84, 0.08), rgba(238, 246, 240, 0.65));
+  background: linear-gradient(135deg, var(--hu-accent-soft, rgba(47, 105, 84, 0.08)), var(--hu-panel, rgba(238, 246, 240, 0.65)));
   box-shadow: var(--qi-shadow, 0 3px 12px rgba(35, 66, 55, 0.04));
 }
 
@@ -406,8 +406,8 @@ a.diary-nav-pill {
   border-radius: 999px;
   font-size: 0.8em;
   font-weight: 600;
-  color: var(--qi-accent, #2f6954) !important;
-  background: rgba(255, 255, 255, 0.62);
+  color: var(--hu-link, var(--qi-accent, #2f6954)) !important;
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.62));
   border: 1px solid var(--qi-border, rgba(71, 108, 94, 0.22));
   text-decoration: none !important;
   transition: all 120ms ease;
@@ -420,7 +420,7 @@ a.diary-nav-pill:hover {
 a.diary-nav-pill.is-pending {
   border-style: dashed;
   color: var(--qi-muted, var(--text-muted)) !important;
-  background: rgba(255, 255, 255, 0.36);
+  background: var(--hu-panel, rgba(255, 255, 255, 0.36));
 }
 
 .diary-goal-cascade {
@@ -429,7 +429,7 @@ a.diary-nav-pill.is-pending {
   border-radius: 12px;
   border: 1px solid var(--qi-border, rgba(71, 108, 94, 0.24));
   border-left: 3.5px solid var(--qi-accent, #2f6954);
-  background: linear-gradient(135deg, rgba(47, 105, 84, 0.075), rgba(238, 246, 240, 0.78));
+  background: linear-gradient(135deg, var(--hu-accent-soft, rgba(47, 105, 84, 0.075)), var(--hu-panel, rgba(238, 246, 240, 0.78)));
   box-shadow: var(--qi-shadow, 0 3px 12px rgba(35, 66, 55, 0.04));
 }
 .diary-goal-cascade.is-compact {
@@ -448,8 +448,8 @@ a.diary-nav-pill.is-pending {
   letter-spacing: 0.04em;
   padding: 0.12em 0.55em;
   border-radius: 6px;
-  background: rgba(47, 105, 84, 0.13);
-  color: var(--qi-accent, #2f6954);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.13));
+  color: var(--hu-link, var(--qi-accent, #2f6954));
 }
 .diary-goal-title {
   font-size: 0.86em;
@@ -510,7 +510,7 @@ button.diary-check-btn {
   transition: transform 110ms ease, background-color 130ms ease, box-shadow 130ms ease;
 }
 button.diary-check-btn:hover {
-  background: rgba(47, 105, 84, 0.09);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.09));
   transform: scale(1.06);
 }
 button.diary-check-btn:active {
@@ -522,24 +522,24 @@ button.diary-check-btn svg.diary-check-svg {
   display: block;
 }
 button.diary-check-btn .dc-frame {
-  fill: rgba(255, 255, 255, 0.88);
-  stroke: rgba(71, 108, 94, 0.56);
+  fill: var(--hu-surface-raised, rgba(255, 255, 255, 0.88));
+  stroke: var(--hu-muted, rgba(71, 108, 94, 0.56));
   stroke-width: 1.55;
   transition: stroke 120ms ease, fill 120ms ease;
 }
 button.diary-check-btn:hover .dc-frame {
   stroke: var(--qi-accent, #2f6954);
-  fill: #ffffff;
+  fill: var(--hu-surface-raised, #ffffff);
 }
 button.diary-check-btn.is-partial .dc-frame {
-  fill: rgba(242, 237, 223, 0.86);
-  stroke: #a86d24;
+  fill: var(--hu-warning-soft, rgba(242, 237, 223, 0.86));
+  stroke: var(--hu-warning, #a86d24);
 }
 button.diary-check-btn.is-partial .dc-half {
-  fill: #b67626;
+  fill: var(--hu-warning, #b67626);
 }
 button.diary-check-btn.is-partial:hover {
-  background: rgba(182, 118, 38, 0.12);
+  background: var(--hu-warning-soft, rgba(182, 118, 38, 0.12));
 }
 button.diary-check-btn.is-done .dc-fill {
   fill: var(--qi-accent, #2f6954);
@@ -548,18 +548,18 @@ button.diary-check-btn.is-done .dc-fill {
 }
 button.diary-check-btn.is-done .dc-tick {
   fill: none;
-  stroke: #ffffff;
+  stroke: var(--hu-on-accent, #ffffff);
   stroke-width: 2.15;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 button.diary-check-btn.is-canceled .dc-frame {
-  fill: rgba(120, 140, 132, 0.12);
-  stroke: rgba(120, 140, 132, 0.55);
+  fill: var(--hu-bg-secondary, rgba(120, 140, 132, 0.12));
+  stroke: var(--hu-muted, rgba(120, 140, 132, 0.55));
 }
 button.diary-check-btn.is-canceled .dc-dash {
   fill: none;
-  stroke: rgba(96, 114, 106, 0.9);
+  stroke: var(--hu-muted, rgba(96, 114, 106, 0.9));
   stroke-width: 2;
   stroke-linecap: round;
 }
@@ -577,31 +577,56 @@ button.diary-check-btn.is-canceled .dc-dash {
 
 .diary-pill.is-partial,
 .diary-badge.is-partial {
-  color: #8f5716;
-  background: rgba(182, 118, 38, 0.13);
-  border-color: rgba(182, 118, 38, 0.34);
+  color: var(--hu-warning, #8f5716);
+  background: var(--hu-warning-soft, rgba(182, 118, 38, 0.13));
+  border-color: var(--hu-border, rgba(182, 118, 38, 0.34));
 }
 
 button.diary-subtype-chip.is-status-partial.is-active {
-  background: rgba(182, 118, 38, 0.18);
-  border-color: #a86d24;
-  color: #8a5111;
+  background: var(--hu-warning-soft, rgba(182, 118, 38, 0.18));
+  border-color: var(--hu-warning, #a86d24);
+  color: var(--hu-warning, #8a5111);
 }
 button.diary-subtype-chip.is-status-done.is-active {
-  background: rgba(47, 105, 84, 0.18);
-  border-color: var(--qi-accent, #2f6954);
-  color: var(--qi-accent, #2f6954);
+  background: var(--hu-success-soft, rgba(47, 105, 84, 0.18));
+  border-color: var(--hu-success, var(--qi-accent, #2f6954));
+  color: var(--hu-success, var(--qi-accent, #2f6954));
 }
 button.diary-subtype-chip.is-status-canceled.is-active {
-  background: rgba(120, 140, 132, 0.18);
-  border-color: rgba(100, 118, 110, 0.55);
-  color: #4d6258;
+  background: var(--hu-bg-secondary, rgba(120, 140, 132, 0.18));
+  border-color: var(--hu-muted, rgba(100, 118, 110, 0.55));
+  color: var(--hu-muted, #4d6258);
 }
 
 .diary-task-item .diary-sched-icon-btn.is-quick-done {
   opacity: 0.36;
-  color: var(--qi-accent, #2f6954);
+  color: var(--hu-link, var(--qi-accent, #2f6954));
 }
 .diary-task-item:hover .diary-sched-icon-btn.is-quick-done {
   opacity: 1;
+}
+
+/* HY Theme · 任务控件也用于日记首页、周期页与标签管理。 */
+body[data-hu-theme] {
+  --dt-accent: var(--hu-accent);
+  --dt-ink: var(--hu-text);
+  --dt-muted: var(--hu-muted);
+  --dt-border: var(--hu-border);
+  --dt-surface: var(--hu-panel);
+}
+
+body[data-hu-theme] .diary-task-add :is(input:not([type="checkbox"]), select) {
+  color: var(--hu-text);
+  background-color: var(--hu-surface-raised);
+  border-color: var(--hu-border);
+}
+
+body[data-hu-theme] .diary-task-add :is(input:not([type="checkbox"]), select):focus {
+  border-color: var(--hu-focus);
+  box-shadow: 0 0 0 1px var(--hu-focus);
+}
+
+body[data-hu-theme] :is(.diary-scope-tab, .diary-check-btn, .diary-primary-btn, .diary-ghost-btn):focus-visible {
+  outline: 2px solid var(--hu-focus);
+  outline-offset: 2px;
 }

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "name": "樱花浅绯",
+  "base": "sakura",
+  "light": {
+    "accent": "#AE5876",
+    "background": "#FCF1F5",
+    "surface": "#FFF9FC",
+    "text": "#512D3B",
+    "muted": "#755161",
+    "secondary": "#F6E1E9",
+    "link": "#9E4665"
+  },
+  "dark": {
+    "accent": "#F1A8C3",
+    "background": "#301E27",
+    "text": "#FDE6F0",
+    "surface": "#422A35"
+  },
+  "decoration": {
+    "id": "petals",
+    "enabled": true,
+    "opacity": 0.29,
+    "panel": 0.86
+  }
+}

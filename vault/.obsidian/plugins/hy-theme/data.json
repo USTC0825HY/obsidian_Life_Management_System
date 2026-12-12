@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "shared": {
+    "theme": "qingci",
+    "decoration": "auto",
+    "enabled": null,
+    "opacity": null,
+    "panel": null,
+    "sidebar": true,
+    "paper": true,
+    "calendar": true,
+    "plain": false
+  },
+  "ribbon": true,
+  "notifications": true,
+  "favorites": [],
+  "custom": []
+}

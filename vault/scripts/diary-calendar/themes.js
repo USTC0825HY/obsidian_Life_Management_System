@@ -34,6 +34,7 @@ const defaults = {
 };
 
 const palettes = [
+  { id: "hu", name: "跟随 Diary & Memo OS" },
   { id: "qingci", name: "青瓷墨竹" },
   { id: "obsidian", name: "跟随 Obsidian" }
 ];

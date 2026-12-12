@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "name": "暗夜星辰",
+  "base": "midnight",
+  "light": {
+    "accent": "#475F9B",
+    "background": "#EFF2FA",
+    "surface": "#F9FAFF",
+    "text": "#25334F",
+    "muted": "#495779",
+    "secondary": "#DFE5F5"
+  },
+  "dark": {
+    "accent": "#849BD6",
+    "background": "#171C2A",
+    "text": "#E4EAFA",
+    "surface": "#222B40"
+  },
+  "decoration": {
+    "id": "stars",
+    "enabled": true,
+    "opacity": 0.32,
+    "panel": 0.86
+  }
+}

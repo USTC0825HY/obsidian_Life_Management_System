@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "name": "极简黑白",
+  "base": "monochrome",
+  "light": {
+    "accent": "#34383C",
+    "background": "#F5F5F3",
+    "surface": "#FFFFFF",
+    "text": "#282A2B",
+    "muted": "#525455",
+    "secondary": "#E9E9E6",
+    "success": "#333333",
+    "danger": "#262626",
+    "warning": "#525252",
+    "pending": "#606060",
+    "future": "#414345",
+    "memo": "#565656"
+  },
+  "dark": {
+    "accent": "#D6D9DB",
+    "background": "#1A1B1C",
+    "text": "#E7E8E9",
+    "surface": "#27282A",
+    "success": "#F0F0F0",
+    "warning": "#DEDEDE",
+    "danger": "#FFFFFF",
+    "pending": "#BDBDBD",
+    "memo": "#ECECEC",
+    "future": "#CDCDCD"
+  },
+  "decoration": {
+    "id": "grid",
+    "enabled": true,
+    "opacity": 0.22,
+    "panel": 0.86
+  }
+}

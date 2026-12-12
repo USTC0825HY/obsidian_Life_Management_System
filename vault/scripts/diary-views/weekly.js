@@ -724,7 +724,7 @@ grid.innerHTML = cards.map(([label, value, meta]) => {
 }).join("");
 if (expense === 0 && income === 0 && effective === 0 && pages.length > 0) {
   const empty = dv.el("div", "", { cls: "dashboard-alert dashboard-alert-warn" });
-  empty.setAttribute("style", "margin:8px 0 14px;padding:12px 14px;border-radius:12px;background:rgba(125,108,103,.08);border:1px solid rgba(125,108,103,.16);color:var(--qi-accent, #7d6c67);");
+  empty.setAttribute("style", "margin:8px 0 14px;padding:12px 14px;border-radius:12px;background:var(--hu-panel, rgba(125,108,103,.08));border:1px solid var(--hu-border, rgba(125,108,103,.16));color:var(--hu-muted, var(--qi-accent, #7d6c67));");
   empty.innerHTML = "<strong>本周暂无已入账流水</strong><span>如果你刚导入新账单，请先执行 Dataview: Refresh all views。</span>";
 }
 

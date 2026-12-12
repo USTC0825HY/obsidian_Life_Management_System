@@ -145,9 +145,9 @@ dv.paragraph("> [!tip] 默认不预置任务；按需追加 P1 / P2 / P3，也�
 async function(dv, app, memo) {
 const tasks = (dv.current().file.tasks || []).filter(t => (t.text || "").includes("#work"));
 const groups = [
-  { label: "P1", match: (text) => /#P1\b|\[P1\]/i.test(text), color: "var(--qi-danger, #aa2f46)", track: "rgba(232,93,117,.12)", fill: "linear-gradient(90deg,var(--qi-danger, #e85d75),var(--qi-danger, #d2445f))" },
-  { label: "P2", match: (text) => /#P2\b|\[P2\]/i.test(text), color: "var(--qi-accent, #2564b8)", track: "rgba(76,154,255,.12)", fill: "linear-gradient(90deg,var(--qi-accent, #4c9aff),var(--qi-accent, #2f7ad6))" },
-  { label: "P3", match: (text) => /#P3\b|\[P3\]/i.test(text), color: "var(--qi-danger, #8a6221)", track: "rgba(216,161,75,.12)", fill: "linear-gradient(90deg,var(--qi-warning, #d8a14b),var(--qi-danger, #bf8330))" },
+  { label: "P1", match: (text) => /#P1\b|\[P1\]/i.test(text), color: "var(--qi-danger, #aa2f46)", track: "var(--hu-danger-soft, rgba(232,93,117,.12))", fill: "linear-gradient(90deg,var(--qi-danger, #e85d75),var(--qi-danger, #d2445f))" },
+  { label: "P2", match: (text) => /#P2\b|\[P2\]/i.test(text), color: "var(--hu-link, var(--qi-accent, #2564b8))", track: "var(--hu-accent-soft, rgba(76,154,255,.12))", fill: "linear-gradient(90deg,var(--qi-accent, #4c9aff),var(--qi-accent, #2f7ad6))" },
+  { label: "P3", match: (text) => /#P3\b|\[P3\]/i.test(text), color: "var(--hu-warning, var(--qi-danger, #8a6221))", track: "var(--hu-warning-soft, rgba(216,161,75,.12))", fill: "var(--hu-warning, linear-gradient(90deg,var(--qi-warning, #d8a14b),var(--qi-danger, #bf8330)))" },
 ];
 const countGroup = (matcher) => {
   const scoped = tasks.filter(t => matcher(t.text || ""));
@@ -298,20 +298,20 @@ const cards = [
   ["时段数", String(summary.segmentCount || 0), summary.activeConflictCount ? `存在 ${summary.activeConflictCount + 1} 条进行中记录，请整理` : (summary.draftCount ? `另有 ${summary.draftCount} 条手动草稿未计入` : (summary.segmentCount ? "含进行中与已闭合记录" : "今天还没有记录")), summary.activeConflictCount ? "warn" : (summary.segmentCount ? "ok" : "muted")],
 ];
 const toneMap = {
-  ok: "rgba(91,180,126,.18)",
-  warn: "rgba(216,161,75,.22)",
-  muted: "rgba(116,131,158,.18)",
+  ok: "var(--hu-success, rgba(91,180,126,.18))",
+  warn: "var(--hu-warning, rgba(216,161,75,.22))",
+  muted: "var(--hu-border, rgba(116,131,158,.18))",
 };
 const colorMap = {
   ok: "var(--qi-success, #2f6b4a)",
-  warn: "var(--qi-danger, #8a5a20)",
-  muted: "var(--qi-accent, #63748d)",
+  warn: "var(--hu-warning, var(--qi-danger, #8a5a20))",
+  muted: "var(--hu-muted, var(--qi-accent, #63748d))",
 };
 const grid = dv.el("div", "", { cls: "dashboard-metric-grid work-time-grid" });
 grid.innerHTML = cards.map(([label, value, meta, tone]) => `
   <div class="dashboard-metric-card qi-dv-005" style="padding:12px 14px;border:1px solid ${toneMap[tone] || toneMap.muted};border-radius:14px;">
     <div class="dashboard-metric-label qi-dv-002" style="font-size:12px;">${label}</div>
-    <div class="dashboard-metric-value" style="margin-top:6px;font-size:24px;font-weight:700;color:${colorMap[tone] || colorMap.muted};">${value}</div>
+    <div class="dashboard-metric-value" style="margin-top:6px;font-size:24px;font-weight:700;--diary-work-tone:${colorMap[tone] || colorMap.muted};color:var(--diary-work-tone);">${value}</div>
     <div class="dashboard-metric-meta qi-dv-004" style="margin-top:4px;font-size:12px;">${meta}</div>
   </div>
 `).join("");
@@ -2076,7 +2076,7 @@ grid.innerHTML = cards.map(([label, value, meta]) => {
 }).join("");
 if (Number(p.finance_unclassified_count ?? 0) > 0 || Number(p.finance_large_unreviewed_count ?? 0) > 0) {
   const warn = dv.el("div", "", { cls: "dashboard-alert dashboard-alert-warn" });
-  warn.setAttribute("style", "margin:8px 0 14px;padding:12px 14px;border-radius:12px;background:rgba(162,138,228,.14);border:1px solid rgba(139,123,224,.26);color:var(--qi-accent, #5a4d8a);");
+  warn.setAttribute("style", "margin:8px 0 14px;padding:12px 14px;border-radius:12px;background:var(--hu-warning-soft, rgba(162,138,228,.14));border:1px solid var(--hu-border, rgba(139,123,224,.26));color:var(--hu-warning, var(--qi-accent, #5a4d8a));");
   warn.innerHTML = '<strong>今日仍有待处理项</strong><span>未分类 ' + Number(p.finance_unclassified_count ?? 0) + ' 笔 · 大额待备注 ' + Number(p.finance_large_unreviewed_count ?? 0) + ' 笔</span>';
 }
 
@@ -2250,16 +2250,16 @@ const read = (key, fallback = "") => {
 const sleep = Number(read("睡眠时长_小时", "0")) || 0;
 const weight = Number(read("体重_kg", "0")) || 0;
 const reviewCards = [
-  ["工作复盘", read("工作复盘", "待补充"), "var(--qi-accent, #4c7fd6)", "rgba(76,127,214,.14)"],
-  ["饮食复盘", read("饮食复盘", "待补充"), "var(--qi-success, #2f9b66)", "rgba(47,155,102,.14)"],
-  ["开销复盘", read("开销复盘", "待补充"), "var(--qi-danger, #b67a2c)", "rgba(182,122,44,.14)"],
-  ["今日收获", read("今日收获", "待补充"), "var(--qi-accent, #6f5ad6)", "rgba(111,90,214,.14)"],
-  ["明日改进", read("明日改进", "待补充"), "var(--qi-danger, #c25572)", "rgba(194,85,114,.14)"]
+  ["工作复盘", read("工作复盘", "待补充"), "var(--hu-link, var(--qi-accent, #4c7fd6))", "var(--hu-accent-soft, rgba(76,127,214,.14))"],
+  ["饮食复盘", read("饮食复盘", "待补充"), "var(--qi-success, #2f9b66)", "var(--hu-success-soft, rgba(47,155,102,.14))"],
+  ["开销复盘", read("开销复盘", "待补充"), "var(--hu-warning, var(--qi-danger, #b67a2c))", "var(--hu-warning-soft, rgba(182,122,44,.14))"],
+  ["今日收获", read("今日收获", "待补充"), "var(--hu-link, var(--qi-accent, #6f5ad6))", "var(--hu-accent-soft, rgba(111,90,214,.14))"],
+  ["明日改进", read("明日改进", "待补充"), "var(--qi-danger, #c25572)", "var(--hu-danger-soft, rgba(194,85,114,.14))"]
 ];
 const grid = dv.el("div", "", { cls: "reading-card-grid" });
 grid.innerHTML = reviewCards.map(([title, content, color, bg]) => `
-  <div class="reading-card" style="border-color:${bg};background:linear-gradient(180deg,rgba(255,255,255,.9),${bg});">
-    <div class="reading-card-title" style="color:${color};">${title}</div>
+  <div class="reading-card diary-review-card" style="--diary-review-tint:${bg};--diary-review-title:${color};border-color:var(--diary-review-tint);background:linear-gradient(180deg,var(--hu-surface, rgba(255,255,255,.9)),var(--diary-review-tint));">
+    <div class="reading-card-title" style="color:var(--diary-review-title);">${title}</div>
     <div class="reading-card-meta qi-dv-014" style="margin-top:6px;line-height:1.55;">${content || "待补充"}</div>
   </div>
 `).join("");

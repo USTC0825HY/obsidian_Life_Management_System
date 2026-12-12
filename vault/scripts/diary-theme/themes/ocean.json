@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "name": "深海湛蓝",
+  "base": "ocean",
+  "light": {
+    "accent": "#28658C",
+    "background": "#EDF5FA",
+    "surface": "#F8FCFE",
+    "text": "#1E3549",
+    "muted": "#465E73",
+    "secondary": "#DDECF5"
+  },
+  "dark": {
+    "accent": "#83C8EE",
+    "background": "#12222E",
+    "text": "#E1F0FB",
+    "surface": "#1B3143"
+  },
+  "decoration": {
+    "id": "waves",
+    "enabled": true,
+    "opacity": 0.3,
+    "panel": 0.86
+  }
+}

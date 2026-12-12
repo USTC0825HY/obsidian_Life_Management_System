@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "name": "中科大·红专并进",
+  "base": "ustc",
+  "light": {
+    "accent": "#993442",
+    "background": "#F9F4EA",
+    "surface": "#FFFCF5",
+    "text": "#27364B",
+    "heading": "#173C68",
+    "link": "#214979",
+    "muted": "#505D72"
+  },
+  "dark": {
+    "accent": "#FF9B9E",
+    "background": "#191F2C",
+    "surface": "#252E3D",
+    "text": "#F6EDE0",
+    "heading": "#B9D7FF",
+    "link": "#92C4F6"
+  },
+  "decoration": {
+    "id": "campus",
+    "enabled": true,
+    "opacity": 0.31,
+    "panel": 0.86
+  }
+}

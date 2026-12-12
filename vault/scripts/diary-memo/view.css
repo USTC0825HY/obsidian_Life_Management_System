@@ -14,7 +14,7 @@
 .dm-toast {
   margin: 0 !important;
   font-size: 0.84em;
-  color: var(--dm-accent);
+  color: var(--hu-link, var(--dm-accent));
 }
 .dm-toast[data-tone="error"] {
   color: var(--qi-danger, #924e48);
@@ -26,8 +26,8 @@
 .dm-composer {
   padding: 0.85em 1em;
   border-radius: 14px;
-  border: 1px solid rgba(47, 105, 84, 0.28);
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.86), rgba(238, 246, 240, 0.92));
+  border: 1px solid var(--hu-border, rgba(47, 105, 84, 0.28));
+  background: linear-gradient(155deg, var(--hu-surface, rgba(255, 255, 255, 0.86)), var(--hu-panel, rgba(238, 246, 240, 0.92)));
   box-shadow: var(--qi-shadow, 0 4px 16px rgba(35, 66, 55, 0.05));
   display: grid;
   gap: 0.55em;
@@ -53,8 +53,8 @@
   resize: vertical;
   padding: 0.65em 0.8em;
   border-radius: 10px;
-  border: 1px solid rgba(71, 108, 94, 0.28);
-  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.28));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.92));
   color: var(--dm-ink);
   font-family: inherit;
   font-size: 0.94em;
@@ -63,7 +63,7 @@
 .dm-composer-input:focus {
   outline: none;
   border-color: var(--dm-accent);
-  box-shadow: 0 0 0 2px rgba(47, 105, 84, 0.14);
+  box-shadow: 0 0 0 2px var(--hu-focus, rgba(47, 105, 84, 0.14));
 }
 .dm-tag-row {
   display: flex;
@@ -101,7 +101,7 @@
   padding: 0.65em 0.82em;
   border-radius: 12px;
   border: 1px solid var(--dm-border);
-  background: rgba(255, 255, 255, 0.52);
+  background: var(--hu-panel, rgba(255, 255, 255, 0.52));
 }
 .dm-filter-top {
   display: flex;
@@ -127,8 +127,8 @@
   height: 32px;
   padding: 4px 10px;
   border-radius: 8px;
-  border: 1px solid rgba(71, 108, 94, 0.26);
-  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.26));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.9));
   color: var(--dm-ink);
   font-size: 0.84em;
 }
@@ -153,7 +153,7 @@
   padding: 0.65em 0.8em;
   border-radius: 10px;
   border: 1px dashed var(--dm-accent);
-  background: rgba(47, 105, 84, 0.075);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.075));
 }
 .dm-assemble-row {
   display: flex;
@@ -164,7 +164,7 @@
 .dm-assemble-count {
   font-size: 0.82em;
   font-weight: 700;
-  color: var(--dm-accent);
+  color: var(--hu-link, var(--dm-accent));
 }
 .dm-assemble-title {
   flex: 1 1 220px;
@@ -184,21 +184,21 @@
   border-radius: 13px;
   border: 1px solid var(--dm-border);
   border-left: 3.5px solid var(--dm-accent);
-  background: rgba(255, 255, 255, 0.74);
-  box-shadow: 0 3px 12px rgba(35, 66, 55, 0.04);
+  background: var(--hu-surface, rgba(255, 255, 255, 0.74));
+  box-shadow: var(--hu-shadow, 0 3px 12px rgba(35, 66, 55, 0.04));
   display: grid;
   gap: 0.45em;
 }
 .dm-card.is-growing {
-  border-left-color: #245e6d;
+  border-left-color: var(--hu-success, #245e6d);
 }
 .dm-card.is-archived {
-  border-left-color: rgba(71, 108, 94, 0.45);
-  background: rgba(238, 246, 240, 0.56);
+  border-left-color: var(--hu-muted, rgba(71, 108, 94, 0.45));
+  background: var(--hu-bg-secondary, rgba(238, 246, 240, 0.56));
 }
 .dm-card.is-selected {
   border-color: var(--dm-accent);
-  box-shadow: 0 0 0 2px rgba(47, 105, 84, 0.16);
+  box-shadow: 0 0 0 2px var(--hu-focus, rgba(47, 105, 84, 0.16));
 }
 .dm-card-head {
   display: flex;
@@ -228,7 +228,7 @@
 .dm-threads {
   margin-top: 0.12em;
   padding-left: 0.75em;
-  border-left: 2px solid rgba(47, 105, 84, 0.28);
+  border-left: 2px solid var(--hu-border, rgba(47, 105, 84, 0.28));
   display: grid;
   gap: 0.26em;
 }
@@ -244,7 +244,7 @@
   font-size: 0.8em;
   font-variant-numeric: tabular-nums;
   color: var(--dm-muted);
-  background: rgba(47, 105, 84, 0.08);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.08));
   padding: 0.05em 0.42em;
   border-radius: 5px;
 }
@@ -265,8 +265,8 @@
   font-weight: 700;
   padding: 0.06em 0.48em;
   border-radius: 999px;
-  background: rgba(56, 106, 80, 0.13);
-  color: #386a50;
+  background: var(--hu-success-soft, rgba(56, 106, 80, 0.13));
+  color: var(--hu-success, #386a50);
 }
 .dm-card-actions {
   display: flex;
@@ -279,8 +279,8 @@
   margin-top: 0.25em;
   padding: 0.65em 0.78em;
   border-radius: 10px;
-  border: 1px dashed rgba(47, 105, 84, 0.3);
-  background: rgba(238, 246, 240, 0.72);
+  border: 1px dashed var(--hu-border, rgba(47, 105, 84, 0.3));
+  background: var(--hu-panel, rgba(238, 246, 240, 0.72));
   display: grid;
   gap: 0.48em;
 }
@@ -317,15 +317,15 @@ button.dm-append-candidate {
   text-align: left;
   padding: 0.34em 0.65em;
   border-radius: 8px;
-  border: 1px solid rgba(71, 108, 94, 0.2);
-  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.2));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.82));
   color: var(--dm-ink);
   font-size: 0.82em;
   cursor: pointer;
 }
 button.dm-append-candidate:hover {
   border-color: var(--dm-accent);
-  background: rgba(47, 105, 84, 0.08);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.08));
 }
 
 button.dm-primary-btn,
@@ -354,7 +354,7 @@ button.dm-primary-btn {
   font-size: 0.85em;
   font-weight: 600;
   background: var(--dm-accent);
-  color: #ffffff !important;
+  color: var(--hu-on-accent, #ffffff) !important;
   border: 1px solid var(--dm-accent);
 }
 button.dm-primary-btn.is-sm {
@@ -369,32 +369,32 @@ button.dm-accent-btn {
   border-radius: 8px;
   font-size: 0.79em;
   font-weight: 600;
-  background: rgba(47, 105, 84, 0.11);
-  color: var(--dm-accent);
-  border: 1px solid rgba(47, 105, 84, 0.26);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.11));
+  color: var(--hu-link, var(--dm-accent));
+  border: 1px solid var(--hu-border, rgba(47, 105, 84, 0.26));
 }
 button.dm-accent-btn.is-active,
 button.dm-accent-btn:hover {
   background: var(--dm-accent);
-  color: #ffffff !important;
+  color: var(--hu-on-accent, #ffffff) !important;
 }
 button.dm-ghost-btn {
   padding: 0.24em 0.64em;
   border-radius: 8px;
   font-size: 0.78em;
   font-weight: 600;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.72));
   color: var(--dm-muted);
-  border: 1px solid rgba(71, 108, 94, 0.22);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.22));
 }
 button.dm-ghost-btn:hover {
   border-color: var(--dm-accent);
   color: var(--dm-ink);
 }
 button.dm-ghost-btn.is-danger:hover {
-  border-color: #924e48;
-  color: #924e48;
-  background: rgba(146, 78, 72, 0.08);
+  border-color: var(--hu-danger, #924e48);
+  color: var(--hu-danger, #924e48);
+  background: var(--hu-danger-soft, rgba(146, 78, 72, 0.08));
 }
 
 button.dm-tag-chip,
@@ -407,9 +407,9 @@ button.dm-select-pill {
   border-radius: 999px;
   font-size: 0.76em;
   font-weight: 600;
-  background: rgba(255, 255, 255, 0.75);
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.75));
   color: var(--dm-ink);
-  border: 1px solid rgba(71, 108, 94, 0.22);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.22));
 }
 button.dm-tag-chip.is-dashed {
   border-style: dashed;
@@ -421,25 +421,25 @@ button.dm-tab.is-active,
 button.dm-select-pill.is-active {
   background: var(--dm-accent);
   border-color: var(--dm-accent);
-  color: #ffffff !important;
+  color: var(--hu-on-accent, #ffffff) !important;
 }
 button.dm-card-tag {
   font-size: 0.74em;
-  color: var(--dm-accent);
-  background: rgba(47, 105, 84, 0.08);
-  border-color: rgba(47, 105, 84, 0.2);
+  color: var(--hu-link, var(--dm-accent));
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.08));
+  border-color: var(--hu-border, rgba(47, 105, 84, 0.2));
 }
 button.dm-status-pill.is-inbox {
-  color: #2f6954;
-  background: rgba(47, 105, 84, 0.10);
+  color: var(--hu-link, #2f6954);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.10));
 }
 button.dm-status-pill.is-growing {
-  color: #245e6d;
-  background: rgba(36, 94, 109, 0.11);
+  color: var(--hu-success, #245e6d);
+  background: var(--hu-success-soft, rgba(36, 94, 109, 0.11));
 }
 button.dm-status-pill.is-archived {
-  color: #48675b;
-  background: rgba(120, 140, 132, 0.12);
+  color: var(--hu-muted, #48675b);
+  background: var(--hu-bg-secondary, rgba(120, 140, 132, 0.12));
 }
 
 .dm-empty {
@@ -453,17 +453,17 @@ button.dm-status-pill.is-archived {
 
 .dm-ext-link,
 .dm-wiki-link {
-  color: var(--dm-accent);
+  color: var(--hu-link, var(--dm-accent));
   font-weight: 600;
   text-decoration: none;
-  border-bottom: 1px dashed rgba(47, 105, 84, 0.35);
+  border-bottom: 1px dashed var(--hu-border, rgba(47, 105, 84, 0.35));
   word-break: break-word;
   overflow-wrap: anywhere;
 }
 .dm-ext-link:hover,
 .dm-wiki-link:hover {
   border-bottom-style: solid;
-  color: var(--dm-accent-strong);
+  color: var(--hu-link, var(--dm-accent-strong));
 }
 
 .dm-muted {
@@ -477,8 +477,8 @@ button.dm-status-pill.is-archived {
   gap: 0.45em;
   padding: 0.65em 0.85em;
   border-radius: 12px;
-  border: 1px solid rgba(71, 108, 94, 0.22);
-  background: rgba(244, 249, 246, 0.88);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.22));
+  background: var(--hu-panel, rgba(244, 249, 246, 0.88));
 }
 
 .dm-period-pills {
@@ -492,15 +492,15 @@ button.dm-period-chip {
   border-radius: 999px;
   font-size: 0.78em;
   font-weight: 600;
-  border: 1px solid rgba(71, 108, 94, 0.24);
-  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.24));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.82));
   color: var(--dm-ink, #1d3228);
   cursor: pointer;
 }
 button.dm-period-chip.is-active {
   background: var(--dm-accent, #2f6954);
   border-color: var(--dm-accent, #2f6954);
-  color: #ffffff;
+  color: var(--hu-on-accent, #ffffff);
 }
 
 .dm-period-meta {
@@ -519,14 +519,14 @@ button.dm-card-date-btn {
   border-radius: 999px;
   font-size: 0.78em;
   font-weight: 600;
-  border: 1px dashed rgba(47, 105, 84, 0.35);
-  background: rgba(47, 105, 84, 0.06);
-  color: var(--dm-accent, #2f6954);
+  border: 1px dashed var(--hu-border, rgba(47, 105, 84, 0.35));
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.06));
+  color: var(--hu-link, var(--dm-accent, #2f6954));
   cursor: pointer;
 }
 button.dm-period-link-btn:hover,
 button.dm-card-date-btn:hover {
-  background: rgba(47, 105, 84, 0.14);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.14));
   border-style: solid;
 }
 
@@ -537,9 +537,9 @@ button.dm-card-date-btn:hover {
   margin-top: 0.85em;
   padding: 0.82em 0.95em;
   border-radius: 13px;
-  border: 1px solid rgba(71, 108, 94, 0.22);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.22));
   border-left: 3.5px solid var(--qi-accent, #2f6954);
-  background: rgba(246, 250, 247, 0.86);
+  background: var(--hu-panel, rgba(246, 250, 247, 0.86));
 }
 
 .dm-diary-daily-head,
@@ -578,8 +578,8 @@ button.dm-card-date-btn:hover {
   min-width: 0;
   padding: 0.4em 0.7em;
   border-radius: 8px;
-  border: 1px solid rgba(71, 108, 94, 0.28);
-  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.28));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.92));
   font-size: 0.88em;
   color: var(--qi-ink, #1d3228);
 }
@@ -599,8 +599,8 @@ button.dm-card-date-btn:hover {
   font-size: 0.84em;
   padding: 0.34em 0.55em;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(71, 108, 94, 0.12);
+  background: var(--hu-surface, rgba(255, 255, 255, 0.78));
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.12));
 }
 
 .dm-diary-memo-time {
@@ -689,12 +689,12 @@ button.dm-thread-act-btn {
   box-shadow: none;
 }
 button.dm-thread-act-btn:hover {
-  background: rgba(47, 105, 84, 0.12);
+  background: var(--hu-accent-soft, rgba(47, 105, 84, 0.12));
   color: var(--dm-ink);
 }
 button.dm-thread-act-btn.is-danger:hover {
-  background: rgba(146, 78, 72, 0.12);
-  color: var(--dm-danger);
+  background: var(--hu-danger-soft, rgba(146, 78, 72, 0.12));
+  color: var(--hu-danger, var(--dm-danger));
 }
 .dm-thread-item.is-editing {
   flex-wrap: wrap;
@@ -734,8 +734,8 @@ button.dm-thread-act-btn.is-danger:hover {
   gap: 0.42em;
   padding: 0.5em 0.62em;
   border-radius: 8px;
-  border: 1px solid rgba(71, 108, 94, 0.18);
-  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.18));
+  background: var(--hu-surface, rgba(255, 255, 255, 0.65));
 }
 .dm-promote-field-row {
   display: flex;
@@ -750,7 +750,7 @@ button.dm-thread-act-btn.is-danger:hover {
 .dm-promote-preview {
   font-size: 0.76em;
   font-family: ui-monospace, monospace;
-  color: var(--dm-accent);
+  color: var(--hu-link, var(--dm-accent));
   word-break: break-all;
 }
 .dm-folder-picker {
@@ -760,15 +760,15 @@ button.dm-thread-act-btn.is-danger:hover {
   overflow-y: auto;
   padding: 0.35em;
   border-radius: 8px;
-  border: 1px solid rgba(71, 108, 94, 0.2);
-  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.2));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.92));
 }
 .diary-tag-manager {
   margin-top: 0.45em;
   padding: 0.72em 0.85em;
   border-radius: 10px;
-  border: 1px dashed rgba(47, 105, 84, 0.34);
-  background: rgba(238, 246, 240, 0.85);
+  border: 1px dashed var(--hu-border, rgba(47, 105, 84, 0.34));
+  background: var(--hu-panel, rgba(238, 246, 240, 0.85));
   display: grid;
   gap: 0.45em;
 }
@@ -783,8 +783,8 @@ button.dm-thread-act-btn.is-danger:hover {
 .diary-tag-mgr-box {
   padding: 0.55em 0.68em;
   border-radius: 8px;
-  border: 1px solid rgba(71, 108, 94, 0.18);
-  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.18));
+  background: var(--hu-surface, rgba(255, 255, 255, 0.75));
   display: grid;
   gap: 0.42em;
 }
@@ -796,8 +796,8 @@ button.dm-thread-act-btn.is-danger:hover {
   gap: 0.3em;
   padding: 0.16em 0.52em;
   border-radius: 999px;
-  border: 1px solid rgba(71, 108, 94, 0.24);
-  background: rgba(238, 246, 240, 0.88);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.24));
+  background: var(--hu-accent-soft, rgba(238, 246, 240, 0.88));
   font-size: 0.78em;
   color: var(--dm-ink);
 }
@@ -810,8 +810,8 @@ button.diary-mgr-pill-act {
   color: var(--dm-muted);
   cursor: pointer;
 }
-button.diary-mgr-pill-act:hover { color: var(--dm-accent); }
-button.diary-mgr-pill-act.is-danger:hover { color: var(--dm-danger); }
+button.diary-mgr-pill-act:hover { color: var(--hu-link, var(--dm-accent)); }
+button.diary-mgr-pill-act.is-danger:hover { color: var(--hu-danger, var(--dm-danger)); }
 .diary-tag-mgr-add-row,
 .diary-inline-rename-form {
   display: flex;
@@ -825,8 +825,8 @@ button.diary-mgr-pill-act.is-danger:hover { color: var(--dm-danger); }
   height: 30px;
   padding: 4px 10px;
   border-radius: 8px;
-  border: 1px solid rgba(71, 108, 94, 0.26);
-  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.26));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.92));
   color: var(--dm-ink);
   font-size: 0.84em;
 }
@@ -842,10 +842,61 @@ button.diary-mgr-pill-act.is-danger:hover { color: var(--dm-danger); }
 .diary-primary-btn {
   border: 1px solid var(--dm-accent);
   background: var(--dm-accent);
-  color: #ffffff;
+  color: var(--hu-on-accent, #ffffff);
 }
 .diary-ghost-btn {
-  border: 1px solid rgba(71, 108, 94, 0.25);
-  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--hu-border, rgba(71, 108, 94, 0.25));
+  background: var(--hu-surface-raised, rgba(255, 255, 255, 0.7));
   color: var(--dm-ink);
+}
+
+/* HY Theme · 随心记。弹窗、侧栏和周期页上的快捷按钮不一定在 .dm-workbench 内。 */
+body[data-hu-theme] {
+  --dm-accent: var(--hu-accent);
+  --dm-accent-hover: var(--hu-accent-hover);
+  --dm-accent-strong: var(--hu-link);
+  --dm-danger: var(--hu-danger);
+  --dm-ink: var(--hu-text);
+  --dm-muted: var(--hu-muted);
+  --dm-border: var(--hu-border);
+  --dm-panel: var(--hu-panel);
+}
+
+body[data-hu-theme] :is(.dm-workbench, .quick-memo-modal, .quick-memo-view-shell,
+  .dm-diary-daily-box, .diary-home-memo-bar, .diary-memo-period-box, .diary-tag-manager) {
+  color: var(--hu-text);
+}
+
+body[data-hu-theme] :is(.dm-workbench, .quick-memo-modal, .dm-diary-daily-box, .diary-tag-manager)
+  :is(input:not([type="checkbox"]), textarea, select) {
+  color: var(--hu-text);
+  background-color: var(--hu-surface-raised);
+  border-color: var(--hu-border);
+  caret-color: var(--hu-link);
+}
+
+body[data-hu-theme] :is(.dm-workbench, .quick-memo-modal, .dm-diary-daily-box, .diary-tag-manager)
+  :is(input, textarea)::placeholder {
+  color: var(--hu-muted);
+  opacity: 1;
+}
+
+body[data-hu-theme] :is(.dm-workbench, .quick-memo-modal, .dm-diary-daily-box, .diary-tag-manager)
+  :is(input:not([type="checkbox"]), textarea, select):focus {
+  border-color: var(--hu-focus);
+  box-shadow: 0 0 0 1px var(--hu-focus);
+}
+
+body[data-hu-theme] :is(.dm-tab, .dm-period-chip, .dm-tag-chip, .dm-mini-chip, .dm-select-pill):not(.is-active):hover {
+  background: var(--hu-accent-soft);
+  border-color: var(--hu-link);
+  color: var(--hu-link);
+}
+
+body[data-hu-theme] :is(.dm-ext-link, .dm-wiki-link):hover {
+  text-decoration: underline;
+}
+
+body[data-hu-theme] .dm-thread-actions {
+  opacity: 1;
 }

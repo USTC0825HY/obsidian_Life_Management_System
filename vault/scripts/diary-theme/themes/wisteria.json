@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "name": "紫藤暮色",
+  "base": "wisteria",
+  "light": {
+    "accent": "#77559B",
+    "background": "#F5F0FA",
+    "surface": "#FCFAFE",
+    "text": "#3B2C4C",
+    "muted": "#645273",
+    "secondary": "#E9DFF3"
+  },
+  "dark": {
+    "accent": "#CBAAF0",
+    "background": "#251E30",
+    "text": "#F2E9FC",
+    "surface": "#342840"
+  },
+  "decoration": {
+    "id": "vine",
+    "enabled": true,
+    "opacity": 0.3,
+    "panel": 0.86
+  }
+}

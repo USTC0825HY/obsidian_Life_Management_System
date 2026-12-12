@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "name": "森林松绿",
+  "base": "forest",
+  "light": {
+    "accent": "#35654A",
+    "background": "#EEF4EC",
+    "surface": "#F8FBF5",
+    "text": "#203D2D",
+    "muted": "#455E4F",
+    "secondary": "#DDEAD9"
+  },
+  "dark": {
+    "accent": "#98CCA2",
+    "background": "#16261D",
+    "text": "#E0F2E5",
+    "surface": "#203528"
+  },
+  "decoration": {
+    "id": "pine",
+    "enabled": true,
+    "opacity": 0.28,
+    "panel": 0.86
+  }
+}

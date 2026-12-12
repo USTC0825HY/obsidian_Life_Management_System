@@ -280,3 +280,24 @@ body .workspace-leaf-content[data-type="markdown"] .markdown-preview-view {
     font-size: 1.32em;
   }
 }
+
+/* Diary & Memo OS · 长文标题、引文和表格，阅读与编辑共用标题色 */
+@media screen {
+  body[data-hu-theme] .markdown-preview-view.article-note :is(h1, h2, h3, h4),
+  body[data-hu-theme] .markdown-source-view.mod-cm6.article-note :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4) {
+    color: var(--hu-heading);
+  }
+
+  body[data-hu-theme] .markdown-preview-view.article-note :is(h1, h2),
+  body[data-hu-theme] .markdown-source-view.mod-cm6.article-note :is(.HyperMD-header-1, .HyperMD-header-2) {
+    border-bottom-color: var(--hu-border);
+  }
+
+  body[data-hu-theme] .markdown-preview-view.article-note blockquote {
+    border-inline-start-color: var(--hu-accent);
+  }
+
+  body[data-hu-theme] .markdown-preview-view.article-note :is(th, td) {
+    border-color: var(--hu-border);
+  }
+}

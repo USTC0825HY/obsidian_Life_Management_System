@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "name": "青瓷墨竹",
+  "base": "qingci",
+  "light": {
+    "accent": "#2F6954",
+    "background": "#EEF6F0",
+    "surface": "#F7FBF8",
+    "text": "#234237",
+    "muted": "#48675B",
+    "secondary": "#DDEFE4",
+    "success": "#386A50",
+    "warning": "#805C2C",
+    "danger": "#924E48",
+    "hover": "#245440",
+    "track": "#D6E4DC",
+    "successSoft": "#E2EEE5",
+    "warningSoft": "#F2EDDF",
+    "dangerSoft": "#F4E8E4"
+  },
+  "dark": {
+    "accent": "#91D5B2",
+    "background": "#152721",
+    "text": "#E3F2E7",
+    "surface": "#1E352D",
+    "success": "#84DBAB",
+    "warning": "#EDBC78",
+    "muted": "#AFCBBD",
+    "hover": "#B0E6C9"
+  },
+  "decoration": {
+    "id": "bamboo",
+    "enabled": true,
+    "opacity": 0.32,
+    "panel": 0.86
+  }
+}

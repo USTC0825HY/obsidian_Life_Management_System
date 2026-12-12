@@ -205,7 +205,7 @@ class CalendarSettings extends PluginSettingTab {
     heading("配色与外观");
     dropdown("appearance","theme","日历配色",Object.fromEntries(p.themes.getAvailableThemes().map(t=>[t.id,t.name])));
     dropdown("appearance","colorMode","明暗模式",{auto:"跟随 Obsidian",light:"浅色",dark:"深色"});
-    dropdown("appearance","decoration","背景装饰",{bamboo:"水墨竹叶",none:"无装饰"});
+    dropdown("appearance","decoration","背景装饰",{bamboo:"主题装饰 / 水墨竹叶",none:"无装饰"});
     dropdown("appearance","density","布局密度",{auto:"自动",compact:"紧凑",standard:"标准"});
     toggle("appearance","showShadow","卡片阴影");
     dropdown("appearance","reduceMotion","动画",{auto:"跟随系统",reduce:"减少动画"});

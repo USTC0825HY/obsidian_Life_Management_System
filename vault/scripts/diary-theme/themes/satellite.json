@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "name": "卫星·宇宙",
+  "base": "satellite",
+  "light": {
+    "accent": "#14567C",
+    "background": "#EDF5FB",
+    "surface": "#FAFDFF",
+    "text": "#122D4A",
+    "heading": "#254077",
+    "link": "#204779",
+    "muted": "#505967"
+  },
+  "dark": {
+    "accent": "#7AD9F4",
+    "background": "#091526",
+    "surface": "#10243E",
+    "text": "#DDF2FF",
+    "heading": "#AEBFFF",
+    "link": "#87DFFB"
+  },
+  "decoration": {
+    "id": "orbit",
+    "enabled": true,
+    "opacity": 0.31,
+    "panel": 0.86
+  }
+}

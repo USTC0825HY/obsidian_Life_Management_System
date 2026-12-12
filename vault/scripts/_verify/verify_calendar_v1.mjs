@@ -46,7 +46,7 @@ for (const name of ["getAvailableThemes","getCurrentTheme","applyTheme","applyCo
   assert.equal(typeof themes[name], "function", name);
 }
 assert.equal(themes.normalize({appearance:{theme:"unknown"}}).appearance.theme, "qingci");
-for (const theme of ["qingci", "obsidian"]) {
+for (const theme of ["qingci", "obsidian", "hu"]) {
   for (const colorMode of ["auto", "light", "dark"]) {
     const appearance = {theme, colorMode, decoration:"none"};
     const settings = themes.normalize({appearance});
