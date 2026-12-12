@@ -1,0 +1,6 @@
+{
+  "ribbonAction": "tab",
+  "ribbonIcon": "feather",
+  "showCaptureRibbon": false,
+  "focusInputOnOpen": true
+}

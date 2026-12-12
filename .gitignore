@@ -1,0 +1,11 @@
+# Obsidian local workspace & cache
+vault/.obsidian/workspace.json
+vault/.obsidian/workspace-mobile.json
+vault/.obsidian/cache
+vault/.obsidian/plugins/remotely-save/data.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp

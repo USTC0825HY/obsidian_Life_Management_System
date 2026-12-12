@@ -1,0 +1,14 @@
+{
+  "cssTheme": "AnuPpuccin",
+  "accentColor": "#2f6954",
+  "theme": "moonstone",
+  "baseFontSizeAction": true,
+  "baseFontSize": 15,
+  "enabledCssSnippets": [
+    "diary-dashboard-v2",
+    "article-longform",
+    "qingci-ink"
+  ],
+  "nativeMenus": false,
+  "showRibbon": true
+}

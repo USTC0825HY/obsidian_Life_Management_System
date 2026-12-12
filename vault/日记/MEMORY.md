@@ -1,0 +1,11 @@
+# 系统结构快照（MEMORY）
+
+- **自研插件**：
+  - `quick-memo`（`.obsidian/plugins/quick-memo/`，桌面 + 手机通用）：左边栏羽毛笔图标、多视图停靠与极速捕获弹窗；
+  - `diary-reminder`（`.obsidian/plugins/diary-reminder/`，`isDesktopOnly: true`）：状态感知型定时打卡与反思弹窗。
+- **核心脚本模块**：
+  - `scripts/diary-shared/{config,tag-ui}.js` + `日记/配置/diary-config.json`：共享分类、多标签叠选与自定义模块配置；
+  - `scripts/diary-tasks/`、`scripts/diary-plan/`、`scripts/diary-period/`、`scripts/diary-views/`、`scripts/diary-memo/`。
+- **视觉与跨端体验**：
+  - `AnuPpuccin`（浅色、`#2f6954`）+ `.obsidian/snippets/{qingci-ink,diary-dashboard-v2,article-longform}.css` + `obsidian-style-settings/data.json`；
+  - v2.5.1 宽幅画布（`1480px`）、3 列日程网格防越界、全宽自动换高 `<textarea>`、Live Preview 防跳动与手机端独立 `16px` 排版。

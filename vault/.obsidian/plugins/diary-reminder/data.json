@@ -1,0 +1,49 @@
+{
+  "checkIntervalSeconds": 30,
+  "onlyRemindWhenIncomplete": true,
+  "showDesktopNotification": true,
+  "playChime": true,
+  "chimeVolume": 0.25,
+  "defaultSnoozeMinutes": 15,
+  "missedGraceMinutes": 120,
+  "quietHoursEnabled": true,
+  "quietHoursStart": "00:00",
+  "quietHoursEnd": "07:30",
+  "statusBarShowNext": true,
+  "rules": [
+    {
+      "id": "daily-reflection",
+      "name": "今日总结与认知反思",
+      "enabled": true,
+      "time": "21:45",
+      "frequency": "daily",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ],
+      "checks": [
+        "daily_reflection"
+      ],
+      "forceNotify": false
+    },
+    {
+      "id": "weekly-review",
+      "name": "本周周记复盘",
+      "enabled": true,
+      "time": "20:30",
+      "frequency": "weekly",
+      "days": [
+        0
+      ],
+      "checks": [
+        "weekly_review"
+      ],
+      "forceNotify": false
+    }
+  ]
+}

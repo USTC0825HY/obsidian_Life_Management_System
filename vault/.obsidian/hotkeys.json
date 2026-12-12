@@ -1,0 +1,11 @@
+{
+  "quickadd:choice:qa-open-memo-workbench": [
+    {
+      "modifiers": [
+        "Ctrl",
+        "Alt"
+      ],
+      "key": "M"
+    }
+  ]
+}

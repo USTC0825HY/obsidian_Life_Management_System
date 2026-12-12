@@ -1,0 +1,9 @@
+{
+  "id": "quick-memo",
+  "name": "Quick Memo · 随心记工作台",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "左侧边栏一键开启「随心记」工作台与极速捕获弹窗：像聊天文件传输助手一样随手记闪念，支持按月流式存储、聊天软件输入法/AI录音笔链接自动规整、延伸追记、一键升格为正式笔记与多选拼装成稿（桌面/手机通用）。",
+  "author": "Obsidian Diary & Memo OS",
+  "isDesktopOnly": false
+}

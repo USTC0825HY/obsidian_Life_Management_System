@@ -1,0 +1,9 @@
+# Obsidian 日记与随心记系统维护规则（AGENTS）
+
+1. **单一真源**：`scripts/diary-memo/` 是随心记业务唯一真源，`.obsidian/plugins/quick-memo/` 与工作台文档共同调用它；共享分类/标签配置统一收口在 `scripts/diary-shared/{config,tag-ui}.js` 与 `日记/配置/diary-config.json`。
+2. **模板目录唯一**：所有运行模板统一位于 `模板/`，保持日记模板 frontmatter 中的 `diary_layout: plan-v2` 与四态复选框（`[ ]` / `[/]` / `[x]` / `[-]`）不被破坏。
+3. **CM6 渲染安全**：禁止向 `.cm-line` 或 `.HyperMD-header-*` 添加非零垂直 `margin`，保持 `obsidian-style-settings` 的 `anp-header-margin-toggle: false`。
+4. **Live Preview 防跳动**：保持 `.obsidian/plugins/dataview/data.json` 中的 `refreshEnabled: false`，避免输入停顿触发全局重绘跳转；看板通过原地局部刷新与 `↻` 手动同步源码按钮更新。
+5. **双端独立排版**：手机端字号在 `.obsidian/snippets/qingci-ink.css` 中通过 `body.is-phone` 与 Style Settings 滑块（默认 `16px`）独立控制，不与桌面端 `appearance.json` 冲突。
+6. **QuickAdd 约定**：宏脚本须采用 `module.exports = async (params) => { ... };`。
+7. **测试验收**：修改模板、样式或脚本后，运行 `node scripts/_verify/verify_memo_v1.mjs` 与 `node scripts/_verify/verify_v25.mjs` 确认无回归。

@@ -1,0 +1,24 @@
+{
+  "choices": [
+    {
+      "id": "qa-open-memo-workbench",
+      "name": "打开随心记工作台",
+      "type": "Macro",
+      "command": true,
+      "macro": {
+        "id": "macro-open-memo-workbench",
+        "name": "打开随心记工作台",
+        "commands": [
+          {
+            "name": "打开随心记工作台",
+            "type": "UserScript",
+            "path": "scripts/open_memo_workbench.js",
+            "settings": {},
+            "id": "macro-open-memo-workbench-script"
+          }
+        ]
+      }
+    }
+  ],
+  "inputPrompt": "single-line"
+}

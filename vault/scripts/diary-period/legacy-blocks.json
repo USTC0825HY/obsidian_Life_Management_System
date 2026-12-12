@@ -1,0 +1,193 @@
+{
+  "weekly": {
+    "### 1.1 工作任务周汇总": {
+      "section": "tasks",
+      "hashes": [
+        "10c81f4cfecc11159e34374c2c336c015b2156b1790b5b4ce764e5a09df30fca",
+        "83cd1701c6146e798d5f487d43ba19e0ec95557e29369a49cf942ea2f2962ce3"
+      ]
+    },
+    "## 2 运动训练": {
+      "section": "activity",
+      "hashes": [
+        "db438d5ab8b6bd79c5cb885945407f9af68f40d91ff8ec3c01508195bfd653e2",
+        "85a87c28ce28fbe81ee3d9390bf44166d3b8969756621b6046233b4846a32058"
+      ]
+    },
+    "## 3 饮食健康": {
+      "section": "calories",
+      "hashes": [
+        "c33b85c40057f184df016e17e33ee23b3da78efc2429877b2a5f5c8b9d274018"
+      ]
+    },
+    "### 4.1 自动流水分类统计（可视化）": {
+      "section": "spend",
+      "hashes": [
+        "a155098e468102db2c2f8ecc916a1fcbb9d273b1539641ca80c8ef45be21d476",
+        "56a7b9a8b42ce76bf3a9fcc0dbdb4debe22a20f99fe57254b15131da65be2a60"
+      ]
+    },
+    "### 5.1 本周财务总览": {
+      "section": "finance",
+      "hashes": [
+        "78e41f499ce86b48018f0d6fce7128f8bf8a29411c11d342ef544864943fe8db",
+        "70e20ce31354dda8aaa85927aad8d72460739c8887f1a22f7da6972bba9c332b"
+      ]
+    },
+    "### 5.2 大额支出统计（自动）": {
+      "section": "large",
+      "hashes": [
+        "b1f8e3a72b4b903a2e6531aa3f1aee11cc493287e748b70d7ccfd3c7b0c5bcb7",
+        "fd9d02e6f3aff5e7dde63db6880bf05f939d6945c52bb79c318c54c452b07ac1"
+      ]
+    },
+    "### 1.2 本周时间管理": {
+      "section": "work",
+      "hashes": [
+        "7ed51269cfcf28689f75565a3f61e7f9346587d3a5ece9c34fa876f4c154eaa5",
+        "d89cec250f89a804dcc54d624820b42a3a1000fcf9b5f9a4199290fa1174fdd6",
+        "54d5b86bcb75553cf1484c7bffcdc045a222d86a7e4358ac7330f4e32bbd1d28",
+        "e89c74ee4a0fd3f770843671e58dfd2198d6f89f2d30cd8b8c09abcef07f1f01"
+      ]
+    },
+    "### 4.2 手动分类统计（不计入总流水）": {
+      "section": "manualStats",
+      "hashes": [
+        "2f282baa7d5b6a56f0a7f1bc48838acf0cc8d999535be35a0b12f2ae9d2ed54b"
+      ]
+    }
+  },
+  "monthly": {
+    "## 1 工作任务": {
+      "section": "tasks",
+      "hashes": [
+        "ce39e7abe591402cad6a8eea04cd0166d406b2ee42859a675d91f8f9429c0a9b",
+        "ea62467793a07fc79fe33db20e6ec2ecc84f522f3a55406c80447454c741dbfa"
+      ]
+    },
+    "## 2 运动训练": {
+      "section": "activity",
+      "hashes": [
+        "17551500d420560ba40f85c994207fefefb1fb1c2bba723b603d93ebd72e0275",
+        "b4d2bf7cc1d2642836a14fb4aef69e5506cb9fdcb45abb4bc248b414d7071d6e"
+      ]
+    },
+    "## 3 饮食健康": {
+      "section": "calories",
+      "hashes": [
+        "ca32dfdf2c0c7037329563485808c144dd935f6e1cccd858da33136989e01ae6",
+        "c8a0e86ac98514ee750e0086d8addbcc607ab736fff820714936458b1a736376"
+      ]
+    },
+    "### 4.1 自动流水结构与消费重点": {
+      "section": "spend",
+      "hashes": [
+        "c4e1274816c61c14d82f43cad014162b40ea98fa88471473d869eff1e96b3ae1",
+        "57efa49bc25a07a479028b3175055421eb8e544313a1cb467d33ddd1e3d00455"
+      ]
+    },
+    "### 5.1 本月财务总览": {
+      "section": "finance",
+      "hashes": [
+        "bf3cf3f24d2637082c45a3027b07bf4e4326edc4c895aacfbc91cd02a80d7e72",
+        "69f5b242d14215a40d5073a99630a93dc41e35cfd4b0b2c3740dc7b744efef68"
+      ]
+    },
+    "### 5.2 大额支出周对比（自动）": {
+      "section": "large",
+      "hashes": [
+        "3f52bbf888f7ace4d24261ab3e3f427f578700480f9dabf8d304af120ddb2479",
+        "59accaa2e49e416b3d611965a9a7fa98c040556afd9a61eb5633ea37837069b8"
+      ]
+    },
+    "### 7.1 周记联动": {
+      "section": "periodReviews",
+      "hashes": [
+        "bd9ccd97819228db31023820543ac702f32eebe3a0afe055baef14e90be63f38",
+        "232279e204da1e542ecccd316368fe9b60e39fd836427c97f7db927291d644e0"
+      ]
+    },
+    "### 1.2 本月时间管理": {
+      "section": "work",
+      "hashes": [
+        "b120439d0ec25066ee253269ecd44483f3f3b1b40c8a3a37d542cef156613f99"
+      ]
+    },
+    "### 4.2 手动分类统计（不计入总流水）": {
+      "section": "manualStats",
+      "hashes": [
+        "c038cb231fe79088aa3529ad3f173eb91ba38bf3eb0aa5c46aa83aca0c8f4257"
+      ]
+    }
+  },
+  "yearly": {
+    "## 1 工作任务": {
+      "section": "tasks",
+      "hashes": [
+        "4e22f73214f69ab2521f1015a581d6a23f54af32234fe3f8e23a4837234aa8a5",
+        "1dba209da1d60239f1f4bd03c5a646a1a5a0b91264a50258ad750ee6e653e5cd"
+      ]
+    },
+    "## 2 运动训练": {
+      "section": "activity",
+      "hashes": [
+        "d89082b376ac581ce5d59d5e477e59645ba333f187bd04e3845780e8cb78ae1b",
+        "88872a07b224cdedcba25591adad928dce43927aabca11fdb8f8f1dc26ac3e52"
+      ]
+    },
+    "## 3 饮食健康": {
+      "section": "calories",
+      "hashes": [
+        "64e3740909eccb5fcc2c340bc3c2c8e22976b1ef1902172dabd8240e8c41ff26"
+      ]
+    },
+    "### 4.1 自动流水结构与分类占比": {
+      "section": "spend",
+      "hashes": [
+        "6a3a3149f1f049a44feddbb99f3c8dae07e11cc8087bec556574c45721310086",
+        "cc370812a7e558ae32e4f77c745c7654dfbea1b89ffee59922166feb74da67d1"
+      ]
+    },
+    "### 5.1 年度总览": {
+      "section": "finance",
+      "hashes": [
+        "bf4cba9082b256680d8f2476b866f25771827404b3b16faeedc4aa982cbd2b23",
+        "f910162bc6962994ba8bbdebbd1578186a79faa649751cb77405cd614f00a743"
+      ]
+    },
+    "### 5.2 月度趋势与重点消费": {
+      "section": "trend",
+      "hashes": [
+        "92be32de4aac732ffdc18fb2bf264f6fd0f5ab78849807fbe8130a77fdaef840",
+        "01d2fdf4a7f5112001ac37580407ca3ce96d45353b33d07b392b27d1b0e2a7a1"
+      ]
+    },
+    "### 5.3 大额支出月对比（自动）": {
+      "section": "large",
+      "hashes": [
+        "340d4158683213a4ab1103db4464e8446491971a7be58b8d12cb581b91c66410",
+        "f25db608dae19d934ab559dcf66ab6f941f1e61fb1be5263d9eea7bbf264e6d4"
+      ]
+    },
+    "### 7.1 月记联动摘要": {
+      "section": "periodReviews",
+      "hashes": [
+        "21c2b32e29f9bfaeefdd7afa978bc17e4329d5420678c96c65f8ab4f74c9ed59",
+        "6836a09682f39977ea181c4ac6547c2d5d334e7ab19894d97ffa2a15894f523a"
+      ]
+    },
+    "### 1.2 年度时间管理": {
+      "section": "work",
+      "hashes": [
+        "dd3b61060cfbf6ee18738d68151600d64d773e6c9d2bc5fe837b38851831f16f",
+        "3cf81f96bb5c60ab0bf3ac419109a280fdacfe8e1477e9a9b7c513504ecfeea9"
+      ]
+    },
+    "### 4.2 手动分类统计（不计入总流水）": {
+      "section": "manualStats",
+      "hashes": [
+        "c521b8b4ae70315e07baa9be28a046616ab818fb208f21c436e54ddb522bd9b4"
+      ]
+    }
+  }
+}

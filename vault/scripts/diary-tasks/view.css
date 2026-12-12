@@ -1,0 +1,607 @@
+.diary-task-panel {
+  --dt-accent: var(--qi-accent, #2f6954);
+  --dt-ink: var(--qi-ink, var(--text-normal));
+  --dt-muted: var(--qi-muted, var(--text-muted));
+  --dt-border: var(--qi-border, var(--background-modifier-border));
+  --dt-surface: var(--qi-panel, rgba(238, 246, 240, 0.75));
+  color: var(--dt-ink);
+  margin-block: 0.55em 0.85em;
+}
+
+.diary-task-panel .diary-task-status {
+  margin: 0.2em 0 0.45em;
+  font-size: 0.82em;
+  color: var(--dt-accent);
+}
+.diary-task-panel .diary-task-status[data-tone="error"] {
+  color: var(--qi-danger, #924e48);
+}
+.diary-task-panel .diary-task-status:empty {
+  display: none;
+}
+
+/* Pill progress strip */
+.diary-daily-pill-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45em;
+  margin-bottom: 0.55em;
+}
+
+.diary-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16em 0.68em;
+  border-radius: 999px;
+  font-size: 0.78em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--dt-border);
+  background: var(--qi-accent-soft, rgba(47, 105, 84, 0.08));
+  color: var(--dt-muted);
+}
+.diary-pill.is-work {
+  color: var(--qi-accent, #2f6954);
+  border-color: rgba(47, 105, 84, 0.28);
+  background: rgba(47, 105, 84, 0.10);
+}
+.diary-pill.is-sport {
+  color: #26606e;
+  border-color: rgba(38, 96, 110, 0.26);
+  background: rgba(38, 96, 110, 0.09);
+}
+.diary-pill.is-done,
+.diary-pill.is-work-done,
+.diary-pill.is-sport-done {
+  color: var(--qi-success, #386a50);
+  border-color: rgba(56, 106, 80, 0.30);
+  background: var(--qi-success-soft, rgba(226, 238, 229, 0.85));
+}
+
+/* Carryover banner */
+.diary-carryover-card {
+  margin: 0.55em 0 0.75em;
+  padding: 0.72em 0.95em;
+  border-radius: 12px;
+  border: 1px solid var(--dt-border);
+  border-left: 3.5px solid var(--qi-warning, #805c2c);
+  background: var(--qi-warning-soft, rgba(242, 237, 223, 0.72));
+  box-shadow: var(--qi-shadow, 0 3px 12px rgba(35, 66, 55, 0.04));
+}
+.diary-carryover-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  margin-bottom: 0.38em;
+}
+.diary-carryover-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45em;
+}
+.diary-carryover-kicker {
+  font-size: 0.76em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.12em 0.55em;
+  border-radius: 6px;
+  background: rgba(128, 92, 44, 0.14);
+  color: var(--qi-warning, #805c2c);
+}
+.diary-carryover-date {
+  font-size: 0.86em;
+  font-variant-numeric: tabular-nums;
+  color: var(--dt-ink);
+}
+.diary-carryover-list {
+  list-style: none;
+  padding-inline-start: 0;
+  margin: 0.25em 0 0;
+  display: grid;
+  gap: 0.28em;
+}
+.diary-carryover-item {
+  font-size: 0.88em;
+  line-height: 1.48;
+  color: var(--dt-ink);
+}
+.diary-carryover-check {
+  display: flex;
+  align-items: baseline;
+  gap: 0.48em;
+  cursor: pointer;
+}
+.diary-carryover-check input[type="checkbox"] {
+  flex: none;
+  margin: 0;
+}
+
+/* Task list & items */
+.diary-task-panel .diary-task-list {
+  list-style: none;
+  padding-inline-start: 0;
+  margin: 0.35em 0;
+}
+.diary-task-panel .diary-task-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25em 0.75em;
+  padding: 0.34em 0.45em;
+  border-radius: 8px;
+  transition: background-color 120ms ease;
+}
+.diary-task-panel .diary-task-item:hover {
+  background: var(--qi-accent-soft, rgba(47, 105, 84, 0.06));
+}
+.diary-task-panel .diary-task-item.is-subtask {
+  padding-inline-start: 1.55em;
+}
+.diary-task-panel .diary-task-submark {
+  color: var(--dt-muted);
+  font-size: 0.85em;
+  margin-right: 0.15em;
+}
+.diary-task-panel .diary-task-item label {
+  flex: 1 1 16em;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.48em;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.diary-task-panel input[type="checkbox"] {
+  flex: none;
+  margin: 0;
+}
+.diary-task-panel .diary-task-completed {
+  text-decoration: line-through;
+  color: var(--dt-muted);
+  opacity: 0.78;
+}
+.diary-task-panel .diary-task-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em;
+}
+
+/* Semantic badges */
+.diary-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1em 0.52em;
+  border-radius: 999px;
+  font-size: 0.74em;
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.diary-badge.is-work {
+  color: var(--qi-accent, #2f6954);
+  background: rgba(47, 105, 84, 0.11);
+  border-color: rgba(47, 105, 84, 0.24);
+}
+.diary-badge.is-sport {
+  color: #245e6d;
+  background: rgba(36, 94, 109, 0.10);
+  border-color: rgba(36, 94, 109, 0.24);
+}
+.diary-badge.is-project {
+  color: var(--dt-muted);
+  background: var(--qi-mist, rgba(221, 239, 228, 0.7));
+  border-color: var(--dt-border);
+}
+.diary-badge.is-ok {
+  color: var(--qi-success, #386a50);
+  background: var(--qi-success-soft, rgba(226, 238, 229, 0.85));
+  border-color: rgba(56, 106, 80, 0.25);
+}
+.diary-badge.is-muted {
+  color: var(--dt-muted);
+  background: rgba(120, 140, 132, 0.08);
+  border-color: rgba(120, 140, 132, 0.18);
+}
+.diary-badge.is-p1 {
+  color: var(--qi-danger, #924e48);
+  background: var(--qi-danger-soft, #f4e8e4);
+  border-color: rgba(146, 78, 72, 0.28);
+}
+.diary-badge.is-p2 {
+  color: var(--qi-accent, #2f6954);
+  background: var(--qi-accent-soft, rgba(47, 105, 84, 0.10));
+  border-color: rgba(47, 105, 84, 0.24);
+}
+.diary-badge.is-p3 {
+  color: var(--qi-warning, #805c2c);
+  background: var(--qi-warning-soft, #f2eddf);
+  border-color: rgba(128, 92, 44, 0.26);
+}
+
+.diary-task-panel .diary-task-source {
+  font-size: 0.76em;
+  font-variant-numeric: tabular-nums;
+  color: var(--dt-muted);
+  text-decoration: none;
+}
+.diary-task-panel .diary-task-source:hover {
+  color: var(--dt-accent);
+  text-decoration: underline;
+}
+
+/* History collapsible drawer */
+.diary-task-panel .diary-task-history {
+  margin-top: 0.45em;
+  padding: 0.48em 0.75em;
+  border-radius: 10px;
+  border: 1px dashed var(--dt-border);
+  background: rgba(238, 246, 240, 0.42);
+}
+.diary-task-panel .diary-task-history > summary {
+  cursor: pointer;
+  font-size: 0.84em;
+  font-weight: 600;
+  color: var(--dt-muted);
+  user-select: none;
+}
+.diary-task-panel .diary-task-empty {
+  margin: 0.45em 0;
+  font-size: 0.85em;
+  color: var(--dt-muted);
+}
+
+/* Home scope tabs & Submodule task container */
+.diary-home-task-head,
+.diary-submodule-task-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  margin-bottom: 0.45em;
+}
+.diary-submodule-task-head h3 {
+  margin: 0;
+  font-size: 1.02em;
+}
+.diary-submodule-tasks {
+  margin-top: 0.9em;
+  padding: 0.85em 1em;
+  border-radius: 13px;
+  border: 1px solid var(--dt-border);
+  background: var(--dt-surface);
+  box-shadow: var(--qi-shadow, 0 3px 14px rgba(35, 66, 55, 0.04));
+}
+.diary-scope-tabs {
+  display: inline-flex;
+  gap: 0.3em;
+  padding: 0.18em;
+  border-radius: 999px;
+  border: 1px solid var(--dt-border);
+  background: rgba(255, 255, 255, 0.45);
+}
+.diary-scope-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.2em 0.7em;
+  border-radius: 999px;
+  font-size: 0.78em;
+  font-weight: 600;
+  color: var(--dt-muted);
+  cursor: pointer;
+}
+.diary-scope-tab.is-active {
+  background: var(--dt-accent);
+  color: var(--qi-on-accent, #ffffff);
+}
+.diary-task-group-title {
+  margin: 0.65em 0 0.2em;
+  font-size: 0.86em;
+  color: var(--dt-muted);
+}
+
+/* Inline add form & buttons */
+.diary-task-panel .diary-task-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.6em;
+  margin-block: 0.75em 0.5em;
+  padding-top: 0.65em;
+  border-top: 1px solid var(--dt-border);
+}
+.diary-task-panel .diary-task-add label {
+  display: grid;
+  gap: 0.25em;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--dt-muted);
+}
+.diary-task-panel .diary-task-add label:first-child {
+  flex: 1 1 16em;
+}
+.diary-task-panel .diary-task-add input,
+.diary-task-panel .diary-task-add select {
+  width: 100%;
+  min-height: 32px;
+  border-radius: 8px;
+}
+
+.diary-primary-btn {
+  appearance: none;
+  border: 1px solid var(--qi-accent, #2f6954) !important;
+  background: var(--qi-accent, #2f6954) !important;
+  color: var(--qi-on-accent, #ffffff) !important;
+  border-radius: 8px !important;
+  padding: 0.35em 0.9em !important;
+  font-size: 0.84em !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: background-color 120ms ease, transform 100ms ease;
+}
+.diary-primary-btn:hover {
+  background: var(--qi-accent-hover, #245440) !important;
+}
+
+.diary-ghost-btn {
+  appearance: none;
+  border: 1px solid var(--dt-border) !important;
+  background: rgba(255, 255, 255, 0.55) !important;
+  color: var(--dt-muted) !important;
+  border-radius: 999px !important;
+  padding: 0.18em 0.72em !important;
+  font-size: 0.78em !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+.diary-ghost-btn:hover {
+  color: var(--dt-accent) !important;
+  border-color: var(--dt-accent) !important;
+}
+
+/* ==========================================================================
+   日-周-季-年 四级导航条与目标透视卡 (v2.2)
+   ========================================================================== */
+.dashboard-quarter {
+  --dash-accent: var(--qi-accent, #2f6954);
+  --dash-accent-2: #286675;
+}
+
+.diary-period-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45em;
+  margin: 0.25em 0 1.15em;
+  padding: 0.58em 0.85em;
+  border-radius: 12px;
+  border: 1px solid var(--qi-border, rgba(71, 108, 94, 0.24));
+  border-left: 3.5px solid var(--qi-accent, #2f6954);
+  background: linear-gradient(135deg, rgba(47, 105, 84, 0.08), rgba(238, 246, 240, 0.65));
+  box-shadow: var(--qi-shadow, 0 3px 12px rgba(35, 66, 55, 0.04));
+}
+
+.diary-nav-range {
+  font-size: 0.8em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--qi-ink, var(--text-normal));
+  padding-right: 0.45em;
+  border-right: 1px solid var(--qi-border, rgba(71, 108, 94, 0.24));
+  margin-right: 0.15em;
+}
+
+a.diary-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18em 0.68em;
+  border-radius: 999px;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--qi-accent, #2f6954) !important;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid var(--qi-border, rgba(71, 108, 94, 0.22));
+  text-decoration: none !important;
+  transition: all 120ms ease;
+}
+a.diary-nav-pill:hover {
+  background: var(--qi-accent, #2f6954);
+  color: var(--qi-on-accent, #ffffff) !important;
+  border-color: var(--qi-accent, #2f6954);
+}
+a.diary-nav-pill.is-pending {
+  border-style: dashed;
+  color: var(--qi-muted, var(--text-muted)) !important;
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.diary-goal-cascade {
+  margin: 0.5em 0 0.85em;
+  padding: 0.72em 0.95em;
+  border-radius: 12px;
+  border: 1px solid var(--qi-border, rgba(71, 108, 94, 0.24));
+  border-left: 3.5px solid var(--qi-accent, #2f6954);
+  background: linear-gradient(135deg, rgba(47, 105, 84, 0.075), rgba(238, 246, 240, 0.78));
+  box-shadow: var(--qi-shadow, 0 3px 12px rgba(35, 66, 55, 0.04));
+}
+.diary-goal-cascade.is-compact {
+  padding: 0.56em 0.85em;
+}
+.diary-goal-cascade-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45em;
+}
+.diary-goal-kicker {
+  font-size: 0.74em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.12em 0.55em;
+  border-radius: 6px;
+  background: rgba(47, 105, 84, 0.13);
+  color: var(--qi-accent, #2f6954);
+}
+.diary-goal-title {
+  font-size: 0.86em;
+  font-variant-numeric: tabular-nums;
+  color: var(--qi-ink, var(--text-normal));
+}
+.diary-goal-subhint {
+  font-size: 0.8em;
+  color: var(--qi-muted, var(--text-muted));
+}
+.diary-goal-empty {
+  margin: 0.35em 0 0 !important;
+  font-size: 0.82em;
+  color: var(--qi-muted, var(--text-muted));
+}
+.diary-goal-list {
+  list-style: none;
+  padding-inline-start: 0;
+  margin: 0.42em 0 0;
+  display: grid;
+  gap: 0.28em;
+}
+.diary-goal-item {
+  font-size: 0.87em;
+  line-height: 1.48;
+  color: var(--qi-ink, var(--text-normal));
+}
+.diary-goal-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45em;
+}
+.diary-goal-check input[type="checkbox"] {
+  flex: none;
+  margin: 0;
+}
+
+/* Custom Qingci Tri-State SVG Checkbox */
+button.diary-check-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  margin: 0;
+  padding: 2px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform 110ms ease, background-color 130ms ease, box-shadow 130ms ease;
+}
+button.diary-check-btn:hover {
+  background: rgba(47, 105, 84, 0.09);
+  transform: scale(1.06);
+}
+button.diary-check-btn:active {
+  transform: scale(0.95);
+}
+button.diary-check-btn svg.diary-check-svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+button.diary-check-btn .dc-frame {
+  fill: rgba(255, 255, 255, 0.88);
+  stroke: rgba(71, 108, 94, 0.56);
+  stroke-width: 1.55;
+  transition: stroke 120ms ease, fill 120ms ease;
+}
+button.diary-check-btn:hover .dc-frame {
+  stroke: var(--qi-accent, #2f6954);
+  fill: #ffffff;
+}
+button.diary-check-btn.is-partial .dc-frame {
+  fill: rgba(242, 237, 223, 0.86);
+  stroke: #a86d24;
+}
+button.diary-check-btn.is-partial .dc-half {
+  fill: #b67626;
+}
+button.diary-check-btn.is-partial:hover {
+  background: rgba(182, 118, 38, 0.12);
+}
+button.diary-check-btn.is-done .dc-fill {
+  fill: var(--qi-accent, #2f6954);
+  stroke: var(--qi-accent, #2f6954);
+  stroke-width: 1.2;
+}
+button.diary-check-btn.is-done .dc-tick {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+button.diary-check-btn.is-canceled .dc-frame {
+  fill: rgba(120, 140, 132, 0.12);
+  stroke: rgba(120, 140, 132, 0.55);
+}
+button.diary-check-btn.is-canceled .dc-dash {
+  fill: none;
+  stroke: rgba(96, 114, 106, 0.9);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.diary-task-partial {
+  color: var(--qi-ink, #234237);
+  font-weight: 500;
+}
+.diary-task-canceled {
+  text-decoration: line-through;
+  font-style: italic;
+  color: var(--dt-muted, #48675b);
+  opacity: 0.62;
+}
+
+.diary-pill.is-partial,
+.diary-badge.is-partial {
+  color: #8f5716;
+  background: rgba(182, 118, 38, 0.13);
+  border-color: rgba(182, 118, 38, 0.34);
+}
+
+button.diary-subtype-chip.is-status-partial.is-active {
+  background: rgba(182, 118, 38, 0.18);
+  border-color: #a86d24;
+  color: #8a5111;
+}
+button.diary-subtype-chip.is-status-done.is-active {
+  background: rgba(47, 105, 84, 0.18);
+  border-color: var(--qi-accent, #2f6954);
+  color: var(--qi-accent, #2f6954);
+}
+button.diary-subtype-chip.is-status-canceled.is-active {
+  background: rgba(120, 140, 132, 0.18);
+  border-color: rgba(100, 118, 110, 0.55);
+  color: #4d6258;
+}
+
+.diary-task-item .diary-sched-icon-btn.is-quick-done {
+  opacity: 0.36;
+  color: var(--qi-accent, #2f6954);
+}
+.diary-task-item:hover .diary-sched-icon-btn.is-quick-done {
+  opacity: 1;
+}

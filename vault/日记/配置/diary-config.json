@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "taskDomains": [
+    {
+      "id": "work",
+      "label": "工作",
+      "tone": "work",
+      "aliases": [
+        "工作",
+        "work",
+        "WORK",
+        "工作",
+        "工程",
+        "RESEARCH"
+      ],
+      "subtypes": [
+        "核心开发",
+        "报告撰写",
+        "技术研发",
+        "文献调研",
+        "组会讨论"
+      ],
+      "builtin": true
+    },
+    {
+      "id": "sport",
+      "label": "运动",
+      "tone": "sport",
+      "aliases": [
+        "运动",
+        "sport",
+        "SPORT",
+        "训练",
+        "活动",
+        "健身",
+        "EXERCISE",
+        "ACTIVITY"
+      ],
+      "subtypes": [
+        "有氧跑步",
+        "力量训练",
+        "球类运动",
+        "户外骑行",
+        "恢复拉伸"
+      ],
+      "builtin": true
+    },
+    {
+      "id": "study",
+      "label": "学习",
+      "tone": "study",
+      "aliases": [
+        "学习",
+        "study",
+        "STUDY",
+        "课程",
+        "调研",
+        "COURSE"
+      ],
+      "subtypes": [
+        "课程展示",
+        "课程调研",
+        "学术英语",
+        "技能工具"
+      ],
+      "builtin": true
+    },
+    {
+      "id": "read",
+      "label": "阅读",
+      "tone": "read",
+      "aliases": [
+        "阅读",
+        "read",
+        "READ",
+        "读书",
+        "写作",
+        "书评",
+        "READING"
+      ],
+      "subtypes": [
+        "书籍精读",
+        "总结书评",
+        "随笔思考"
+      ],
+      "builtin": true
+    },
+    {
+      "id": "life",
+      "label": "生活",
+      "tone": "life",
+      "aliases": [
+        "生活",
+        "life",
+        "LIFE",
+        "事务",
+        "日常"
+      ],
+      "subtypes": [
+        "日常事务",
+        "财务报销",
+        "社交联络",
+        "休息调整",
+        "日常思考"
+      ],
+      "builtin": true
+    }
+  ],
+  "workProjects": [
+    {
+      "id": "alpha",
+      "label": "项目 Alpha",
+      "target": "00_工作与项目/01_项目Alpha"
+    },
+    {
+      "id": "beta",
+      "label": "项目 Beta",
+      "target": "00_工作与项目/02_项目Beta"
+    },
+    {
+      "id": "notes",
+      "label": "资料笔记库",
+      "target": "00_工作与项目/00_工作总入口"
+    }
+  ],
+  "memoPresetTags": [
+    "方法论",
+    "灵感火花",
+    "深度思考",
+    "读书感悟",
+    "文学叙事",
+    "金句摘录",
+    "录音纪要",
+    "生活随感"
+  ],
+  "promoteTargets": [
+    {
+      "id": "evergreen",
+      "label": "永久笔记 / 方法论卡片",
+      "folder": "02_成长与创作/05_永久笔记",
+      "template": "模板/随心记卡片模板.md",
+      "cssclasses": "[\"article-note\"]",
+      "defaultTags": [
+        "Evergreen",
+        "随心记"
+      ]
+    },
+    {
+      "id": "work",
+      "label": "工作与项目灵感笔记",
+      "folder": "00_工作与项目",
+      "template": "模板/随心记卡片模板.md",
+      "cssclasses": "[]",
+      "defaultTags": [
+        "Work",
+        "随心记"
+      ]
+    },
+    {
+      "id": "writing",
+      "label": "作品输出 / 叙事写作草稿",
+      "folder": "02_成长与创作/07_作品输出",
+      "template": "模板/作品孵化模板.md",
+      "cssclasses": "[\"article-note\"]",
+      "defaultTags": [
+        "Writing",
+        "随心记"
+      ]
+    },
+    {
+      "id": "article",
+      "label": "阅读感悟 / 长文思考稿",
+      "folder": "02_成长与创作/01_阅读沉淀",
+      "template": "模板/作品孵化模板.md",
+      "cssclasses": "[\"article-note\"]",
+      "defaultTags": [
+        "Article",
+        "Reading",
+        "随心记"
+      ]
+    },
+    {
+      "id": "growth",
+      "label": "日常成长与阶段复盘",
+      "folder": "02_成长与创作/02_感悟复盘",
+      "template": "模板/随心记卡片模板.md",
+      "cssclasses": "[\"article-note\"]",
+      "defaultTags": [
+        "Life",
+        "随心记"
+      ]
+    }
+  ],
+  "customModules": []
+}
