@@ -8,4 +8,9 @@
 6. **QuickAdd 约定**：宏脚本须采用 `module.exports = async (params) => { ... };`。
 7. **日历**：沿用共享引擎解析四态任务、日程、反思及随心记。仅在内存中缓存摘要，缺页默认先确认。
 8. **主题**：Here·Yonder Theme 的配色、装饰和命令依赖 `scripts/diary-theme/`。沿用 `body[data-hu-theme]` 和 `--hu-*` 变量。停用插件应恢复原样，避免用全局字号调整手机显示。
-9. **测试验收**：在示例库根目录用 Node.js 22 运行 `node scripts/_verify/verify_memo_v1.mjs`、`node scripts/_verify/verify_v25.mjs`、`node scripts/_verify/verify_calendar_v1.mjs`、`node scripts/_verify/verify_theme_v1.mjs` 和 `node scripts/_verify/verify_task_links_v1.mjs`。
+9. **测试验收**：在示例库根目录用 Node.js 22 运行 `node scripts/_verify/verify_memo_v1.mjs`、`node scripts/_verify/verify_v25.mjs`、`node scripts/_verify/verify_calendar_v1.mjs`、`node scripts/_verify/verify_theme_v1.mjs`、`node scripts/_verify/verify_task_links_v1.mjs`、`node scripts/_verify/verify_home_setup_v1.mjs` 和 `node scripts/_verify/verify_home_v1.mjs`。
+
+
+## Here·Yonder Home
+
+首页共六套预设，卡片和页面在插件设置中保存，手机排序可以只留本机。修改首页时同步检查两个 Home 专项，补齐仅限所选的缺失项，保留已有文件。原始待办继续以日记为准。

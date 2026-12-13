@@ -570,3 +570,36 @@ body {
   }
   .diary-plan .callout[data-callout="summary"] + .yonder-day {padding-top:6px}
 }
+
+/* Here·Yonder Home · device-specific touch targets and type stay here. */
+@media screen {
+  body.is-phone .hy-home-root, body.is-phone .hy-home-dialog, body.is-phone .hy-home-settings {
+    font-size:var(--qi-mobile-ui-size,16px);
+  }
+  body.is-phone .hy-home-root .hy-home-content {font-size:var(--qi-mobile-text-size,16px)}
+  body.is-phone .hy-home-root .hy-home-shell,body.is-phone .hy-home-dialog {padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  body.is-phone .hy-home-root .hy-home-card {grid-column:span 12}
+  body.is-phone .hy-home-root .hy-home-tabs,body.is-phone .hy-home-root .hy-home-resize {display:none}
+  body.is-phone .hy-home-root .hy-home-switch {display:block;flex:1}
+  body.is-phone :is(.hy-home-root,.hy-home-dialog,.hy-home-settings) :is(button,select,input:not([type=checkbox]),.hy-home-check) {min-height:44px}
+  body.is-phone .hy-home-root button.hy-home-tool {min-width:44px}
+  body.is-phone .hy-home-root .hy-home-name {font-size:27px}
+  body.is-phone .hy-home-root .hy-home-chinese {font-size:21px;letter-spacing:.08em}
+  body.is-phone .hy-home-root .hy-home-verse {font-size:16px;letter-spacing:.04em}
+  body.is-phone .hy-home-root .hy-home-card[data-kind="actions"] .hy-home-content > .hy-home-row {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;
+  }
+  body.is-phone .hy-home-root .hy-home-card[data-kind="actions"] .hy-home-content > .hy-home-row > button {
+    justify-content:center;max-width:100%;width:100%;
+  }
+  body.is-phone .hy-home-root .hy-home-datebar {
+    display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 44px;
+    width:min(100%,300px);margin-inline:auto;justify-items:center;gap:3px;
+  }
+  body.is-phone .hy-home-root .hy-home-datebar > .hy-home-tool:nth-of-type(2) {grid-area:1 / 4}
+  body.is-phone .hy-home-root .hy-home-datebar > .hy-home-muted {grid-area:2 / 1 / auto / 3;justify-self:center}
+  body.is-phone .hy-home-root .hy-home-datebar > button:nth-of-type(3) {grid-area:2 / 3 / auto / 5;white-space:nowrap}
+  body.is-phone .hy-home-root .hy-home-datebar input {grid-column:2 / 4;min-width:0;max-width:100%;text-align:center}
+  body.is-phone .hy-home-root .hy-home-datebar > button:nth-of-type(4) {grid-column:1 / -1}
+  body.is-phone .hy-home-choices {grid-template-columns:minmax(0,1fr)}
+}

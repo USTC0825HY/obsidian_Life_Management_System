@@ -723,8 +723,10 @@ assert.ok(homeMount.findOne(n => n.className === "diary-home-memo-bar"), "Home h
 
 // Verify open-source ZIP artifact exists in live workspace
 if (isLiveVault) {
-  const osZipPath = path.join(ROOT, "00_Inbox_收集箱/分享包/Here-and-Yonder_开源发行包_v1.0.zip");
-  assert.ok(fs.existsSync(osZipPath) && fs.statSync(osZipPath).size > 50000, "Sanitized open-source ZIP bundle should exist");
+  for (const edition of ["空白起步版", "示例体验版"]) {
+    const bundle = path.join(ROOT, "00_Inbox_收集箱/分享包/Here-and-Yonder_" + edition + "_v1.0.zip");
+    assert.ok(fs.existsSync(bundle) && fs.statSync(bundle).size > 50000, "Missing local package " + edition);
+  }
 }
 
 console.log("[PASS] All 5-period stats, daily/home integration, and open-source bundle checks passed!");

@@ -908,6 +908,9 @@ const identity = Object.freeze({
   theme: "Here·Yonder Theme", reminder: "Here·Yonder Reminder",
   verse: Object.freeze({
     home: "落笔记朝夕，举目望星河。",
+    work: "事有经纬，行有次第。",
+    sport: "动静相宜，贵在有恒。",
+    reading: "展卷有得，掩卷有思。",
     daily: "一日长短，几行小记。",
     memo: "偶得一念，且寄纸上。",
     calendar: "日往月来，四时有序。",

@@ -1248,6 +1248,34 @@ async function togglePeriodGoalItem(path, item, checkedOrStatus) {
   });
 }
 
+// Read one existing module only. Never call ensureModule or ledgerDays on this path.
+async function readModuleSummary(date, key) {
+  if (!validDate(date)) throw new Error("日期无效");
+  await ensureSharedConfig();
+  const def = customModuleDefs().find(m => m.id === key && m.enabled !== false);
+  if (!["work","activity","calories"].includes(key) && !def) return null;
+  const file = resolveModuleFile(date,key);
+  if (!file) return null;
+  const body = await readNote(file);
+  const out = { path:file.path };
+  if (key === "work") {
+    const data = parseWorkModule(body);
+    return {...out, minutes:data.workMinutes, pending:data.workNextPending.length,
+      recorded:!!(data.workMinutes || data.workNote || data.workNextItems.length || data.workLinks.length)};
+  }
+  if (key === "activity") {
+    const rows = parseActivities(body);
+    return {...out, count:rows.length, recorded:!!rows.length, minutes:sumKnown(rows.map(r=>r.minutes)),
+      kcal:sumKnown(rows.map(r=>r.kcal)), rows};
+  }
+  if (key === "calories") {
+    const rows = parseMeals(body);
+    return {...out, recorded:!!rows.length, count:new Set(rows.map(r=>r.meal)).size, kcal:sumKnown(rows.map(r=>r.kcal))};
+  }
+  const {count,done,partial}=parseCustomModuleData(body,def);
+  return {...out,recorded:count>0,count,done,partial};
+}
+
 async function readDay(date, options={}) {
   if (!validDate(date)) throw new Error("无效日期：" + date);
   await ensureSharedConfig();
@@ -1344,6 +1372,7 @@ return {
   dailyLayout,
   taskData,
   readDay,
+  readModuleSummary,
   ensureModule,
   addRow,
   addCustomModuleEntry,

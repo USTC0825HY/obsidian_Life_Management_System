@@ -652,8 +652,8 @@ if (!engineOnly) {
 
 // Check the bookplate and all four public display names without loading a note.
 const {identity} = new Function("app",read("scripts/diary-shared/config.js"))({});
-assert.deepEqual(Object.keys(identity.verse).sort(),["calendar","daily","draft","home","memo","review"]);
-assert.equal(new Set(Object.values(identity.verse)).size,6);
+assert.deepEqual(Object.keys(identity.verse).sort(),["calendar","daily","draft","home","memo","reading","review","sport","work"]);
+assert.equal(new Set(Object.values(identity.verse)).size,9);
 assert.equal(identity.verse.home,"落笔记朝夕，举目望星河。");
 assert.equal(identity.theme,manifest.name);
 const dashboardSource=read("日记/00_日记中心.md");
@@ -662,4 +662,4 @@ for (const part of ["theme","calendar","memo","reminder"]) assert.ok(identity[pa
 assert.deepEqual(lib.entries.filter(row=>row.motto).map(row=>row.motto),["红专并进，理实交融。","忠诚博雅，朴实刚毅。"]);
 for (const key of ["latin","heading","verse"]) assert.ok(ink.includes("--yonder-font-"+key));
 assert.match(calCss,/hy-cal-short-name/);
-console.log("OK six view captions, campus mottos, typefaces and compact label");
+console.log("OK nine view captions, campus mottos, typefaces and compact label");

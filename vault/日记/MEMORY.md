@@ -12,3 +12,8 @@
 - **视觉与跨端体验**：
   - `AnuPpuccin`（浅色、`#2f6954`）+ `.obsidian/snippets/{qingci-ink,diary-dashboard-v2,article-longform}.css` + `obsidian-style-settings/data.json`；
   - v2.6.0 宽幅画布（`1480px`）、3 列日程网格防越界、全宽自动换高 `<textarea>`、Live Preview 防跳动与手机端独立 `16px` 排版。
+
+
+## Here·Yonder Home
+
+首页共六套预设，卡片和页面在插件设置中保存，手机排序可以只留本机。修改首页时同步检查两个 Home 专项，补齐仅限所选的缺失项，保留已有文件。原始待办继续以日记为准。

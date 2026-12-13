@@ -1,12 +1,12 @@
 [![Here & Yonder · 寰宇，落笔记朝夕，举目望星河。](docs/images/here-yonder-cover.png)](docs/images/here-yonder-cover.png)
 
-[下载示例库](https://github.com/USTC0825HY/obsidian_Life_Management_System/archive/refs/heads/main.zip) · [功能预览](#功能预览) · [11 套主题](#11-套主题实拍) · [安装指南](#安装与迁移) · [常见问题](#常见问题) · [使用指南](vault/日记/日记系统使用指南.md)
+**[下载空白起步版](https://github.com/USTC0825HY/obsidian_Life_Management_System/raw/refs/heads/codex/home-v1-downloads/Here-and-Yonder-Clean-v1.0.zip)**　·　**[下载示例体验版](https://github.com/USTC0825HY/obsidian_Life_Management_System/raw/refs/heads/codex/home-v1-downloads/Here-and-Yonder-Demo-v1.0.zip)**　·　[自定义首页](#自定义首页)　·　[安装说明](#安装与迁移)　·　[11 套主题](#11-套主题实拍)　·　[常见问题](#常见问题)
 
-[![卫星·宇宙深色模式下的日记中心、今日待办与右侧日历](docs/images/diary-dashboard.png)](docs/images/diary-dashboard.png)
+自己开始记，选**空白版**。想先看看待办、日程和随心记怎么用，选**体验版**。解压后用 Obsidian 打开里面的 `vault` 文件夹。
+
+[![卫星·宇宙深色主题下的寰宇首页。左侧是四种状态的待办和训练计划，右侧是迷你日历](docs/images/home-daily.png)](docs/images/home-daily.png)
 
 # Here & Yonder · 寰宇
-
-基于 Obsidian 的个人日记、任务管理与创作系统
 
 这是我自己在用的一套 Obsidian 日记、任务管理和随手记录工具。
 
@@ -14,9 +14,92 @@
 
 所以我给任务加了「阶段完成」和「略过」，又把日程分成两栏。左边留着写计划，右边记实际做了什么。
 
-后来根据平时的使用需求，陆续加入了随心记、周期复盘、日历、定时提醒和主题切换。
+这次加了一个能自己改的首页。比如，平时打开「日常」看今天的安排，到了训练场，只想看练什么、上次练了多久，就切到「运动」。两边看到的是同一条待办，改一次就行。
+
+首页和下面的自定义示例都用了**卫星·宇宙**。两份下载默认是青瓷墨竹。想换成图里的样子，在 Obsidian 的「设置 → 外观」选深色，再点调色板，选「卫星·宇宙」。
+
+## 寰宇首页
+
+打开库，确认信任随附的插件后，点「快速开始」就能用。第一次只想留两三页，可以点「自定义设置」。以后想加回来，在首页右上角的齿轮里选「选择常用页面」。
+
+[![空白起步版首次打开，可以快速开始、自定义设置、检查已有配置或稍后设置](docs/images/home-start.png)](docs/images/home-start.png)
+
+首页用的是 **Here·Yonder Home**。没装 Dataview，也能加待办、改状态、打开训练计划、写随心记。点「历史待办」展开以前没做完的事，勾选后会写回原来那天的日记。
+
+<details>
+<summary>看看日常以外的五个首页，以及如何选择默认页</summary>
+
+[![选择日常、工作、运动、阅读、创作、复盘，指定默认首页](docs/images/home-setup.png)](docs/images/home-setup.png)
+
+**工作**　选一个课题，只看相关待办和资料。工时取自工作记录，按实际填写的时间汇总。
+
+[![工作页的待办、本周目标、日程与工时](docs/images/home-work.png)](docs/images/home-work.png)
+
+**运动**　计划和实际训练分开记。比如慢跑 30 分钟、自重训练 15 分钟，加起来是 45 分钟。只勾掉运动待办，时长不会跟着增加。
+
+[![运动页展示训练待办、实际训练、累计分钟数和热量记录](docs/images/home-sport.png)](docs/images/home-sport.png)
+
+**阅读**　把正在看的资料放在左边，右边列出要读的章节。阅读随心记可以按标签筛选。
+
+[![阅读页的笔记、阅读计划和本周记录](docs/images/home-reading.png)](docs/images/home-reading.png)
+
+**创作**　随手写下几句话。要把几条想法放到一起，再进随心记工作台整理成文章。
+
+[![创作页的输入框、随心记统计、写作待办和作品草稿](docs/images/home-writing.png)](docs/images/home-writing.png)
+
+**复盘**　先看这周。想看更长一段时间，再切到本月、本季或本年。
+
+[![复盘页的四态任务统计、阶段目标和记录情况](docs/images/home-review.png)](docs/images/home-review.png)
+
+</details>
+
+## 自定义首页
+
+以「课程」为例。左边列今天要交的作业，右边放课表、课堂笔记和小组展示提纲。下方留着当天的日程，晚上还有训练，也能一块儿看到。
+
+[![由工作页复制出的课程与作业首页，左侧显示四条学习待办，右侧是课程资料](docs/images/home-course.png)](docs/images/home-course.png)
+
+1. 点齿轮，打开「管理首页」，复制「工作」。
+2. 编辑副本。导航名称填「课程」，页面标题填「课程与作业」，默认时间选「当天」，分类勾选「学习」。
+3. 点任务卡上的齿轮，改名为「今日作业」，宽度选 `8 / 12`，任务来源选「跟随当前页面」。旁边放一张 `4 / 12` 的「常用笔记」，选好课表和笔记。
+4. 用手柄把卡片拖到想放的位置，回到首页点「保存」。不想用的卡片可以隐藏或移除，原笔记还在。
+
+<details>
+<summary>查看复制页面、设置筛选和调整卡片宽度的截图</summary>
+
+[![管理首页窗口，可复制、编辑、排序、隐藏和恢复页面](docs/images/home-manage.png)](docs/images/home-manage.png)
+
+| 页面设置 | 卡片设置 |
+| --- | --- |
+| [![课程页的导航名称、标题、题句、时间和学习分类](docs/images/home-page-settings.png)](docs/images/home-page-settings.png) | [![今日作业卡占八列，继承页面的学习分类](docs/images/home-card-settings.png)](docs/images/home-card-settings.png) |
+
+同一种卡片可以放好几张。比如加一张「分类任务」，任务来源选「单独设置」，只勾选优先级 P1。选「全部记录」时，这张卡就不受页面分类限制。
+
+[![添加卡片窗口，可搜索 18 种卡片](docs/images/home-cards.png)](docs/images/home-cards.png)
+
+桌面上一行分成 12 列。可以拖右边缘调宽，也可以直接选列数。上方有「撤销」和「重做」。
+
+[![编辑首页时的卡片手柄、列宽、设置、显隐和保存按钮](docs/images/home-layout.png)](docs/images/home-layout.png)
+
+</details>
+
+### 手机上少放几张卡片
+
+比如电脑上保留六页，手机常看「日常」和「运动」。在「本机布局与启动页」里开启独立排序和显隐，隐藏另外四页。还可以把训练计划放在前面，回到电脑上仍是原来的顺序。
+
+| 手机首页 | 本机设置 |
+| --- | --- |
+| [![390 像素手机布局模拟，待办旁可直接打开训练计划](docs/images/home-phone.png)](docs/images/home-phone.png) | [![本机独立排序和显隐、启动行为和启动页设置](docs/images/home-device.png)](docs/images/home-device.png) |
+
+页面名称、题句、筛选和笔记入口跟随仓库里的 Home 设置。跨设备使用时，记得让同步服务带上插件配置。手机图用桌面版 Obsidian 模拟，Android 和 iOS 真机还没测。
 
 ## 功能预览
+
+原来的[日记中心](vault/日记/00_日记中心.md)也保留了。点首页的「日记中心」就能打开。
+
+[![卫星·宇宙深色模式下的日记中心、今日待办与右侧日历](docs/images/diary-dashboard.png)](docs/images/diary-dashboard.png)
+
+截图都来自独立演示库。为了展示不同的排法，首页图里多加了几条虚构待办和课程资料。体验版保留了下面的两篇示例日记，点首页日期旁的「训练示例」可以直接看 12 月 9 日。
 
 [![Here·Yonder Calendar 宽屏视图，左侧显示 2026 年 12 月，右侧是 8 日的执行情况和本月统计](docs/images/hy-calendar-wide.png)](docs/images/hy-calendar-wide.png)
 
@@ -26,11 +109,11 @@
 
 *同一天的日记。上面是待办和本周目标，下面按上午、下午、晚上对照计划与实际。点击图片可查看原图。*
 
-截图里的内容是示例。按[安装步骤](#安装与迁移)打开示例库，在 Here·Yonder Calendar 里选择 **2026 年 12 月 8 日**，可以对照前两张图查看日记。**12 月 9 日**有一条关联了[训练计划](vault/日记/示例资料/训练计划.md)的运动待办。日历中的「今天」和未来安排以设备日期为准。
+在体验版的日历中选择 **2026 年 12 月 8 日**，可以对照上面两张图查看日记。**12 月 9 日**有一条运动待办，点旁边的[训练计划](vault/日记/示例资料/训练计划.md)就能打开对应笔记。
 
 ### 主题与配色
 
-示例库打开时默认用「青瓷墨竹」。想看首页的效果，先在 Obsidian 的「设置 → 外观」切到深色，再点左侧调色板，选择「卫星·宇宙」。随心记和文章草稿的截图用的是「暗夜星辰」。日历若没有一起变色，在日历设置中选「跟随 Here·Yonder」。
+随心记和文章草稿的截图用的是「暗夜星辰」。如果日历没有一起变色，在日历设置里选「跟随 Here·Yonder」。
 
 目前内置 11 套主题，每套均提供浅色和深色两种配色。点击左侧的调色板图标，在 **Here·Yonder Theme 主题中心** 选择配色，文件管理器、编辑器、日记、日历和随心记等界面会同步调整。电脑和手机可以共用一套配色，也可以分别设置。
 
@@ -42,7 +125,7 @@
 
 [日记中心](vault/日记/00_日记中心.md)汇总今天的待办和之前没做完的事。昨天没完成的工作，可以直接在历史待办里更新进度。状态会写回昨天的日记。
 
-*日记中心可以打开当天的日记，也可以进入周记、月记、季记和年记。*
+
 
 ### 四种任务状态
 
@@ -130,7 +213,7 @@
 
 [![Here·Yonder Calendar 深色模式下展开 12 月 9 日，待办和日程都附有训练计划](docs/images/hy-calendar-dark.png)](docs/images/hy-calendar-dark.png)
 
-*12 月 9 日只有一条待办，标记为「阶段完成」，所以完成数为 0/1。「运动」卡片单独统计运动模块的记录，填写日程不会自动生成运动记录。*
+*体验版里，12 月 9 日只安排了综合训练。只做了有氧，就记为「阶段完成」，完成数为 0/1。运动时长以运动模块的记录为准。*
 
 选中 12 月 9 日，摘要里只显示关联资料的数量。点「展开当日计划」，再点「训练计划」即可打开笔记。反思正文需回到当日日记查看，日历不显示财务金额。年度热力图仍在规划中。
 
@@ -206,6 +289,7 @@
 
 | 随包插件 | 电脑上 | 手机上 |
 | --- | --- | --- |
+| [Here·Yonder Home](plugins-standalone/hy-home/) | 多页首页，拖动和调整卡片 | 单列布局，可单独设置顺序、显隐和启动页 |
 | [Here·Yonder Theme](plugins-standalone/hy-theme/) | 点调色板切换配色，支持复制和编辑 | 可跟随仓库，也可选「仅本机」 |
 | [Here·Yonder Calendar](plugins-standalone/hy-calendar/) | 侧边栏或独立标签页 | 默认独立标签页，先选日期再进日记 |
 | [Here·Yonder Memo](plugins-standalone/quick-memo/) | 羽毛笔、侧栏、快速记录 | 可以记录、追记和整理 |
@@ -258,14 +342,15 @@
 
 ### 下载与安装
 
-将下载的 ZIP 解压到现有 Obsidian 仓库之外。勾选待办、追记随心记和保存反思都会修改 Markdown 文件，建议先在示例库中试用。
+两个版本的插件、模板和首页功能相同。空白版没有日期记录和示例项目，体验版带了日记、训练计划、随心记和周期记录。选一份解压到现有库之外即可。
 
 1. 在 Obsidian 里选择「打开本地仓库」，打开与 `README.md` 同级的 **`vault` 文件夹**。库根目录应能看到 `日记`、`模板` 和 `scripts`。复制时请保留隐藏目录 `.obsidian`。
-2. 打开「设置 → 第三方插件」，检查脚本并确认可信后再启用插件。同时使用四款自研插件，需要桌面版 **Obsidian 1.8.7 或更高版本**。
-3. 按下表启用需要的插件。查看日记看板和训练计划的关联按钮，需要单独安装 Dataview 并开启 JavaScript 查询。
+2. 使用 Obsidian 1.8.7 或更高版本。检查随附代码并确认可信后启用第三方插件。桌面端有五款，手机上无需启用日记提醒。
+3. 如果没有自动进入首页，点左侧房子图标，或在命令面板搜索「打开寰宇首页」。想直接开始记录，点「添加待办」，确认日期和内容。当天还没有日记时，会先询问是否创建。
 
 | 功能 | 安装与设置 |
 | --- | --- |
+| 首页与布局 | 启用 **Here·Yonder Home**。点铅笔编辑，点齿轮管理页面。 |
 | 切换配色 | 启用 **Here·Yonder Theme**，点击调色板或运行「打开主题中心」。无需安装 Dataview。 |
 | 日期导航、任务统计和周期入口 | 启用 **Here·Yonder Calendar**，月历可独立于 Dataview 和社区插件 Calendar 运行。 |
 | 随心记、追记与整理草稿 | 启用 **Here·Yonder Memo**，点击功能区的羽毛笔打开原生工作台。 |
@@ -273,7 +358,7 @@
 | 日记看板、周期统计、文档版随心记 | 安装并启用 **Dataview**，在设置里打开 `Enable JavaScript Queries` 和 `Enable Inline JavaScript Queries`。 |
 | 调整青瓷竹影和手机字号 | 启用随包提供的 **Style Settings**，在「外观」里核对主题与样式片段。 |
 
-安装后，在 Here·Yonder Calendar 的「年月」中选择 **2026 年 12 月**，切到阅读视图，依次打开两篇示例日记。手机上选择日期后还需点「打开日记」。
+体验版可以试试下面两天的记录。要看完整的日记看板，请先装好 Dataview，再切到阅读视图。
 
 - [12 月 8 日](vault/日记/日记/2026-12-08.md)有三条状态不同的待办和三段日程。启用 Here·Yonder Memo 后，点「查看随心记」可看到当天两条记录。点「清除日期」，将时间和状态都切换为「全部」，可查看 7 日的追记。
 - [12 月 9 日](vault/日记/日记/2026-12-09.md)的综合训练已排入晚上。分别从待办、日程和日历的「展开当日计划」点击「训练计划」，打开的是同一份笔记。
@@ -297,9 +382,9 @@
 
 ### 迁移到已有仓库
 
-从旧版升级到日记 v2.6，请同时更新待办、日程、周期、日历、日记提醒、共享脚本和看板样式。保留原插件设置与附件目录。已有待办无需转换，首次关联资料或排入日程时才会添加任务标识。
+只想给已有库加首页，可以先看 [Home 安装说明](plugins-standalone/hy-home/README.md)。启用后运行「检查与补齐」，勾选需要的缺失项。原有文件不会被覆盖。旧版本的脚本需要手动比对更新，路径不同的笔记也不会自动搬家。
 
-原来使用 Quick Memo、Diary Reminder 的朋友，更新后在插件列表里找 Here·Yonder Memo 和 Here·Yonder Reminder。四款插件都沿用原来的目录，快捷键和设置继续有效。
+原来使用 Quick Memo、Diary Reminder 的朋友，更新后在插件列表里找 Here·Yonder Memo 和 Here·Yonder Reminder。原有四款插件都沿用原来的目录，快捷键和设置继续有效。
 
 1. 备份笔记、附件和 `.obsidian`。先用副本测试，暂停副本同步，避免测试记录传回常用设备。
 2. 将 `vault/scripts/` 和 `vault/模板/` 复制到目标库根目录。遇到同名文件，先比较内容再合并。按需复制日记中心、使用指南和随心记工作台。示例日记、周期页、随心记流和示例资料可以跳过。
@@ -311,6 +396,7 @@
 
 在目标库的 `.obsidian/plugins/` 下放入所选插件的完整目录。下面的其他路径都以目标库根目录为起点。插件最低版本要求可在各自的 `manifest.json` 里查看。
 
+- **[Here·Yonder Home](plugins-standalone/hy-home/README.md)** 需要 Obsidian 1.8.7。将 `main.js`、`styles.css`、`manifest.json` 和同版 `resources.json` 一起放进 `hy-home`，保留原有 `data.json`。
 - **[Here·Yonder Theme](plugins-standalone/hy-theme/)** 要求 Obsidian 1.8.7。连同 [scripts/diary-theme/](vault/scripts/diary-theme/) 一起复制，保留其中的主题和装饰文件。启用 [qingci-ink.css](vault/.obsidian/snippets/qingci-ink.css) 可使用原有竹叶和手机触控样式。升级时保留自己的 `data.json`，里面有收藏和自定义主题。
 - **[Here·Yonder Calendar](plugins-standalone/hy-calendar/)** 要求 Obsidian 1.7.2。保留 `scripts/diary-calendar/` 和 `scripts/diary-shared/`，以及 `diary-plan`、`diary-tasks`、`diary-memo` 各自的 `data.js` 与 `diary-period/model.js`，它们都在 `scripts/` 下。带上日、周、季、年四套模板与共享配置。装好后运行「检查日历依赖」。要打开并使用完整日记看板，建议保留整个 `scripts/` 并安装 Dataview。
 - **[Here·Yonder Memo](plugins-standalone/quick-memo/)** 要求 Obsidian 1.4.0。复制 `scripts/diary-memo/`、`scripts/diary-shared/`、随心记卡片模板和作品孵化模板，合并共享配置。使用文档版时还要保留[工作台笔记](vault/00_Inbox_收集箱/个人随记/00_随心记工作台.md)的相对路径，并安装 Dataview。
@@ -330,9 +416,9 @@ vault/
 ├── 00_Inbox_收集箱/个人随记/
 │   ├── 00_随心记工作台.md
 │   └── 随心记流/              每月一个 YYYY-MM.md
-├── 00_工作与项目/             示例项目页
+├── 00_工作与项目/             项目入口
 ├── 02_成长与创作/             阅读、永久笔记与作品输出
-├── scripts/                   主题、日历、看板、随心记和测试
+├── scripts/                   首页、主题、日历、看板、随心记和测试
 ├── 日记/
 │   ├── 00_日记中心.md
 │   ├── 日记/                  每日计划与反思
@@ -384,6 +470,7 @@ vault/
 
 打开命令面板，输入插件名或下列命令名称。常用命令可在「设置 → 快捷键」中绑定。
 
+- **Here·Yonder Home**　「打开寰宇首页」「管理首页」「编辑当前首页」「添加卡片」「本机布局」「快速添加待办」「检查与补齐」。
 - **Here·Yonder Theme**　「打开主题中心」查看配色，「切换到下一主题」「切换到上一主题」「切换收藏主题」轮换配色。「切换背景装饰」控制底图，「切换纯色模式」同时关闭透明效果。另有「编辑自定义主题」「恢复青瓷墨竹」和「恢复仓库配色」，最后一项用于关闭本机覆盖。
 - **Here·Yonder Calendar**　通过「打开日历」「在右侧栏打开」或「在独立标签页打开」选择视图。「返回今天」选中今天，「定位当前日记」回到当前文件对应的日期。「打开今日日记」「打开本周周记」直接打开笔记。数据不完整时运行「刷新日历」或「检查日历依赖」。
 - **Here·Yonder Memo**　「打开随心记」使用默认位置，也可指定「在主窗口标签页打开」「在左侧栏打开」或「在右侧栏打开」。「快速记录」用于即时输入。「打开本月随心记」会在当月文件缺失时创建并写入初始化记录。按日查看可用日历里的「查看随心记」。
@@ -392,6 +479,15 @@ vault/
 </details>
 
 ## 常见问题
+
+<details>
+<summary>首页上看不到待办，或者每次打开都回到上次的笔记</summary>
+
+先看题签下的日期，再核对页面分类和任务卡的「任务来源」。历史未完成事项收在「历史待办」里。要让每次启动都进入首页，在「本机布局与启动页」把启动行为改成「打开首页」，再选择常用页面。
+
+如果升级后首页提示依赖缺失，先运行「检查与补齐」。离线资源校验未通过时，请从同一个版本重新复制 Home 的四个程序和资源文件，保留自己的 `data.json`。
+
+</details>
 
 <details>
 <summary>训练计划打不开，或日程没有显示关联资料</summary>
@@ -463,13 +559,15 @@ vault/
 
 ## 开发与贡献
 
+[diary-home](vault/scripts/diary-home/) 保存预设和卡片定义。用户编辑过的布局在 `.obsidian/plugins/hy-home/data.json`，待办仍由原日记保存。首页共用任务、日程、日历和随心记脚本。离线补齐只创建选中的缺失项，清单和插件要用同一版本。
+
 [diary-theme](vault/scripts/diary-theme/) 负责配色。内置主题在 `themes/`，装饰在 `assets/`，对应关系写在 `registry.js`。换色只更新样式，日历仍停在原来的日期，写到一半的追记也会保留。
 
 [脚本目录](vault/scripts/)中的 `diary-calendar` 负责日历，`diary-shared/note-navigation.js` 负责日期跳转和确认创建。`diary-tasks` 与 `diary-plan` 处理待办、日程和模块。`diary-shared/task-links.js` 处理资料导入与引用，`task-links-ui.js` 提供选择和编辑面板。日程按同一天的任务标识关联资料。
 
 `diary-period` 与 `diary-views` 负责周期汇总。原生和文档版随心记工作台共用 `diary-memo`。修改解析规则后，请分别验证这两个入口。
 
-在项目根目录打开终端，使用 **Node.js 22** 运行下面五套测试，只需内置模块。
+在项目根目录打开终端，使用 **Node.js 22** 运行下面七套测试，只需内置模块。
 
 ```sh
 cd vault
@@ -478,14 +576,16 @@ node scripts/_verify/verify_v25.mjs
 node scripts/_verify/verify_calendar_v1.mjs
 node scripts/_verify/verify_theme_v1.mjs
 node scripts/_verify/verify_task_links_v1.mjs
+node scripts/_verify/verify_home_setup_v1.mjs
+node scripts/_verify/verify_home_v1.mjs
 ```
 
-五套测试覆盖随心记、日记模块、日历、主题与任务资料。确认退出码均为 `0`，再用独立副本试一遍改过的操作。请注明实际测试的平台，特别是手机上的交互。
+七套测试覆盖初始化、首页、随心记、日记模块、日历、主题与任务资料。确认退出码均为 `0`，再用独立副本试一遍改过的操作。请注明实际测试的平台，特别是手机上的交互。
 
 <details>
 <summary>提交前检查代码和隐私</summary>
 
-- 核对 `vault/.obsidian/plugins/` 与 `plugins-standalone/` 中同一插件的程序和样式。Here·Yonder Theme、Here·Yonder Memo 和 Here·Yonder Calendar 使用 Obsidian 仓库接口，避免引入桌面专用依赖。
+- 核对 `vault/.obsidian/plugins/` 与 `plugins-standalone/` 中同一插件的程序和样式。Here·Yonder Home、Here·Yonder Theme、Here·Yonder Memo 和 Here·Yonder Calendar 使用 Obsidian 仓库接口，避免引入桌面专用依赖。
 - 改随心记样式时，核对 `scripts/diary-memo/view.css`、`diary-dashboard-v2.css` 中的随心记区块和 `quick-memo/styles.css`。日历样式只作用于日历自身。
 - 请用虚构数据复现问题。检查文件列表、截图四周和暂存差异，排除真实日记、随心记、账单、个人配置、账号、同步凭据和本地备份。`.gitignore` 只能过滤其中一部分。
 

@@ -214,6 +214,14 @@ assert.ok(savedJson.taskDomains.some(d => d.label === "工作测试" && d.subtyp
 assert.ok(savedJson.memoPresetTags.includes("系统架构") && !savedJson.memoPresetTags.includes("准备例会"), "Memo tag CRUD must persist");
 console.log("OK Persistent Tag & Category CRUD saved to 日记/配置/diary-config.json.");
 
+// Clean distributions have no dated notes. Exercise exactly the same assertions
+// on the shipped templates in the mock vault; never seed notes on disk.
+if (![...memFiles.keys()].some(p=>p.startsWith("日记/日记/")&&p.endsWith(".md"))) {
+  await mockApp.vault.create("日记/日记/2026-12-03.md",memFiles.get("模板/日记模板.md").content.replaceAll("{{date:YYYY-MM-DD}}","2026-12-03"));
+}
+if (![...memFiles.keys()].some(p=>p.startsWith("日记/周记/")&&p.endsWith(".md"))) {
+  await mockApp.vault.create("日记/周记/2026-W49.md",memFiles.get("模板/周记模板.md").content.replaceAll("{{date:GGGG}}","2026").replaceAll("{{date:WW}}","49"));
+}
 // 4. Multi-Tag Insertion & Parsing across Todos, Schedule, Period Goals & Reminder
 const dailyFiles = [...memFiles.keys()].filter(k => /^日记\/日记\/\d{4}-\d{2}-\d{2}\.md$/.test(k)).sort();
 const weeklyFiles = [...memFiles.keys()].filter(k => /^日记\/周记\/\d{4}-W\d{2}\.md$/.test(k)).sort();

@@ -1,11 +1,12 @@
 # Here & Yonder · 寰宇｜插件与安装说明
 
-想看完整示例，先用 Obsidian 打开项目中的 [vault](../vault/) 文件夹，保留隐藏目录 `.obsidian/`。已有仓库只想加入一项功能，可以从下表进入相应的独立安装指南。先在副本中试用，确认信任代码后再启用第三方插件。
+解压空白版或体验版后，用 Obsidian 打开项目中的 [vault](../vault/) 文件夹，保留隐藏目录 `.obsidian/`。已有仓库只想加入一项功能，可以从下表进入相应的独立安装指南。先在副本中试用，确认信任代码后再启用第三方插件。
 
 ## 随包提供的插件
 
 | 插件 | 版本 | 清单声明的最低 Obsidian 版本 | 适用设备 | 先试哪个命令 |
 | --- | --- | --- | --- | --- |
+| [Here·Yonder Home](../plugins-standalone/hy-home/README.md) | 1.0.0 | 1.8.7 | 桌面、手机 | 打开寰宇首页 |
 | [Here·Yonder Theme](../plugins-standalone/hy-theme/README.md) | 1.0.0 | 1.8.7 | 桌面、手机 | 打开主题中心 |
 | [Here·Yonder Calendar](../plugins-standalone/hy-calendar/README.md) | 1.0.0 | 1.7.2 | 桌面、手机 | 检查日历依赖 |
 | [Here·Yonder Memo](../plugins-standalone/quick-memo/README.md) | 1.0.0 | 1.4.0 | 桌面、手机 | 快速记录 |
@@ -17,7 +18,7 @@
 
 ## 还需要安装什么
 
-**要看日记、周期统计和文档版随心记的动态页面，请从社区插件市场安装并启用 Dataview。** 打开它的 `Enable JavaScript Queries` 和 `Enable Inline JavaScript Queries`。主题中心、原生日历、原生随心记工作台和提醒窗口可独立打开。
+**要看日记、周期统计和文档版随心记的动态页面，请从社区插件市场安装并启用 Dataview。** 打开它的 `Enable JavaScript Queries` 和 `Enable Inline JavaScript Queries`。首页、主题中心、原生日历、原生随心记工作台和提醒窗口可独立打开。
 
 | 可选插件 | 何时使用 | 需要核对的设置 |
 | --- | --- | --- |
@@ -38,6 +39,10 @@
 | `Weekly note template` | `模板/周记模板` |
 
 ## 确认安装结果
+
+在命令面板搜索「打开寰宇首页」。点「添加待办」，检查日期，取消创建时不会生成空日记。在已有库中可先运行「检查与补齐」。升级请保留本来的首页配置，离线清单与插件一起更新。
+
+以下示例日期和记录仅在体验版中提供。
 
 1. 打开 [示例日记](../vault/日记/日记/2026-12-08.md) 的阅读视图，检查待办清单和三段日程。若只看到代码，先检查 Dataview 的两个开关和 `scripts/` 所在层级。
 2. 在命令面板运行「检查日历依赖」，再打开日历，定位到 2026 年 12 月。点 12 月 8 日所在行的周号可以前往 [示例周记](../vault/日记/周记/2026-W50.md)。

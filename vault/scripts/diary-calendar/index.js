@@ -199,15 +199,35 @@ async function readCounters(date, sources, { plan, tasks, period }, details) {
 
 async function getMonthSummary(year, month, today = model.today()) {
   const dates = model.getMonthGrid(year, month);
+  const days = await summarizeDates(dates, today);
+  return { days, summary: model.summarize(days, dates[14].slice(0, 7), today) };
+}
+
+async function getRangeSummary(start, end, today = model.today(), alive = () => true) {
+  const a = Date.parse(start+"T00:00:00Z"), b = Date.parse(end+"T00:00:00Z");
+  if (!(a <= b) || b-a > 365*86400000 || new Date(a).toISOString().slice(0,10)!==start ||
+      new Date(b).toISOString().slice(0,10)!==end) throw new RangeError("日期范围无效");
+  const dates = [];
+  for (let t=a; t<=b; t+=86400000) dates.push(new Date(t).toISOString().slice(0,10));
+  return summarizeDates(dates, today, alive);
+}
+
+async function getDaySummary(date) {
+  return (await getRangeSummary(date,date))[date];
+}
+
+async function summarizeDates(dates, today, alive = () => true) {
   const engines = await dependencies();
   const sources = selectSources(dates, engines);
   const months = new Map();
   for (const key of new Set(dates.map(d => d.slice(0, 7)))) {
+    if (!alive()) return {};
     months.set(key, await memoMonth(key, engines.memo));
   }
   const days = {};
   // Limit concurrent cachedRead calls on phones, including after a cold sync.
   for (let i = 0; i < dates.length; i += 4) {
+    if (!alive()) return {};
     const batch = await Promise.all(dates.slice(i, i + 4).map(async date => {
       const group = sources.get(date);
       const version = group.map(s => stamp(s.file)).join("|");
@@ -221,7 +241,7 @@ async function getMonthSummary(year, month, today = model.today()) {
     }));
     for (const day of batch) days[day.date] = day;
   }
-  return { days, summary: model.summarize(days, dates[14].slice(0, 7), today) };
+  return days;
 }
 
 function describeModules(date, plan, day) {
@@ -278,4 +298,4 @@ async function getDayDetails(date) {
   return result;
 }
 
-return { getMonthSummary, getDayDetails, invalidateDate, invalidateMonth, clear, affected };
+return { getDaySummary, getRangeSummary, getMonthSummary, getDayDetails, invalidateDate, invalidateMonth, clear, affected };

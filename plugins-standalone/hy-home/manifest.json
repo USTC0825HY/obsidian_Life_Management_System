@@ -1,0 +1,9 @@
+{
+  "id": "hy-home",
+  "name": "Here·Yonder Home",
+  "version": "1.0.0",
+  "minAppVersion": "1.8.7",
+  "description": "设置寰宇首页，安排待办，查看日程和阶段记录。可为手机单独排列卡片。",
+  "author": "Here & Yonder",
+  "isDesktopOnly": false
+}

@@ -749,6 +749,10 @@ async function addTask(date, options = {}) {
   await app.vault.process(file, current => {
     if (path !== file.path) throw new Error("日记路径已变更，请刷新后重试。");
     const layout = dailyLayout(file, current);
+    if (opts.expectedFile && (file !== opts.expectedFile || app.vault.getAbstractFileByPath(path)!==file))
+      throw new Error("目标文件已变化，请重新选择。");
+    if (opts.requirePlanV2 && (layout !== "plan-v2" || dailyLayout({path:file.path},current)!=="plan-v2"))
+      throw new Error("请在原日记中添加待办。");
     const body = linkedBody({...opts, domain}, layout, Boolean(period));
     if (period && opts.taskId && hasBlockId(current, body.taskId)) {
       // A retry with the same caller-supplied ID must not create a second checkbox.
