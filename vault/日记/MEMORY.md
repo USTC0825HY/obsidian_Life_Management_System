@@ -6,7 +6,7 @@
   - `quick-memo`（Here·Yonder Memo，桌面和手机）用羽毛笔打开随心记，也可以在命令面板运行「快速记录」。
   - `diary-reminder`（Here·Yonder Reminder，仅桌面）按时间提醒，可以跳过已完成的事项。
 - **核心脚本模块**：
-  - `scripts/diary-theme/` 保存主题注册表、配色校验、切换引擎、编辑器与设置界面。`themes/` 对应内置配色，`assets/` 存放 30 张 SVG。青瓷墨竹的底图由 `qingci-ink.css` 提供。
+  - `scripts/diary-theme/` 保存主题注册表、配色校验、切换引擎、编辑器与设置界面。`themes/` 对应内置配色，`assets/` 存放 36 张 SVG，其中 6 张用于「地月之间」的首页题签。青瓷墨竹的底图由 `qingci-ink.css` 提供。
   - `scripts/diary-shared/{config,tag-ui}.js` + `日记/配置/diary-config.json`：共享分类、多标签叠选与自定义模块配置；
   - `scripts/diary-tasks/`、`scripts/diary-plan/`、`scripts/diary-period/`、`scripts/diary-views/`、`scripts/diary-memo/`。
 - **视觉与跨端体验**：

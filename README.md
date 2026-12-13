@@ -6,19 +6,21 @@
 
 这是我自己在用的一套 Obsidian 日记、任务管理和随手记录工具。日记、待办和文章草稿都保存在本地 Markdown 文件里。
 
-[`v1.0.0`](https://github.com/USTC0825HY/obsidian_Life_Management_System/releases/tag/v1.0.0)　`Obsidian 1.8.7+`　`中文界面`
+[`v1.0.1`](https://github.com/USTC0825HY/obsidian_Life_Management_System/releases/tag/v1.0.1)　`Obsidian 1.8.7+`　`中文界面`
 
-**[下载示例体验版](https://github.com/USTC0825HY/obsidian_Life_Management_System/releases/download/v1.0.0/Here-and-Yonder-Demo-v1.0.zip)**　·　**[下载空白起步版](https://github.com/USTC0825HY/obsidian_Life_Management_System/releases/download/v1.0.0/Here-and-Yonder-Clean-v1.0.zip)**　·　[快速开始](#安装与迁移)　·　[使用手册](docs/index.md)
+**[下载示例体验版](https://github.com/USTC0825HY/obsidian_Life_Management_System/releases/download/v1.0.1/Here-and-Yonder-Demo-v1.0.1.zip)**　·　**[下载空白起步版](https://github.com/USTC0825HY/obsidian_Life_Management_System/releases/download/v1.0.1/Here-and-Yonder-Clean-v1.0.1.zip)**　·　[快速开始](#安装与迁移)　·　[使用手册](docs/index.md)
 
 第一次用，建议先看**体验版**里的训练计划。想直接开始记，选**空白版**。解压后用 Obsidian 打开里面的 `vault` 文件夹。
 
-[![卫星·宇宙深色主题下的日常首页，左边是待办和训练计划，右边是月历](docs/images/home-daily.png)](docs/images/home-daily.png)
+[![地月之间深色主题下的日常首页，左边是待办和训练计划，右边是月历](docs/images/home-daily.png)](docs/images/home-daily.png)
 
 ## 功能预览
 
 点首页的「训练示例」，日历会跳到 12 月 9 日。切到「运动」，点待办旁的《训练计划》，就能看到这天原本要练什么。沿着笔记末尾的链接回到日记，还能看到当天实际练了什么。
 
 首页可以直接用。要看动图里的完整日记，先[安装 Dataview](docs/getting-started/installation.md)。
+
+动图录自上一版，首页题签以本页新版截图为准。操作步骤相同。
 
 ![从首页打开训练计划，查看当天日程、本周复盘和创作页](docs/demos/overview.gif)
 
@@ -104,11 +106,11 @@ flowchart LR
 
 ## 11 套主题实拍
 
-上面的首页用「卫星·宇宙」，随心记用「暗夜星辰」。两个版本打开时都是「青瓷墨竹」。想用截图里的深蓝色，在 Obsidian 的「设置 → 外观」选深色，再点调色板选「卫星·宇宙」。手机也可以单独挑一套配色。
+两份下载默认都是「青瓷墨竹」。想换成首页的星空，在 Obsidian「设置 → 外观」选深色，点调色板，选「地月之间」。打开「日常」，左边是北斗七星，右边是月亮、卫星和地球的弧光。手机上省去了同心星轨，给文字多留一点空间。随心记截图用的是「暗夜星辰」。
 
-| 青瓷墨竹 · 浅色 | 卫星·宇宙 · 深色 |
+| 青瓷墨竹 · 浅色 | 地月之间 · 深色 |
 | --- | --- |
-| [![青瓷墨竹浅色界面](docs/images/theme-qingci-light.png)](docs/images/theme-qingci-light.png) | [![卫星与地球装饰的深色页面](docs/images/theme-satellite-dark.png)](docs/images/theme-satellite-dark.png) |
+| [![青瓷墨竹浅色界面](docs/images/theme-qingci-light.png)](docs/images/theme-qingci-light.png) | [![北斗星图和地球弧光的深色首页](docs/images/theme-satellite-dark.png)](docs/images/theme-satellite-dark.png) |
 | 紫藤暮色 · 浅色 | 暗夜星辰 · 深色 |
 | [![紫藤暮色浅色界面](docs/images/theme-wisteria-light.png)](docs/images/theme-wisteria-light.png) | [![暗夜星辰深色界面](docs/images/theme-midnight-dark.png)](docs/images/theme-midnight-dark.png) |
 

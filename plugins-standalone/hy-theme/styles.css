@@ -250,3 +250,17 @@ body[data-hu-theme] .hy-theme-panel .ht-grid {align-items:stretch}
   display:block;white-space:normal;text-wrap:balance;padding:2px 5px;
   font:400 15px/1.5 var(--yonder-font-verse,STKaiti,KaiTi,serif);color:var(--hu-muted,var(--text-muted));
 }
+
+
+@media screen {
+  body[data-hu-theme][data-hu-decoration="orbit"] .workspace-split.mod-left-split::before {
+    mask-image:linear-gradient(90deg,#000 58%,transparent 100%),
+      linear-gradient(0deg,transparent,#000 8%,#000 80%,transparent);
+    mask-composite:intersect;
+  }
+  body[data-hu-theme][data-hu-decoration="orbit"] .workspace-leaf-content[data-type="markdown"] > .view-content::before {
+    mask-image:linear-gradient(90deg,transparent,#000 58%),
+      linear-gradient(0deg,transparent,#000 9%,#000 80%,transparent);
+    mask-composite:intersect;
+  }
+}

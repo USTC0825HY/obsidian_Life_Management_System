@@ -2,13 +2,13 @@
 
 点左侧房子图标，或在命令面板搜索「打开寰宇首页」。**Here·Yonder Home** 可以直接读写库里的记录。没装 Dataview 时也能添加待办、改状态、打开关联资料和写随心记。
 
-[![卫星·宇宙深色主题下的寰宇首页。左侧是四种状态的待办和训练计划，右侧是迷你日历](../images/home-daily.png)](../images/home-daily.png)
+[![地月之间深色主题下的寰宇首页。左侧是四种状态的待办和训练计划，右侧是迷你日历](../images/home-daily.png)](../images/home-daily.png)
 
 ## 第一次打开
 
 用 Obsidian 打开解压后的 `vault` 文件夹，检查随附代码，确认可信后启用社区插件和 Here·Yonder Home。
 
-[![空白起步版首次打开，可以快速开始、自定义设置、检查已有配置或稍后设置](../images/home-start.png)](../images/home-start.png)
+[![首次设置时，可以快速开始、自定义设置、检查已有配置或稍后设置](../images/home-start.png)](../images/home-start.png)
 
 - **快速开始**使用现有布局。新库默认打开「日常」，其余五页也能直接切换。
 - **自定义设置**可以只选常用的页面，指定默认首页，也能创建新页。点「到主题中心选择配色」后，选中的配色立即生效。
@@ -64,7 +64,7 @@
 
 日常页点「日记中心」，或点齿轮选「打开原日记中心」，打开的都是 [日记中心](../../vault/日记/00_日记中心.md)。它和完整的日记看板需要安装 Dataview 并启用 JavaScript 查询，详见[插件说明](../PLUGINS.md)。
 
-[![卫星·宇宙深色模式下的日记中心、今日待办与右侧日历](../images/diary-dashboard.png)](../images/diary-dashboard.png)
+[![地月之间深色模式下的日记中心、今日待办与右侧日历](../images/diary-dashboard.png)](../images/diary-dashboard.png)
 
 想调整首页，点铅笔进入编辑。可以[从工作页复制一张课程表](../customization/dashboard.md)，也可以[只在手机上隐藏不用的卡片](../customization/configuration.md)。
 

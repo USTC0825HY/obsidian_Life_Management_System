@@ -6,6 +6,8 @@
 
 Here·Yonder Theme 1.0.0 需要 Obsidian 1.8.7 或更新版本，支持桌面和手机。请先在仓库副本中试用，确认信任代码后再启用插件。
 
+「地月之间」沿用原有配色键。要看北斗星图，请启用同一版本的 Here·Yonder Home 和主题中心，在调色板中选「地月之间」，打开日常页。手机使用简化星图。升级时同步更新 Home 脚本、主题资源和青瓷样式片段。
+
 1. 把本目录中的 `manifest.json`、`main.js` 和 `styles.css` 放到 `.obsidian/plugins/hy-theme/`。首次安装可以一并复制 `data.json`。升级时保留原有配置，以免丢失收藏和自定义主题。
 2. 把 [主题脚本和资源](../../vault/scripts/diary-theme/) 整个目录放到仓库根目录的 `scripts/diary-theme/`。保留五个脚本、`themes/` 下的配色和 `assets/` 下的装饰文件。插件需要从这个固定位置加载它们。
 3. 将 [qingci-ink.css](../../vault/.obsidian/snippets/qingci-ink.css) 放到 `.obsidian/snippets/`，在「设置 → 外观 → CSS 代码片段」中启用，以使用青瓷墨竹底图与手机布局。使用日记看板时也请更新同目录里的 [diary-dashboard-v2.css](../../vault/.obsidian/snippets/diary-dashboard-v2.css)。

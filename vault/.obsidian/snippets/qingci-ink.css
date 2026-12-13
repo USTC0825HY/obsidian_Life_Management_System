@@ -603,3 +603,33 @@ body {
   body.is-phone .hy-home-root .hy-home-datebar > button:nth-of-type(4) {grid-column:1 / -1}
   body.is-phone .hy-home-choices {grid-template-columns:minmax(0,1fr)}
 }
+
+/* 地月之间 · Keep both sides of the Chinese title free of controls. */
+@media screen {
+  body.is-phone[data-hu-decoration="orbit"] .hy-home-dawn::before {
+    left:0;right:auto;
+    width:clamp(49px,20cqi,80px);height:48px;
+    background-size:145px auto;background-position:39% 64%;
+    mask-image:linear-gradient(to right,transparent,#000 16%,#000 48%,transparent),linear-gradient(to top,transparent,#000 35%,#000 75%,transparent);
+    mask-composite:intersect;
+    bottom:0;
+  }
+  body.is-phone[data-hu-decoration="orbit"] .hy-home-dawn:not([data-date])::before {display:none}
+  body.is-phone[data-hu-decoration="orbit"] .hy-home-shell[data-preset="daily"] .hy-home-dawn {
+    --hy-home-sky-height:clamp(29px,10.6cqi,43px);
+  }
+  body.is-phone[data-hu-decoration="orbit"] .hy-home-shell[data-preset="daily"] .hy-home-dawn::before {
+    display:none;
+  }
+  body.is-phone[data-hu-decoration="orbit"] .hy-home-shell[data-preset="daily"] .hy-home-dawn[data-compact="on"]::before {
+    display:block;left:auto;right:0;bottom:auto;top:calc(var(--hy-home-flight-top) + min(4.35cqi,17px) - 18px);
+    width:min(var(--hy-home-room),33cqi,142px);height:34px;
+    background-size:100% 100%;background-position:0 0;
+    mask-image:linear-gradient(to right,transparent 4%,#000 53%,#000 81%,transparent),
+      linear-gradient(to top,transparent 16%,#000 38%,#000 68%,transparent 91%);mask-composite:intersect;
+    opacity:min(.87,calc(var(--hy-home-glint)*2.26));
+  }
+  body.is-phone[data-hu-decoration="orbit"] .hy-home-shell[data-preset="daily"] .hy-home-dawn[data-compact="on"]::after {
+    max-width:min(var(--hy-home-flight-max),17.5cqi,calc(var(--hy-home-room) - min(16cqi,68px)),clamp(0px,calc(400px - 20 * max(var(--qi-mobile-text-size,16px),var(--qi-mobile-ui-size,16px))),76px));
+  }
+}

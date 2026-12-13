@@ -2,6 +2,14 @@
 
 [项目首页](README.md) · [文档目录](docs/index.md) · [核对下载文件](docs/developer/release.md)
 
+## v1.0.1 · 地月之间 · 2026-12-13
+
+- 重画了「日常」页的星空。左侧是北斗七星和北极星，右侧是地球弧光、卫星和月旁双星。手机保留简化星图。其余首页、文件栏和日历不再重复显示卫星。
+- 「地月之间」更名为「地月之间」。沿用原有配色和收藏。新库默认仍是青瓷墨竹，想看星图可以按[配色说明](docs/user-guide/themes.md)切换。
+- 两份 ZIP 都附中英文首页、完整手册和静态操作图。校验值见本版 Release 的 `SHA256SUMS.txt`。
+
+**从 v1.0.0 更新**　先备份已有库，关闭 Obsidian。同步更新 `vault/scripts/diary-home/`、`vault/scripts/diary-theme/`、`vault/.obsidian/snippets/qingci-ink.css`、`hy-home` 和 `hy-theme` 的程序与样式。Home 的 `main.js` 和 `resources.json` 要一起换。保留原来的 `data.json`、工作区和笔记。详见[迁移说明](docs/getting-started/migration.md)。
+
 ## v1.0.0 · 2026-12-13
 
 这次发布提供两个独立下载。空白起步版可以直接写自己的记录，示例体验版多了一组虚构日记、训练计划、随心记和周期记录。两版都使用同一套插件、脚本和模板。

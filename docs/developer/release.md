@@ -6,24 +6,24 @@
 
 从[项目首页](../../README.md)选择空白起步版或示例体验版。想保留同一版程序和文档，请下载对应版本的 Release 附件。GitHub 的 Source code 是源码快照，仓库首页的文档也可能比已发布的 ZIP 更新。
 
-在下载目录运行下面任意一种命令，把文件名换成实际下载的 ZIP。对照[更新记录中的 SHA-256](../../CHANGELOG.md)，确认全部字符一致。压缩包重新打包后摘要会改变，历史摘要只适用于当时上传的附件。
+在下载目录运行下面任意一种命令，把文件名换成实际下载的 ZIP。从同一版 Release 下载 `SHA256SUMS.txt`，按文件名逐字比对 SHA-256。压缩包重新打包后摘要会改变，历史摘要只适用于当时上传的附件。
 
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\Here-and-Yonder-Demo-v1.0.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Here-and-Yonder-Demo-v1.0.1.zip
 ```
 
 **macOS**
 
 ```sh
-shasum -a 256 Here-and-Yonder-Demo-v1.0.zip
+shasum -a 256 Here-and-Yonder-Demo-v1.0.1.zip
 ```
 
 **Linux**
 
 ```sh
-sha256sum Here-and-Yonder-Demo-v1.0.zip
+sha256sum Here-and-Yonder-Demo-v1.0.1.zip
 ```
 
 摘要不符时先检查版本、文件名和下载是否完整。确认前不要启用其中的插件。

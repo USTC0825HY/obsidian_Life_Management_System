@@ -14,7 +14,7 @@ H.render=function render(plugin,view,root){
     const now=api.model.today();
     if(today!==now){if(date===today)date=now;today=now;api.clear();draw();}
   }
-  function destroy(){live=false;generation++;observer?.disconnect();refreshers=[];shell.remove();}
+  function destroy(){live=false;generation++;observer?.disconnect();artwork?.disconnect();refreshers=[];shell.remove();}
   function refresh(layout=false){
     if(!live)return;
     if(layout){if(!s.edit)draw();return;}
@@ -122,12 +122,51 @@ H.render=function render(plugin,view,root){
       resize.onpointercancel=()=>{resize.onpointermove=null;width.value=c.width;wrap.style.setProperty("--hy-home-span",c.width);};
     };
   }
+  // Decorations never reserve layout space. Only the first visible heading gets a spacecraft.
+  // Measure the user's text, not the preset's original title. No diary or plugin data is read.
+  function fitArtwork(header){
+    const art=header.querySelector(".hy-home-dawn");
+    if(!art||!header.isConnected)return;
+    const rect=header.getBoundingClientRect(),w=rect.width,h=rect.height;
+    if(!w||!h)return;
+    const title=header.querySelector(".hy-home-name"), cn=header.querySelector(".hy-home-chinese");
+    const verse=header.querySelector(".hy-home-verse"),datebar=header.querySelector(".hy-home-datebar");
+    function free(el,inset=0){
+      if(!el)return w/2;
+      const range=doc.createRange();range.selectNodeContents(el);
+      const text=range.getBoundingClientRect();
+      return Math.max(0,Math.min(text.left-rect.left,rect.right-text.right)-inset);
+    }
+    const safe=Math.max(0,Math.floor(Math.min(396,h*2.1,w*.275,free(title,16),free(cn,16),free(verse,90),
+      ...Array.from(datebar?.children||[],n=>{
+        const r=n.getBoundingClientRect();return r.width?Math.min(r.left-rect.left,rect.right-r.right)-12:w;
+      }))));
+    const anchor=cn||title, line=anchor?.getBoundingClientRect();
+    const show=title&&title.textContent.trim()&&h>=84;
+    const room = Math.max(0,Math.floor(free(anchor,13)));
+    art.style.setProperty("--hy-home-room",room+"px");
+    const compact=!!line&&show&&room>=Math.min(.16*w,68)+39&&w>=268;
+    const top=compact?line.top-rect.top+line.height/2:0;
+    const ceiling=cn&&title?title.getBoundingClientRect().bottom-rect.top:0;
+    const bottom=((verse||datebar)?.getBoundingClientRect().top??rect.bottom)-rect.top;
+    // The compact drawing is 800 by 404. Reserve half its height above and below the centre line.
+    const gap=compact?Math.min(free(anchor,16)-w*.04,3.96*Math.min(top-ceiling+3,bottom-top-1)):0;
+    art.style.setProperty("--hy-home-sky-space",safe+"px");
+    art.style.setProperty("--hy-home-flight-top",top+"px");
+    art.style.setProperty("--hy-home-flight-max",Math.max(0,Math.min(76,gap))+"px");
+    art.dataset.flight=show&&safe>=96?"full":"off";
+    art.dataset.compact=gap>=44?"on":"off";
+  }
+  const artwork=win.ResizeObserver?new win.ResizeObserver(entries=>{
+    for(const {target} of entries)fitArtwork(target);
+  }):null;
   function draw(){
     if(!live)return;
     const gen=++generation,p=page();id=p.id;
     const top=root.scrollTop;
-    observer?.disconnect();refreshers=[];
+    observer?.disconnect();artwork?.disconnect();refreshers=[];
     shell.replaceChildren();shell.dataset.width=p.width;shell.dataset.gap=p.gap;
+    shell.dataset.preset=p.preset||"custom";
     nav(p);
     if(plugin.showGuide&&!s.edit)H.welcome(shell,plugin);
     const grid=box(shell,"grid");
@@ -136,7 +175,7 @@ H.render=function render(plugin,view,root){
         observer.unobserve(entry.target);entry.target.activate();
       }
     },{root,rootMargin:"80px"}):null;
-    let count=0;
+    let count=0,front=null;
     p.cards.forEach((c,i)=>{
       const hidden=!c.enabled||c.type==="actions"&&!p.showActions;
       if(hidden&&!s.edit)return;
@@ -153,6 +192,7 @@ H.render=function render(plugin,view,root){
       const plain=["title","actions","period"].includes(c.type);
       const h=(!plain||s.edit||collapsed||c.title)?box(wrap,"cardhead"):null;
       const body=box(wrap,"body");body.hidden=!!collapsed;
+      if(c.type==="title"&&!collapsed&&!front)front=c;
       let active=false,serial=0,pending=false;
       const load=async(force=false)=>{
         if(!active||collapsed||!live||gen!==generation)return;
@@ -165,7 +205,22 @@ H.render=function render(plugin,view,root){
         const el=box(doc.createDocumentFragment(),"content");
         try{
           await H.renderers[c.type]({plugin,api,page:p,el,c,date,local,alive,selectDate,again:()=>load(true)});
-          if(alive()&&!body.querySelector("textarea:focus,input:focus,select:focus"))body.replaceChildren(el);
+          if(alive()&&!body.querySelector("textarea:focus,input:focus,select:focus")){
+            if(front===c){
+              const old=body.querySelector(".hy-home-title");
+              if(old)artwork?.unobserve(old);
+              const title=el.querySelector(".hy-home-title");
+              if(title){
+                const art=box(title,"dawn");
+                art.setAttribute("aria-hidden","true");
+                art.toggleAttribute("data-date",!!p.showDate);
+                box(art,"stars");
+                artwork?.observe(title);
+                if(!artwork)win.requestAnimationFrame(()=>fitArtwork(title));
+              }
+            }
+            body.replaceChildren(el);
+          }
         }catch{
           if(!alive())return;
           body.replaceChildren();muted(body,"这张卡片暂时无法读取。");

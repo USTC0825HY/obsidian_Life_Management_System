@@ -1,10 +1,16 @@
 # 主题与配色
 
-两份下载默认使用青瓷墨竹。想换成项目首页的样子，在 Obsidian「设置 → 外观」选深色，再点左侧调色板，选择「卫星·宇宙」。随心记和文章草稿的截图用的是「暗夜星辰」。
+两份下载默认使用青瓷墨竹。想换成项目首页的样子，在 Obsidian「设置 → 外观」选深色，再点左侧调色板，选择「地月之间」。随心记和文章草稿的截图用的是「暗夜星辰」。
 
 **Here·Yonder Theme** 可以单独切换配色，不需要 Dataview。点击卡片后，文件管理器、编辑器、日记、首页、日历和随心记等界面会一起换色。切换明暗模式会保留选中的配色。
 
 [![Here·Yonder Theme 主题中心，11 张内置配色卡片及创建主题入口](../images/theme-center.png)](../images/theme-center.png)
+
+## 地月之间
+
+点调色板选「地月之间」，再打开寰宇首页的「日常」页。左边是北斗七星和北极星，右边是地球、卫星与月亮。手机省去同心星轨，保留北斗、月旁双星和地球弧光。小屏空间不够时，标题和题句优先显示。
+
+如果之前用的是这套深蓝色配色，升级后原来的选择和收藏会保留。改过日常页的名字也能看到星图。检查题签是否启用、正文装饰是否打开，以及纯色模式是否关闭。更新已有库时，请同时更新 Home 和 Theme 的插件程序、共享脚本、配色目录、装饰与青瓷样式片段。保留自己的插件设置。
 
 ## 保留自己常用的配色
 
@@ -13,7 +19,7 @@
 - 手机想单独选颜色，先勾「仅本机」，再选主题。要取消覆盖，运行「恢复仓库配色」。想回到初始配色，用「恢复青瓷墨竹」。跨设备共享配色需要同步插件配置。
 - 如果日历没有一起换色，在「设置 → Here·Yonder Calendar」把日历配色设为「跟随 Here·Yonder」，明暗设为「跟随 Obsidian」。也可以固定用「青瓷墨竹」，或在配色选项里选「跟随 Obsidian」。
 
-[![深色主题中心，当前选中卫星·宇宙](../images/theme-center-dark.png)](../images/theme-center-dark.png)
+[![深色主题中心，当前选中地月之间](../images/theme-center-dark.png)](../images/theme-center-dark.png)
 
 ## 从一张卡片复制出新配色
 
@@ -39,7 +45,7 @@
 | [![极简黑白浅色，细线网格，左侧为文件树，中间是日记，右侧为日历](../images/theme-monochrome-light.png)](../images/theme-monochrome-light.png)<br>**极简黑白** | [![极简黑白深色，12 月 8 日的任务、标签和日历](../images/theme-monochrome-dark.png)](../images/theme-monochrome-dark.png)<br>细线网格 |
 | [![中国科大·红专并进浅色，孺子牛、地球与老北门，左侧为文件树，中间是日记，右侧为日历](../images/theme-campus-light.png)](../images/theme-campus-light.png)<br>**中国科大·红专并进** | [![中国科大·红专并进深色，12 月 8 日的任务、标签和日历](../images/theme-campus-dark.png)](../images/theme-campus-dark.png)<br>孺子牛、地球与老北门 |
 | [![华中师大·忠诚博雅浅色，桂花枝、桂子山和博雅广场，左侧为文件树，中间是日记，右侧为日历](../images/theme-ccnu-light.png)](../images/theme-ccnu-light.png)<br>**华中师大·忠诚博雅** | [![华中师大·忠诚博雅深色，12 月 8 日的任务、标签和日历](../images/theme-ccnu-dark.png)](../images/theme-ccnu-dark.png)<br>桂花枝、桂子山和博雅广场 |
-| [![卫星·宇宙浅色，太阳翼和地球弧光，左侧为文件树，中间是日记，右侧为日历](../images/theme-satellite-light.png)](../images/theme-satellite-light.png)<br>**卫星·宇宙** | [![卫星·宇宙深色，12 月 8 日的任务、标签和日历](../images/theme-satellite-dark.png)](../images/theme-satellite-dark.png)<br>太阳翼和地球弧光 |
+| [![地月之间浅色，日常首页两侧的北斗与月旁双星](../images/theme-satellite-light.png)](../images/theme-satellite-light.png)<br>**地月之间** | [![地月之间深色，北斗星图、卫星和地球弧光](../images/theme-satellite-dark.png)](../images/theme-satellite-dark.png)<br>北斗星图与地球弧光 |
 
 中国科大这套画了两头合力推动地球的孺子牛和老北门。华中师大这套用了桂子山的金桂和博雅广场。两套都使用本地矢量图，没有用校徽。校训放在主题中心的卡片上。
 

@@ -16,8 +16,10 @@ const presets = {
 const ids = Object.keys(presets);
 const modules = ["registry", "validation", "engine", "editor", "settings"];
 const positions = ["paper", "sidebar", "calendar"];
+const orbitHomeSlots = ["home-earth", "home-satellite", "home-satellite-compact", "home-lunar", "home-north", "home-north-small"];
 const assets = ids.filter(id => id !== "qingci").flatMap(id =>
-  positions.map(pos => root + "assets/" + id + "/" + pos + ".svg")
+  (id === "satellite" ? positions.concat(orbitHomeSlots) : positions)
+    .map(pos => root + "assets/" + id + "/" + pos + ".svg")
 );
 const themes = ids.map(id => root + "themes/" + id + ".json");
 const code = modules.map(name => root + name + ".js");
@@ -52,6 +54,8 @@ assert.equal(manifest.isDesktopOnly, false);
 const main = load(plugin + "main.js");
 assert.deepEqual(lib.entries.map(t => t.id).sort(), [...ids].sort());
 assert.equal(new Set(lib.entries.map(t => t.art)).size, ids.length);
+assert.deepEqual(lib.orbitHomeSlots, orbitHomeSlots);
+assert.equal(lib.entries.find(t=>t.id==="satellite").name, "地月之间");
 assert.equal(lib.defaults.shared.theme, "qingci");
 assert.equal(lib.defaults.custom.length, 0);
 assert.deepEqual(lib.settings(null), lib.defaults);
@@ -245,6 +249,10 @@ function pickerDocument() {
     const def = await e.get(id);
     for (const w of [doc, popup]) {
       assert.equal(w.body.dataset.huTheme, id);
+      for (const slot of orbitHomeSlots) {
+        const expected = id === "satellite" ? 'url("app://theme/' + root + 'assets/satellite/' + slot + '.svg")' : 'none';
+        assert.ok(w.sheet().includes("--hu-" + slot + ":" + expected + ";"), id + " " + slot);
+      }
       for (const mode of ["light","dark"]) {
         assert.ok(w.sheet().includes("--hu-" + mode + "-accent:" + def[mode].accent));
         assert.ok(w.sheet().includes("--hu-" + mode + "-on-accent:"));
@@ -402,6 +410,36 @@ console.log("OK isolated drafts, custom CRUD, favorites, device overrides and tr
   e.stop();
 }
 console.log("OK invalid settings, external recovery, missing resources and retries");
+
+{
+  const prefix = root + "assets/satellite/";
+  const missing = new Set([prefix + "home-satellite-compact.svg"]);
+  const {engine:e, doc} = host({missing});
+  await e.reload(true);
+  await e.choose("satellite");
+  assert.equal(doc.body.dataset.huDecoration, "orbit");
+  assert.ok(doc.sheet().includes("--hu-home-satellite-compact:none;"));
+  assert.ok(doc.sheet().includes(prefix + "home-satellite.svg"));
+  assert.ok(doc.sheet().includes(prefix + "home-earth.svg"));
+  missing.clear();
+  await e.update({calendar:false, sidebar:false});
+  assert.ok(doc.sheet().includes(prefix + "home-satellite-compact.svg"));
+  assert.match(doc.sheet(), /--hu-side-art:none;--hu-calendar-art:none;/);
+  for (const options of [{paper:false}, {paper:true, plain:true},
+                         {plain:false, enabled:false}, {enabled:true, decoration:"waves"}]) {
+    await e.update(options);
+    assert.match(doc.sheet(), /--hu-home-art-opacity:0;/);
+    for (const slot of orbitHomeSlots) assert.ok(doc.sheet().includes("--hu-" + slot + ":none;"));
+  }
+  await e.choose("ocean");
+  await e.update({decoration:"orbit"});
+  for (const slot of orbitHomeSlots) assert.ok(doc.sheet().includes(prefix + slot + ".svg"));
+  await e.update({decoration:"auto"});
+  assert.doesNotMatch(doc.sheet(), /assets\/satellite\//);
+  e.stop();
+  released(doc);
+}
+console.log("OK orbit Home resources, toggles, independent palette, retries and cleanup");
 
 // Explicit gates avoid timing-dependent assertions during queued writes and hot unload.
 {

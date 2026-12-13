@@ -75,8 +75,8 @@ The demo includes that workout. The clean vault has the same tools and no sample
 
 [原题签](images/here-yonder-cover.png) 为 1920 × 600，适合横向通栏。直接裁成约 2∶1 会损失两侧的星轨和卫星，整张缩放又会让题句过小。下面这张分享图为 1280 × 640，文件名是 `docs/images/social-preview.png`。
 
-[![寰宇社交分享预览，星空题签下展示卫星·宇宙深色首页的今日待办和迷你日历](images/social-preview.png)](images/social-preview.png)
+[![寰宇社交分享预览，星空题签下展示地月之间深色首页的今日待办和迷你日历](images/social-preview.png)](images/social-preview.png)
 
 - 上半部居中排列「Here & Yonder」「寰宇」和题句，左右保留星轨与卫星。缩成小图时，读者能先看到项目名。
-- 下半部取自[卫星·宇宙深色首页实拍](images/home-daily.png)，保留快捷操作、待办中的训练计划和迷你日历。制作其他比例的封面时，可按原比例重裁这张实拍图。
+- 下半部取自[地月之间深色首页实拍](images/home-daily.png)，保留快捷操作、待办中的训练计划和迷你日历。制作其他比例的封面时，可按原比例重裁这张实拍图。
 - 上传前先看窄屏缩略图，再由维护者在仓库 Settings 的 Social preview 区域检查并选用。

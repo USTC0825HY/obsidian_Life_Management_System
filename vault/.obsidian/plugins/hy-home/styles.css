@@ -126,3 +126,130 @@
   .hy-home-verse::before,.hy-home-verse::after{display:none}
 }
 @media print{.hy-home-title::before,.hy-home-title::after,.hy-home-shell::before,.hy-home-controls,.hy-home-nav{display:none}.hy-home-card[data-kind=calendar]{background-image:none}}
+
+/* 地月之间 · Only the daily preset uses the spacecraft and the lunar pair. */
+.hy-home-dawn {display:none}
+@media screen {
+  body[data-hu-decoration="orbit"] .hy-home-shell::before,
+  body[data-hu-decoration="orbit"] .hy-home-title::before,
+  body[data-hu-decoration="orbit"] .hy-home-title::after {content:none}
+  body[data-hu-decoration="orbit"] .hy-home-card[data-kind="calendar"] {background-image:none}
+  body[data-hu-decoration="orbit"] .hy-home-dawn {
+    display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;
+    --hy-home-glint:var(--hu-home-art-opacity,0);
+    --hy-home-sky-space:0px;
+    --hy-home-flight-max:0px;
+    --hy-home-earth-alpha:.62;
+    --hy-home-sat-alpha:2.48;
+  }
+  body.theme-light[data-hu-decoration="orbit"] .hy-home-dawn {
+    --hy-home-earth-alpha:.6;--hy-home-sat-alpha:2.13;
+  }
+  .hy-home-dawn::before,.hy-home-dawn::after,.hy-home-stars {
+    content:"";position:absolute;pointer-events:none;display:block;
+  }
+  .hy-home-stars {
+    inset:0;
+    background:var(--hu-decoration,none) left 2% top 53% / 33% auto no-repeat,
+      var(--hu-decoration,none) right top 58% / 36% auto no-repeat;
+    mask-image:linear-gradient(to right,#000 0,transparent var(--hy-home-sky-space),
+      transparent calc(100% - var(--hy-home-sky-space)),#000),
+      linear-gradient(0deg,transparent,#000 24%,#000 85%,transparent);
+    mask-composite:intersect;
+    opacity:min(.72,calc(var(--hy-home-glint) * 1.42));
+  }
+  .hy-home-dawn::before {
+    bottom:0;left:0;width:min(400px,var(--hy-home-sky-space));aspect-ratio:15/7;
+    background:var(--hu-home-earth,none) left bottom / contain no-repeat;
+    opacity:min(.92,calc(var(--hy-home-glint) * var(--hy-home-earth-alpha)));
+    mask-image:linear-gradient(90deg,transparent,#000 14%,#000 60%,transparent 100%),
+      linear-gradient(0deg,transparent,#000 21%,#000 95%,transparent);
+    mask-composite:intersect;
+  }
+  .hy-home-shell[data-preset="daily"] .hy-home-dawn {--hy-home-earth-alpha:2.34}
+  body.theme-light .hy-home-shell[data-preset="daily"] .hy-home-dawn {--hy-home-earth-alpha:1.38}
+  .hy-home-shell[data-preset="sport"] .hy-home-dawn {--hy-home-earth-alpha:1.26}
+  .hy-home-shell[data-preset="writing"] .hy-home-dawn {--hy-home-earth-alpha:.7}
+  .hy-home-shell[data-preset="review"] .hy-home-dawn {--hy-home-earth-alpha:1}
+  .hy-home-shell:is([data-preset="reading"],[data-preset="custom"]) .hy-home-dawn::before {display:none}
+  .hy-home-shell[data-preset="reading"] .hy-home-stars {opacity:var(--hy-home-glint)}
+  .hy-home-shell[data-preset="daily"] .hy-home-dawn {
+    --hy-home-scene-unit:min(375px,var(--hy-home-sky-space));
+    --hy-home-star-opacity:min(.98,calc(var(--hy-home-glint) * 3.15));
+  }
+  .hy-home-shell[data-preset="daily"] .hy-home-stars {
+    background:none;mask-image:none;opacity:var(--hy-home-star-opacity);
+  }
+  .hy-home-shell[data-preset="daily"] .hy-home-stars::before,
+  .hy-home-shell[data-preset="daily"] .hy-home-stars::after {
+    content:"";position:absolute;pointer-events:none;
+  }
+  .hy-home-shell[data-preset="daily"] .hy-home-stars::before {
+    background:var(--hu-home-north,none) center/contain no-repeat;
+  }
+  .hy-home-shell[data-preset="daily"] .hy-home-stars::after {
+    background:var(--hu-home-lunar,none) center/contain no-repeat;
+    aspect-ratio:1.8;
+  }
+  body.theme-light .hy-home-shell[data-preset="daily"] .hy-home-stars::before {
+    filter:brightness(.57) saturate(1.35);
+  }
+  body.theme-light .hy-home-shell[data-preset="daily"] .hy-home-stars::after {
+    filter:brightness(.77) saturate(1.18);
+  }
+  @container card (width > 740px) {
+    body.theme-light .hy-home-shell[data-preset="daily"] .hy-home-stars::before {
+      background:var(--hu-home-north,none) center / contain no-repeat;
+    }
+    .hy-home-shell[data-preset="daily"] .hy-home-dawn::before {
+      left:auto;right:0;width:min(43cqi,calc(var(--hy-home-scene-unit)*1.57));height:calc(var(--hy-home-scene-unit)*.51);
+      bottom:-5%;background-size:100% 100%;
+      mask-image:linear-gradient(90deg,transparent 9%,#000 40%,#000 86%,transparent),
+        linear-gradient(0deg,transparent 5%,#000 23%,#000 92%,transparent);
+      mask-composite:intersect;
+    }
+    .hy-home-shell[data-preset="daily"] .hy-home-dawn[data-flight="full"]::after {
+      aspect-ratio:800/404;
+      background:var(--hu-home-satellite,none) center / contain no-repeat;
+      opacity:min(.94,calc(var(--hy-home-glint)*var(--hy-home-sat-alpha)));
+      width:calc(var(--hy-home-scene-unit)*.508);right:calc(var(--hy-home-scene-unit)*.56);bottom:calc(var(--hy-home-scene-unit)*.218);
+    }
+    .hy-home-shell[data-preset="daily"] .hy-home-stars::before {
+      left:.6%;top:0;width:min(34cqi,calc(var(--hy-home-scene-unit)*1.21));height:100%;
+      background:var(--hu-home-north,none) center / contain no-repeat,
+        radial-gradient(ellipse 51% 32% at 47% 58%, #28558f46, transparent),
+        radial-gradient(ellipse 26% 56% at 69% 54%, #21538233, transparent),
+        radial-gradient(ellipse 24% 16% at 29% 50%, #4873a634, transparent);
+
+    }
+    .hy-home-shell[data-preset="daily"] .hy-home-stars::after {
+      width:calc(var(--hy-home-scene-unit)*.5042);right:calc(var(--hy-home-scene-unit)*.052);bottom:calc(var(--hy-home-scene-unit)*.21);
+    }
+  }
+  @container card (max-width:740px) {
+    .hy-home-stars {display:none}
+    .hy-home-shell .hy-home-dawn::before {width:min(var(--hy-home-sky-space),25cqi)}
+    .hy-home-shell[data-preset="daily"] .hy-home-dawn::before {left:auto;right:0}
+    .hy-home-shell[data-preset="daily"] .hy-home-dawn:not([data-compact="on"])::after {display:none}
+    .hy-home-shell[data-preset="daily"] .hy-home-dawn[data-compact="on"] .hy-home-stars {
+      display:block;top:var(--hy-home-flight-top);height:var(--hy-home-sky-height,38px);transform:translateY(-50%);
+    }
+    .hy-home-shell[data-preset="daily"] .hy-home-stars::before {
+      left:.4%;width:min(32cqi,120px,var(--hy-home-room));height:100%;background-image:var(--hu-home-north-small,none);
+    }
+    .hy-home-shell[data-preset="daily"] .hy-home-stars::after {
+      right:.6%;top:50%;transform:translateY(-50%);width:min(16cqi,68px);
+    }
+    .hy-home-shell[data-preset="daily"] .hy-home-dawn[data-compact="on"]::after {
+      top:var(--hy-home-flight-top);transform:translateY(-50%);
+      width:min(var(--hy-home-flight-max),calc(25cqi - 26px));aspect-ratio:800/404;
+      background:var(--hu-home-satellite-compact,none) center / contain no-repeat;
+      opacity:min(.94,calc(var(--hy-home-glint)*var(--hy-home-sat-alpha)));
+      right:min(16cqi,68px);max-width:min(var(--hy-home-flight-max),17.5cqi,calc(var(--hy-home-room) - min(16cqi,68px)));
+    }
+  }
+}
+@media print {
+  .hy-home-dawn,.hy-home-shell::before,.hy-home-title::before,.hy-home-title::after {display:none}
+  .hy-home-card[data-kind="calendar"] {background-image:none}
+}

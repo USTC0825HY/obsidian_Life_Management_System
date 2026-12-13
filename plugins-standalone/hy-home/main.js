@@ -1,7 +1,7 @@
 const O=require("obsidian");
 const {Plugin,PluginSettingTab,ItemView,Modal,Notice,Platform}=O;
 const VIEW="hy-home", LOCAL="here-yonder.home.device.v1";
-const TRUSTED="7fe2d28ec87f7cf3701c89f50226660c6f063d40b29a607d183d45ed00c6a331";
+const TRUSTED="24f6590d5697fd573d257854645a9cecf18a3364f894d59563c3e0acbb523a31";
 const parts=["registry","presets","pages","data","layout","cards/tasks","cards/schedule","cards/calendar",
   "cards/modules","cards/memo","cards/review","cards/shortcuts","editor","settings","render"];
 const conf="日记/配置/diary-config.json";

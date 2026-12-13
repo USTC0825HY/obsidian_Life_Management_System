@@ -10,7 +10,7 @@ const entries = [
   ["monochrome","极简黑白","grid","细线网格"],
   ["ustc","中国科大·红专并进","campus","孺子牛与老北门","红专并进，理实交融。"],
   ["ccnu","华中师大·忠诚博雅","laurel","桂子山与博雅广场","忠诚博雅，朴实刚毅。"],
-  ["satellite","卫星·宇宙","orbit","地球与卫星"]
+  ["satellite","地月之间","orbit","地月与双星"]
 ].map(([id,name,art,artName,motto])=>({id,name,art,artName,motto}));
 const defaults = {
   "schemaVersion": 1,
@@ -31,6 +31,7 @@ const defaults = {
   "custom": []
 };
 const base = "scripts/diary-theme/";
+const orbitHomeSlots = ["home-earth", "home-satellite", "home-satellite-compact", "home-lunar", "home-north", "home-north-small"];
 const clone = obj => JSON.parse(JSON.stringify(obj));
 function registry(adapter, validate) {
   const definitions = new Map(), pictures = new Map(), pending = new Map();
@@ -51,7 +52,9 @@ function registry(adapter, validate) {
     if (id==="bamboo") return {paper:"var(--hy-cal-bamboo,none)",calendar:"var(--hy-cal-bamboo,none)",sidebar:"var(--hu-bamboo-edge,none)"};
     if (!pictures.has(id)) pictures.set(id,(async()=>{
       const result = {};
-      await Promise.all(["paper","sidebar","calendar"].map(async pos=>{
+      const slots=["paper","sidebar","calendar"];
+      if (id==="orbit") slots.push(...orbitHomeSlots);
+      await Promise.all(slots.map(async pos=>{
         const path=base+"assets/"+entry.id+"/"+pos+".svg";
         try {
           if (await adapter.exists(path)) {
@@ -60,11 +63,11 @@ function registry(adapter, validate) {
           }
         } catch (_) { /* Missing ornament never prevents switching. */ }
       }));
-      if (!result.paper || !result.sidebar || !result.calendar) pictures.delete(id);
+      if (slots.some(pos=>!result[pos])) pictures.delete(id);
       return result;
     })());
     return pictures.get(id);
   }
   return {get,art,clear(){pictures.clear();definitions.clear();}};
 }
-return {entries,defaults,clone,registry};
+return {entries,defaults,clone,registry,orbitHomeSlots};

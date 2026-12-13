@@ -6,17 +6,19 @@
 
 Here & Yonder is the Obsidian vault I use to plan my day, keep a journal and collect ideas for writing. It’s open source, and the notes stay on your device as Markdown files.
 
-[`v1.0.0`](https://github.com/USTC0825HY/obsidian_Life_Management_System/releases/tag/v1.0.0)　`Obsidian 1.8.7+`
+[`v1.0.1`](https://github.com/USTC0825HY/obsidian_Life_Management_System/releases/tag/v1.0.1)　`Obsidian 1.8.7+`
 
-**[Try the demo vault](https://github.com/USTC0825HY/obsidian_Life_Management_System/releases/download/v1.0.0/Here-and-Yonder-Demo-v1.0.zip)** · **[Start with an empty vault](https://github.com/USTC0825HY/obsidian_Life_Management_System/releases/download/v1.0.0/Here-and-Yonder-Clean-v1.0.zip)** · [Setup](#getting-started) · [Handbook in Chinese](docs/index.md)
+**[Try the demo vault](https://github.com/USTC0825HY/obsidian_Life_Management_System/releases/download/v1.0.1/Here-and-Yonder-Demo-v1.0.1.zip)** · **[Start with an empty vault](https://github.com/USTC0825HY/obsidian_Life_Management_System/releases/download/v1.0.1/Here-and-Yonder-Clean-v1.0.1.zip)** · [Setup](#getting-started) · [Handbook in Chinese](docs/index.md)
 
 Both downloads contain the same tools. The demo adds fictional entries to explore. Unzip either one and open the `vault` folder inside it in Obsidian.
 
-[![The Daily dashboard in Satellite dark mode, showing tasks, a linked training plan and a calendar](docs/images/home-daily.png)](docs/images/home-daily.png)
+[![The Daily dashboard in the dark version of Between Earth and Moon, showing tasks, a linked training plan and a calendar](docs/images/home-daily.png)](docs/images/home-daily.png)
 
 ## A quick tour
 
 In the demo, choose **训练示例** (training example), then **运动** (exercise). Open the training plan next to the task. The link at the bottom takes you to that day's journal. Return to Home to review the week or collect writing ideas. The full journal view requires [Dataview setup](docs/getting-started/installation.md).
+
+The clips show the previous header. The steps are unchanged.
 
 ![From Home to a workout plan, the daily schedule, a weekly review and the writing dashboard](docs/demos/overview.gif)
 
@@ -92,11 +94,11 @@ Click a week number in Calendar to open that week's note. Calendar asks before c
 
 ## Eleven themes
 
-Home above uses Satellite in dark mode. Memo uses Midnight. Both downloads start with Qingci. To match the first image, switch Obsidian to dark mode, click the palette and choose **卫星·宇宙**. You can choose a different palette on your phone.
+Both vaults open in Qingci. To get the night sky shown above, switch Obsidian to dark mode, click the palette and choose **地月之间** (Between Earth and Moon). On the Daily page, look for the Big Dipper on the left and the Moon above Earth on the right. The phone layout drops the star trails to give the title more room. The Memo screenshots use Midnight.
 
-| Qingci · light | Satellite · dark |
+| Qingci · light | Between Earth and Moon · dark |
 | --- | --- |
-| [![Qingci in light mode](docs/images/theme-qingci-light.png)](docs/images/theme-qingci-light.png) | [![Satellite in dark mode](docs/images/theme-satellite-dark.png)](docs/images/theme-satellite-dark.png) |
+| [![Qingci in light mode](docs/images/theme-qingci-light.png)](docs/images/theme-qingci-light.png) | [![Between Earth and Moon in dark mode](docs/images/theme-satellite-dark.png)](docs/images/theme-satellite-dark.png) |
 | Wisteria · light | Midnight · dark |
 | [![Wisteria in light mode](docs/images/theme-wisteria-light.png)](docs/images/theme-wisteria-light.png) | [![Midnight in dark mode](docs/images/theme-midnight-dark.png)](docs/images/theme-midnight-dark.png) |
 

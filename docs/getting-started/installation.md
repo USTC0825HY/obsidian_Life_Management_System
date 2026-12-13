@@ -4,10 +4,10 @@
 
 第一次试用，建议选体验版，解压到原有笔记库之外。两份下载都可以单独打开，不必先把文件复制进常用库。
 
-| v1.0.0 下载 | 打开后能看到什么 |
+| v1.0.1 下载 | 打开后能看到什么 |
 | --- | --- |
-| [示例体验版 · Demo](https://github.com/USTC0825HY/obsidian_Life_Management_System/releases/download/v1.0.0/Here-and-Yonder-Demo-v1.0.zip) | 有 2026 年 12 月的示例记录，可以点开综合训练的计划、对照日程、读随心记和周记。 |
-| [空白起步版 · Clean](https://github.com/USTC0825HY/obsidian_Life_Management_System/releases/download/v1.0.0/Here-and-Yonder-Clean-v1.0.zip) | 保留首页、插件、模板和默认配置。没有示例日记、训练计划和随心记，适合从今天开始写。 |
+| [示例体验版 · Demo](https://github.com/USTC0825HY/obsidian_Life_Management_System/releases/download/v1.0.1/Here-and-Yonder-Demo-v1.0.1.zip) | 有 2026 年 12 月的示例记录，可以点开综合训练的计划、对照日程、读随心记和周记。 |
+| [空白起步版 · Clean](https://github.com/USTC0825HY/obsidian_Life_Management_System/releases/download/v1.0.1/Here-and-Yonder-Clean-v1.0.1.zip) | 保留首页、插件、模板和默认配置。没有示例日记、训练计划和随心记，适合从今天开始写。 |
 
 如果已拿到 ZIP，直接从下一步开始。GitHub 的源代码归档和这里的两个下载入口用途不同，选版本时认准文件名里的 `Demo` 或 `Clean`。
 
@@ -58,6 +58,6 @@
 
 ## 换成演示图的颜色
 
-两版下载默认使用青瓷墨竹。在「设置 → 外观」选择深色，再点调色板，选「卫星·宇宙」。若日历仍保留原配色，在 Here·Yonder Calendar 设置中将配色改为「跟随 Here·Yonder」，明暗模式选择「跟随 Obsidian」。
+两版下载默认使用青瓷墨竹。在「设置 → 外观」选择深色，再点调色板，选「地月之间」。若日历仍保留原配色，在 Here·Yonder Calendar 设置中将配色改为「跟随 Here·Yonder」，明暗模式选择「跟随 Obsidian」。
 
 接下来可以[试一次日常记录](first-use.md)，或先读[数据保存和备份](../data-and-privacy.md)。

@@ -63,3 +63,18 @@ console.log("Home OK · 6 presets, 18 renderers, independent layouts, filters, u
   assert.deepEqual(items,["训练计划","更新后的计划"]);
   assert.equal(row.plan[0].text,"训练");
 }
+
+// The daily illustration follows preset identity, never a user-facing name.
+{
+  const render=read("scripts/diary-home/render.js");
+  const phone=read(".obsidian/snippets/qingci-ink.css");
+  assert.match(render,/shell\.dataset\.preset=p\.preset/);
+  assert.match(render,/artwork\?\.disconnect\(\)/);
+  assert.match(render,/art\.setAttribute\("aria-hidden","true"\)/);
+  assert.match(css,/\.hy-home-shell\[data-preset="daily"\] \.hy-home-stars/);
+  assert.match(css,/\.hy-home-dawn \{display:none\}/);
+  assert.match(css,/@media print\s*\{\s*\.hy-home-dawn/);
+  assert.match(phone,/body\.is-phone\[data-hu-decoration="orbit"\].*\.hy-home-dawn\[data-compact="on"\]/);
+  for (const slot of ["earth","satellite","satellite-compact","north","north-small","lunar"])
+    assert(css.includes("var(--hu-home-"+slot+",none)"),slot);
+}

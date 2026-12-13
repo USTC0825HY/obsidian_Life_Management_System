@@ -33,10 +33,15 @@ function paletteEngine(app,io) {
     const {def,id,images}=active;
     const p=prefsFor(doc,def,{...active.prefs,theme:id});
     const art=p.enabled&&!p.plain;
-    const common={"--hu-decoration":art&&p.paper&&images.paper||"none",
+    const common={"--hu-home-art-opacity":art&&p.paper&&p.art==="orbit"?p.opacity:0,
+      "--hu-decoration":art&&p.paper&&images.paper||"none",
       "--hu-side-art":art&&p.sidebar&&images.sidebar||"none",
       "--hu-calendar-art":art&&p.calendar&&images.calendar||"none",
       "--hu-art-opacity":p.opacity};
+    // The Home illustration follows the paper toggle, including custom palettes using orbit.
+    for(const slot of lib.orbitHomeSlots||[]) {
+      common["--hu-"+slot]=art&&p.paper&&p.art==="orbit"&&images[slot]||"none";
+    }
     const blocks=[],prefix="body[data-hu-theme]";
     const rule=(selector,map)=>selector+"{"+Object.entries(map).map(([k,v])=>k+":"+v).join(";")+"}";
     for(const mode of ["light","dark"]) {
