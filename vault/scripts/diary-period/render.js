@@ -64,6 +64,10 @@ return (async () => {
   };
 
   // ==================== DYNAMIC NAVIGATION RIBBON ====================
+  // The historical monthly template has no dynamic navigation block.
+  if (configApi?.identity && (kind === "monthly" ? section === "tasks" : section === "nav")) {
+    el(dv.container, "div", configApi.identity.verse.review, "yonder-verse yonder-review");
+  }
   if (section === "nav") {
     const bar = el(dv.container, "div", "", "diary-period-nav");
     const addLink = (label, path, fallbackCreate = null) => {
@@ -512,6 +516,54 @@ return (async () => {
         ] : null;
       }).filter(Boolean));
     }
+
+    // Group one resource with all its originating tasks, including skipped
+    // items. Work/sport lists overlap with todoTasks; never merge them again.
+    const links = app[Symbol.for("diaryos.diary.taskLinks.v1")];
+    if (!links?.render || !links.unique) return;
+    const resources = new Map();
+    for (const task of all) {
+      if (!task.links?.length) continue;
+      for (const link of links.unique(task.links)) {
+        const key = link.kind + ":" + link.target;
+        if (!resources.has(key)) resources.set(key, {link, sources: []});
+        resources.get(key).sources.push(task);
+      }
+    }
+    if (!resources.size) return;
+    const det = el(dv.container, "details", "", "diary-finance-details diary-period-task-links");
+    el(det, "summary", "关联资料（" + resources.size + " 项）");
+    // Keep large annual summaries cheap. Only resolve a destination when
+    // its list is visible, and refresh missing-file states on each re-open.
+    const list = el(det, "ul", "", "diary-carryover-list");
+    det.addEventListener("toggle", () => {
+      list.replaceChildren();
+      if (!det.open) return;
+      for (const {link, sources} of resources.values()) {
+        const item = el(list, "li", "", "diary-carryover-item");
+        links.render(item, [link], {sourcePath: sources[0].path, limit: 3});
+        for (const task of sources) {
+          const line = el(item, "div");
+          const source = el(line, "a", task.date);
+          source.href = "#";
+          source.title = "打开来源日记";
+          source.addEventListener("click", async e => {
+            e.preventDefault();
+            const file = app.vault.getAbstractFileByPath(task.path);
+            if (!file || file.children) {
+              source.textContent = task.date + "（来源已移动）";
+              return;
+            }
+            try {
+              await app.workspace.getLeaf(e.ctrlKey || e.metaKey ? "tab" : false).openFile(file);
+            } catch {
+              source.textContent = task.date + "（未能打开来源）";
+            }
+          });
+          el(line, "span", " · " + task.label);
+        }
+      }
+    });
     return;
   }
 

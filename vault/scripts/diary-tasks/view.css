@@ -606,7 +606,7 @@ button.diary-subtype-chip.is-status-canceled.is-active {
   opacity: 1;
 }
 
-/* HY Theme · 任务控件也用于日记首页、周期页与标签管理。 */
+/* Here·Yonder Theme · 任务控件也用于日记首页、周期页与标签管理。 */
 body[data-hu-theme] {
   --dt-accent: var(--hu-accent);
   --dt-ink: var(--hu-text);
@@ -630,3 +630,208 @@ body[data-hu-theme] :is(.diary-scope-tab, .diary-check-btn, .diary-primary-btn, 
   outline: 2px solid var(--hu-focus);
   outline-offset: 2px;
 }
+
+/* v2.6 · 待办关联资料。日历、日程与周期页共用资料标签。 */
+:is(.hy-tl-list, .hy-tl-editor) {
+  --tl-line: var(--hu-border, var(--background-modifier-border));
+  --tl-ink: var(--hu-text, var(--text-normal));
+  --tl-muted: var(--hu-muted, var(--text-muted));
+  --tl-link: var(--hu-link, var(--text-accent));
+  --tl-soft: var(--hu-accent-soft, var(--background-modifier-hover));
+  --tl-surface: var(--hu-surface-raised, var(--background-primary));
+  --tl-error: var(--hu-danger, var(--text-error));
+  min-width: 0;
+  max-width: 100%;
+  color: var(--tl-ink);
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+:is(.hy-tl-list, .hy-tl-editor) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 1.95em;
+  padding: 0.17em 0.6em;
+  border-radius: 0.65em;
+  border: 1px solid var(--tl-line);
+  background: var(--tl-surface);
+  color: var(--tl-ink);
+  font: inherit;
+  box-shadow: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+:is(.hy-tl-list, .hy-tl-editor) button:is(:hover, :focus-visible):not(:disabled) {
+  border-color: var(--tl-link);
+  background-color: var(--tl-soft);
+  color: var(--tl-link);
+}
+:is(.hy-tl-list, .hy-tl-editor) :is(button, input):focus-visible {
+  outline: 2px solid var(--hu-focus, var(--interactive-accent));
+  outline-offset: 1px;
+}
+.hy-tl-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em;
+  font-size: 0.85em;
+  cursor: default;
+}
+.hy-tl-list .hy-tl-pair {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+}
+.hy-tl-list button.hy-tl-chip {
+  max-width: min(17em, 100%);
+  color: var(--tl-link);
+  background: var(--tl-soft);
+  font-weight: 500;
+}
+.hy-tl-list .hy-tl-icon { flex: none; }
+.hy-tl-list .hy-tl-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hy-tl-list button.hy-tl-info {
+  flex: none;
+  padding-inline: 0.38em;
+  color: var(--tl-muted);
+}
+.hy-tl-list .hy-tl-pair .hy-tl-chip { border-radius: 0.65em 0 0 0.65em; }
+.hy-tl-list .hy-tl-pair .hy-tl-info { border-radius: 0 0.65em 0.65em 0; border-left: 0; }
+.hy-tl-list .hy-tl-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  flex-basis: 100%;
+  gap: 0.4em;
+  min-width: 0;
+  padding: 0.48em;
+  border-radius: 0.65em;
+  border: 1px solid var(--tl-line);
+  background: var(--tl-surface);
+  overflow-wrap: anywhere;
+}
+.hy-tl-list .hy-tl-path { flex: 1 1 14em; min-width: 0; user-select: text; }
+.hy-tl-list button.is-missing,
+.hy-tl-editor :is(.hy-tl-missing, .hy-tl-remove, [data-tone="error"]) { color: var(--tl-error); }
+.hy-tl-list button.is-missing { border-style: dashed; background: var(--hu-danger-soft, var(--background-secondary)); }
+
+.hy-tl-editor { font-size: 0.85em; }
+.hy-tl-editor.is-dragging { outline: 2px dashed var(--tl-link); outline-offset: 3px; }
+.hy-tl-editor :is(.hy-tl-bar, .hy-tl-quick, .hy-tl-actions, .hy-tl-head, .hy-tl-path) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45em;
+  min-width: 0;
+}
+.hy-tl-editor :is(.hy-tl-toggle, .hy-tl-preview) {
+  color: var(--tl-link);
+  background: transparent;
+  border-color: transparent;
+  padding-inline: 0.3em;
+}
+.hy-tl-editor button.hy-tl-toggle { font-weight: 600; }
+.hy-tl-editor .hy-tl-preview {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+.hy-tl-editor button.hy-tl-photos, .hy-tl-editor input.hy-tl-file,
+.hy-tl-editor .hy-tl-panel:not([open]), .hy-tl-editor :is(.hy-tl-summary, .hy-tl-message, .hy-tl-actions, .hy-tl-entries, .hy-tl-picker):empty {
+  display: none;
+}
+.hy-tl-editor .hy-tl-panel[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  box-sizing: border-box;
+  width: min(38rem, calc(100% - 32px));
+  max-width: 100%;
+  max-height: 80vh;
+  max-height: 80dvh;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--tl-line);
+  border-radius: 16px;
+  color: var(--tl-ink);
+  background: var(--hu-surface, var(--background-primary));
+  box-shadow: var(--hu-shadow, var(--shadow-l));
+  font-size: var(--font-ui-medium, 1rem);
+}
+.hy-tl-editor .hy-tl-panel::backdrop { background: var(--background-modifier-cover, rgb(0 0 0 / 30%)); }
+.hy-tl-editor .hy-tl-head {
+  justify-content: space-between;
+  padding: 0.8em 1em;
+  border-bottom: 1px solid var(--tl-line);
+}
+.hy-tl-editor button.hy-tl-primary {
+  color: var(--hu-on-accent, var(--text-on-accent));
+  background: var(--hu-accent, var(--interactive-accent));
+  border-color: transparent;
+  font-weight: 600;
+}
+.hy-tl-editor .hy-tl-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  gap: 0.8em;
+  min-height: 0;
+  padding: 1em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.hy-tl-editor :is(.hy-tl-path span, .hy-tl-original, .hy-tl-hint, .hy-tl-message) {
+  color: var(--tl-muted);
+  font-size: 0.91em;
+}
+.hy-tl-editor .hy-tl-path span { flex: 1 1 14em; min-width: 0; }
+.hy-tl-editor :is(.hy-tl-picker, .hy-tl-entries, .hy-tl-entry) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5em;
+  min-width: 0;
+}
+.hy-tl-editor :is(.hy-tl-picker, .hy-tl-entry) {
+  padding: 0.72em;
+  background: var(--hu-bg-secondary, var(--background-secondary));
+  border-radius: 10px;
+}
+.hy-tl-editor input.hy-tl-input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.2em;
+  height: auto;
+  box-sizing: border-box;
+  font-size: inherit;
+  color: var(--tl-ink);
+  background: var(--tl-surface);
+  border: 1px solid var(--tl-line);
+}
+.hy-tl-editor .hy-tl-actions input { flex: 1 1 12em; }
+.hy-tl-editor .hy-tl-actions button:disabled { opacity: 0.45; cursor: default; }
+.hy-tl-editor .hy-tl-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.28em;
+  max-height: 11em;
+  overflow-y: auto;
+  padding: 3px;
+}
+.hy-tl-editor .hy-tl-results button { justify-content: flex-start; text-align: left; }
+.hy-tl-editor .hy-tl-message[data-tone="error"] { color: var(--tl-error); }

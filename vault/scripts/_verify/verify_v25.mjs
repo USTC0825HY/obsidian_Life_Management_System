@@ -361,7 +361,7 @@ await new Function("dv", "input", planViewSrc)(makeDv(`日记/日记/${targetDat
 await new Function("dv", "input", planViewSrc)(makeDv(`日记/模块/办公室巡检/${targetDate} 办公室巡检.md`), { view: "detail" });
 console.log("OK Custom Diary Modules (table + 4-state checklist + Bento + detail rendering) verified.");
 
-// 6. Quick Memo: Thread Edit/Delete Bugfix & Custom Promote Directory/Filename
+// 6. Here·Yonder Memo: Thread Edit/Delete Bugfix & Custom Promote Directory/Filename
 const memoApi = new Function("app", memFiles.get("scripts/diary-memo/data.js").content)(mockApp);
 await memoApi.ensureSharedConfig();
 const createdMemo = await memoApi.addMemo({
@@ -401,7 +401,7 @@ assert.ok(memFiles.get(promoted.path).content.includes("第一条延伸思路（
 
 const dirs = memoApi.listVaultFolders("自定义");
 assert.ok(dirs.includes(customDir), "listVaultFolders must discover newly created folders");
-console.log("OK Quick-Memo thread edit/delete + custom directory/filename promote verified.");
+console.log("OK Here·Yonder Memo thread edit/delete + custom directory/filename promote verified.");
 
 // 7. Full-row Schedule Editor + Auto-growing Textarea UI Regression
 const schedDv = makeDv(`日记/日记/${targetDate}.md`);

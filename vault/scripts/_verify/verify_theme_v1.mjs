@@ -1,5 +1,5 @@
 // From the vault root: node scripts/_verify/verify_theme_v1.mjs
-// No user settings, notes or browser storage are opened. The adapter below can
+// No personal entries, settings or browser storage are opened. The adapter below can
 // only serve the listed runtime modules and published presentation assets.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -29,7 +29,7 @@ const integrations = [
 const allowed = new Set([
   plugin + "manifest.json", plugin + "main.js", plugin + "styles.css",
   snippets + "qingci-ink.css", "scripts/diary-calendar/themes.js", calendar + "styles.css",
-  ...assets, ...themes, ...code, ...integrations
+  "scripts/diary-shared/config.js", "日记/00_日记中心.md", ...assets, ...themes, ...code, ...integrations
 ]);
 function read(path) {
   assert.ok(allowed.has(path), "Unexpected file request outside the static theme distribution");
@@ -46,6 +46,8 @@ function load(path) {
 for (const path of code.slice(0, 3)) Object.assign(lib, new Function("lib", load(path))(lib));
 const manifest = JSON.parse(read(plugin + "manifest.json"));
 assert.equal(manifest.id, "hy-theme");
+assert.equal(manifest.name, "Here·Yonder Theme");
+assert.equal(manifest.author, "Here & Yonder");
 assert.equal(manifest.isDesktopOnly, false);
 const main = load(plugin + "main.js");
 assert.deepEqual(lib.entries.map(t => t.id).sort(), [...ids].sort());
@@ -94,7 +96,7 @@ for (const id of ids) {
     assert.doesNotMatch(Object.values(vars).join(" "), /undefined|NaN|url\s*\(/);
   }
 }
-console.log("OK HY Theme distribution,", assets.length, "local SVGs and", 2 * ids.length, "light/dark palettes");
+console.log("OK Here·Yonder Theme distribution,", assets.length, "local SVGs and", 2 * ids.length, "light/dark palettes");
 
 const original = lib.parseTheme(read(themes[0]));
 for (const mutate of [
@@ -483,7 +485,7 @@ console.log("OK colour bridge, diary integrations, phone typography and calendar
 const engineOnly = process.argv.includes("--engine-only");
 {
   const {app, memory, io, doc} = host();
-  const events = new Map(), commands = new Map(), icons = new Set(), notices = [];
+  const events = new Map(), names = new Map(), commands = new Map(), icons = new Set(), notices = [];
   const existing = fakeDocument(true), opened = fakeDocument();
   const settingsWindow = fakeDocument();
   const native = {active:doc, interval:null, setInterval(fn,ms) {
@@ -502,9 +504,10 @@ const engineOnly = process.argv.includes("--engine-only");
     registerEvent() {}
     registerInterval(handle) {assert.equal(handle,1);}
     registerDomEvent(target, name, fn) { assert.equal(target, doc); events.set(name, fn); }
-    addCommand(command) { commands.set(command.id, command.callback); }
+    addCommand(command) { commands.set(command.id, command.callback); names.set(command.id, command.name); }
     addSettingTab(tab) { assert.equal(typeof tab.display, "function"); }
-    addRibbonIcon() {
+    addRibbonIcon(_icon, title) {
+      assert.equal(title, "主题中心");
       const icon = {remove:() => icons.delete(icon)};
       icons.add(icon);
       return icon;
@@ -522,6 +525,10 @@ const engineOnly = process.argv.includes("--engine-only");
   const p = new mod.exports();
   await p.onload();
   assert.equal(notices.length, 0, "Plugin startup failed");
+  assert.equal(names.get("open"), "打开主题中心");
+  assert.equal(names.get("next"), "切换到下一主题");
+  assert.equal(names.get("favorites"), "切换收藏主题");
+  assert.equal(names.get("qingci"), "恢复青瓷墨竹");
   assert.equal(icons.size, 1);
   assert.equal(existing.sheet(), doc.sheet());
   for (const id of ["open","next","previous","favorites","decoration","plain","qingci","edit","shared"]) {
@@ -642,3 +649,17 @@ if (!engineOnly) {
   e.stop();
   console.log("OK editor preview, cancel, low contrast rejection, copy and definition-only export");
 }
+
+// Check the bookplate and all four public display names without loading a note.
+const {identity} = new Function("app",read("scripts/diary-shared/config.js"))({});
+assert.deepEqual(Object.keys(identity.verse).sort(),["calendar","daily","draft","home","memo","review"]);
+assert.equal(new Set(Object.values(identity.verse)).size,6);
+assert.equal(identity.verse.home,"落笔记朝夕，举目望星河。");
+assert.equal(identity.theme,manifest.name);
+const dashboardSource=read("日记/00_日记中心.md");
+assert.equal((dashboardSource.match(/\.titlePage\(masthead\)/g)||[]).length,1,"one title per dashboard");
+for (const part of ["theme","calendar","memo","reminder"]) assert.ok(identity[part].startsWith("Here·Yonder "));
+assert.deepEqual(lib.entries.filter(row=>row.motto).map(row=>row.motto),["红专并进，理实交融。","忠诚博雅，朴实刚毅。"]);
+for (const key of ["latin","heading","verse"]) assert.ok(ink.includes("--yonder-font-"+key));
+assert.match(calCss,/hy-cal-short-name/);
+console.log("OK six view captions, campus mottos, typefaces and compact label");

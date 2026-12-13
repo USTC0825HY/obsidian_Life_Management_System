@@ -19,6 +19,18 @@ return (async () => {
   }
   const configApi = app[cfgSym] || null;
   const tagUi = app[uiSym] || null;
+  let linkApi, linkUi;
+  if (diary?.ensureTaskLinks) {
+    try {
+      linkApi = await diary.ensureTaskLinks();
+      const file = app.vault.getAbstractFileByPath("scripts/diary-shared/task-links-ui.js");
+      if (file && linkApi) {
+        linkUi = new Function("app", "api", await app.vault.cachedRead(file))(app, linkApi);
+      }
+    } catch {
+      // Keep the original task editor available during an incomplete upgrade.
+    }
+  }
 
   const states = app[Symbol.for("diaryos.diary.task.controls.v23")] ??= new WeakMap();
   if (!states.has(dv.container)) {
@@ -47,9 +59,12 @@ return (async () => {
     });
   }
   const state = states.get(dv.container);
+  state.addLinks ??= {};
+  state.editors ??= new Map();
   const panel = make(dv.container, "section", "", "diary-task-panel");
   const status = make(panel, "p", state.message || "", "diary-task-status");
   status.setAttribute("role", "status");
+  if (diary?.ensureTaskLinks && !linkUi) showMessage("关联资料暂不可用，请检查 diary-shared 里的两个 task-links 脚本。", true);
   const content = make(panel, "div");
   const pageSize = 12;
   let rows = [];
@@ -72,7 +87,22 @@ return (async () => {
   }
 
   function taskKey(task) {
-    return `${task.path}:${task.line}:${task.raw}`;
+    // A copied checkbox may have retained another row's ID. Drafts belong to
+    // the exact source row captured by the editor, including its original text.
+    return `${task.path}:${task.line}:${task.sameTextRows ?? ""}:${task.raw}`;
+  }
+
+  function canEdit(task) {
+    if (!task.taskId || !rows.some(row => row.path === task.path &&
+        row.taskId === task.taskId && row.line !== task.line)) return true;
+    showMessage("这篇日记有重复的待办块 ID，请先在源码中修正，再刷新待办。", true);
+    return false;
+  }
+
+  function finishEdit() {
+    state.editors.delete(state.editingKey);
+    state.editingKey = null;
+    state.editDraft = null;
   }
 
   async function reload() {
@@ -199,6 +229,7 @@ return (async () => {
   }
 
   function startEditTask(task) {
+    if (state.saving || !canEdit(task)) return;
     const rawTags = Array.isArray(task.tags) && task.tags.length
       ? task.tags.map(t => ({
         domain: t.domain === "other" ? "life" : (t.domain || "work"),
@@ -207,7 +238,8 @@ return (async () => {
       : [{ domain: task.domain === "other" ? "life" : (task.domain || "work"), subtype: task.subtype || "" }];
     const domId = rawTags[0].domain;
     state.editingKey = taskKey(task);
-    state.editDraft = {
+    state.editDraft = state.editors.get(state.editingKey) ?? {
+      links: (task.links || []).map(link => ({ ...link })),
       status: task.status || (task.completed ? "done" : "todo"),
       domain: domId,
       subtype: rawTags[0].subtype,
@@ -220,6 +252,7 @@ return (async () => {
       manageOpen: false,
       title: task.label || ""
     };
+    state.editors.set(state.editingKey, state.editDraft);
     draw();
   }
 
@@ -256,13 +289,14 @@ return (async () => {
     // 4. Full-width Title textarea + Save / Cancel
     let saveBtn;
     const submitEdit = async () => {
-      if (state.saving) return;
+      if (state.saving || !canEdit(task)) return;
       const cleanTitle = String(inputEl.value ?? "").replace(/[\r\n]+/g, " ").trim();
       if (!cleanTitle) {
         inputEl.focus();
         return;
       }
       state.saving = true;
+      editor.inert = true;
       if (saveBtn) saveBtn.disabled = true;
       try {
         const finalTags = tagUi?.normalizeSelectedTags
@@ -277,16 +311,17 @@ return (async () => {
           domain: finalTags[0]?.domain,
           subtype: finalTags[0]?.subtype || "",
           priority: draft.priority,
-          project: hasWorkTag ? draft.project : ""
+          project: hasWorkTag ? draft.project : "",
+          ...await linkUi?.patch(draft, task.date)
         });
-        state.editingKey = null;
-        state.editDraft = null;
-        showMessage("已更新待办标签与内容。");
+        finishEdit();
+        showMessage("已更新待办。");
         await reload();
       } catch (err) {
         showMessage(err.message, true);
       } finally {
         state.saving = false;
+        editor.inert = false;
         if (saveBtn) saveBtn.disabled = false;
       }
     };
@@ -300,8 +335,7 @@ return (async () => {
           onInput: val => { draft.title = val; },
           onSubmit: () => submitEdit(),
           onEscape: () => {
-            state.editingKey = null;
-            state.editDraft = null;
+            finishEdit();
             draw();
           }
         })
@@ -314,6 +348,7 @@ return (async () => {
           return ta;
         })();
 
+    linkUi?.mount(editor, draft, { date: task.date, sourcePath: task.path });
     const inputRow = make(editor, "div", "", "diary-sched-input-row is-textarea-actions");
     make(inputRow, "span", "Enter 保存 · Shift+Enter 换行 · Esc 取消", "diary-sched-editor-hint");
     const btnGroup = make(inputRow, "div", "", "diary-sched-action-btns");
@@ -322,8 +357,7 @@ return (async () => {
     const cancelBtn = make(btnGroup, "button", "取消", "diary-ghost-btn");
     cancelBtn.type = "button";
     cancelBtn.addEventListener("click", () => {
-      state.editingKey = null;
-      state.editDraft = null;
+      finishEdit();
       draw();
     });
 
@@ -449,6 +483,8 @@ return (async () => {
             if (tasks.setStatus) await tasks.setStatus(task, "done");
             else await tasks.setCompleted(task, true);
             await reload();
+          } catch (err) {
+            showMessage(err.message, true);
           } finally {
             pBadge.disabled = false;
           }
@@ -457,6 +493,7 @@ return (async () => {
         make(label, "span", "已略过", "diary-badge is-muted");
       }
 
+      if (task.links?.length) linkApi?.render(label, task.links, { sourcePath: task.path, limit: 3 });
       const meta = make(item, "span", "", "diary-task-meta");
       if (task.project) make(meta, "span", task.project, "diary-badge is-project");
       if (task.priority) {
@@ -473,13 +510,15 @@ return (async () => {
             if (tasks.setStatus) await tasks.setStatus(task, "done");
             else await tasks.setCompleted(task, true);
             await reload();
+          } catch (err) {
+            showMessage(err.message, true);
           } finally {
             quickDone.disabled = false;
           }
         });
       }
 
-      if (options.schedulable && diary?.addScheduleItem) {
+      if (options.schedulable && diary?.scheduleTask) {
         const schedGroup = make(meta, "span", "", "diary-task-sched-btns");
         for (const [shortLbl, fullPeriod] of [["+早", "上午"], ["+午", "下午"], ["+晚", "晚上"]]) {
           const sBtn = make(schedGroup, "button", shortLbl, "diary-sched-icon-btn is-accent");
@@ -488,17 +527,9 @@ return (async () => {
           sBtn.addEventListener("click", async () => {
             sBtn.disabled = true;
             try {
-              const schedTags = Array.isArray(task.tags) && task.tags.length
-                ? task.tags.map(t => ({ domain: t.domain === "other" ? "life" : t.domain, subtype: t.subtype || "" }))
-                : [{ domain: task.domain === "other" ? "life" : (task.domain || "work"), subtype: task.subtype || "" }];
-              await diary.addScheduleItem(date, fullPeriod, "plan", {
-                tags: schedTags,
-                hashTags: task.hashTags || [],
-                domain: schedTags[0]?.domain,
-                subtype: schedTags[0]?.subtype || "",
-                text: task.label
-              });
-              showMessage(`已自动编号排入「${fullPeriod} · 计划安排」`);
+              const { added } = await diary.scheduleTask(date, fullPeriod, task);
+              showMessage(added ? `已自动编号排入「${fullPeriod} · 计划安排」` : `这项待办已在${fullPeriod}的计划中。`);
+              await reload();
             } catch (err) {
               showMessage(err.message, true);
             } finally {
@@ -511,7 +542,7 @@ return (async () => {
       if (options.editable && tasks.updateTask) {
         const editBtn = make(meta, "button", "✎", "diary-sched-icon-btn");
         editBtn.type = "button";
-        editBtn.title = "修改任务类型标签或标题";
+        editBtn.title = "编辑待办、标签和关联资料";
         editBtn.addEventListener("click", () => startEditTask(task));
       }
 
@@ -523,6 +554,7 @@ return (async () => {
           delBtn.disabled = true;
           try {
             await tasks.removeTask(task);
+            state.editors.delete(taskKey(task));
             showMessage("已删除待办事项。");
             await reload();
           } catch (err) {
@@ -660,7 +692,7 @@ return (async () => {
       });
     }
 
-    if (opts.allowScheduleSync && diary?.addScheduleItem) {
+    if (opts.allowScheduleSync && diary?.scheduleTask) {
       const syncRow = make(form, "div", "", "diary-type-row");
       make(syncRow, "span", "排程", "diary-type-label");
       const syncChips = make(syncRow, "div", "", "diary-type-chips");
@@ -695,6 +727,7 @@ return (async () => {
         return;
       }
       state.saving = true;
+      form.inert = true;
       if (submitBtn) submitBtn.disabled = true;
       showMessage("");
       try {
@@ -702,6 +735,7 @@ return (async () => {
           ? tagUi.normalizeSelectedTags(picker.selectedTags, false, lockedDomain || "work")
           : [{ domain: lockedDomain || "work", subtype: "" }];
         const hasWork = finalTags.some(t => t.domain === "work");
+        const syncedPeriod = opts.allowScheduleSync ? state.addSchedulePeriod : "";
         await tasks.addTask(date, {
           title: clean,
           tags: finalTags,
@@ -709,18 +743,11 @@ return (async () => {
           domain: finalTags[0]?.domain || "work",
           subtype: finalTags[0]?.subtype || "",
           priority: picker.priority || "",
-          project: hasWork ? (picker.project || "") : ""
+          project: hasWork ? (picker.project || "") : "",
+          schedulePeriod: syncedPeriod,
+          ...await linkUi?.patch(state.addLinks, date)
         });
-        const syncedPeriod = opts.allowScheduleSync ? state.addSchedulePeriod : "";
-        if (syncedPeriod && diary?.addScheduleItem) {
-          await diary.addScheduleItem(date, syncedPeriod, "plan", {
-            tags: finalTags,
-            hashTags: picker.selectedHashTags || [],
-            domain: finalTags[0]?.domain,
-            subtype: finalTags[0]?.subtype || "",
-            text: clean
-          });
-        }
+        state.addLinks = {};
         state.draft = "";
         state.focusAddInput = true;
         showMessage(syncedPeriod ? `已添加待办并自动编号排入「${syncedPeriod} · 计划安排」` : `已添加 ${tagPreview} 待办事项`);
@@ -729,6 +756,7 @@ return (async () => {
         showMessage(error.message, true);
       } finally {
         state.saving = false;
+        form.inert = false;
         if (submitBtn) submitBtn.disabled = false;
       }
     };
@@ -750,6 +778,7 @@ return (async () => {
           return ta;
         })();
 
+    linkUi?.mount(form, state.addLinks, { date, sourcePath: "日记/日记/" + date + ".md" });
     const row4 = make(form, "div", "", "diary-sched-input-row is-textarea-actions");
     make(row4, "span", "Enter 添加 · Shift+Enter 换行", "diary-sched-editor-hint");
     const btnGroup = make(row4, "div", "", "diary-sched-action-btns");
@@ -772,6 +801,17 @@ return (async () => {
   }
 
   function dailyView(today, earlier) {
+    if (configApi?.identity) {
+      // In reading mode reuse the date block. Do not modify CodeMirror's document.
+      const page = dv.container.closest?.(".markdown-preview-view.diary-plan");
+      const nav = page?.querySelector?.('.callout[data-callout="summary"]');
+      const caption = make(content, "div", configApi.identity.verse.daily, "yonder-verse yonder-day");
+      if (nav && !nav.closest(".markdown-embed") && nav.parentElement) {
+        const old = nav.parentElement.querySelector(":scope > .yonder-day");
+        if (old) old.remove();
+        nav.after(caption);
+      }
+    }
     const strip = make(content, "div", "", "diary-daily-pill-strip");
     if (today.length) {
       const activeToday = today.filter(t => !t.canceled);

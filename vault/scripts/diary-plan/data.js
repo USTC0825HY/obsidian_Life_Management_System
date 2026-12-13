@@ -94,7 +94,40 @@ function syncFromSharedConfig() {
   }
 }
 
+const taskLinksSym = Symbol.for("diaryos.diary.taskLinks.v1");
+const taskLinks = () => app[taskLinksSym] || null;
+
+async function ensureTaskLinks() {
+  const file = app.vault.getAbstractFileByPath("scripts/diary-shared/task-links.js");
+  if (!file) {
+    if (shared.linkLoad) {
+      delete shared.linkLoad;
+      delete app[taskLinksSym];
+    }
+    return taskLinks();
+  }
+  const stamp = String(file.stat?.mtime || 0) + ":" + (file.stat?.size || 0);
+  if (shared.linkLoad?.stamp === stamp) return shared.linkLoad.promise;
+  const load = {stamp};
+  shared.linkLoad = load;
+  load.promise = Promise.resolve().then(async () => {
+    const src = await app.vault.cachedRead(file);
+    const api = new Function("app", src)(app);
+    if (shared.linkLoad !== load) return taskLinks();
+    app[taskLinksSym] = api;
+    return api;
+  }).catch(() => {
+    if (shared.linkLoad === load) {
+      delete shared.linkLoad;
+      delete app[taskLinksSym];
+    }
+    return taskLinks();
+  });
+  return load.promise;
+}
+
 async function ensureSharedConfig() {
+  await ensureTaskLinks();
   const cfgFile = app.vault.getAbstractFileByPath("scripts/diary-shared/config.js");
   if (cfgFile) {
     const stamp = `${cfgFile.stat?.mtime || 0}:${cfgFile.stat?.size || 0}`;
@@ -170,7 +203,9 @@ function formatScheduleTags(tags = [], hashTags = []) {
 }
 
 function parseScheduleItem(rawSegment) {
-  let rest = String(rawSegment ?? "").trim();
+  const raw = String(rawSegment ?? "").trim();
+  const {text, sourceTaskId = ""} = taskLinks()?.parseSource(raw) ?? {text: raw};
+  let rest = text;
   if (!rest) return null;
   // Strip leading list marker / numbering like "1. ", "2、", "1.完成..." without breaking decimals like "3.5 km"
   rest = rest.replace(/^\s*(?:[-*+]\s+|\(\d+\)\s*|\d+[、)]\s*|\d+\.(?:\s+|(?=[\[\u4e00-\u9fa5A-Za-z【])))/, "").trim();
@@ -187,6 +222,7 @@ function parseScheduleItem(rawSegment) {
       subtype: parsed.subtype || "",
       tags: parsed.tags || [],
       hashTags: parsed.hashTags || [],
+      sourceTaskId,
       text: parsed.label
     };
   }
@@ -215,6 +251,7 @@ function parseScheduleItem(rawSegment) {
     subtype: first.subtype,
     tags,
     hashTags: [],
+    sourceTaskId,
     text: rest
   };
 }
@@ -228,7 +265,9 @@ function parseSchedule(markdown) {
     .split(/\r?\n/)
     .map(l => l.replace(/^\s*>\s?/, "").trim())
     .filter(l => !/^\[![^\]]+\]/.test(l));
-  const rows = tableRows(unquotedLines.join("\n"));
+  // Only schedule tables accept manually typed wiki aliases with an unescaped pipe.
+  const rows = tableRows(unquotedLines.join("\n").replace(/\[\[[^\[\]\r\n]*\]\]/g,
+    token => token.replace(/(?<!\\)\|/g, "\\|")));
 
   const map = {
     上午: {period: "上午", plan: [], actual: []},
@@ -270,13 +309,15 @@ function serializeScheduleRows(map, quotePrefix = "") {
         hashTags: Array.isArray(it.hashTags) ? it.hashTags : [],
         domain: tagsArr[0]?.domain || "",
         subtype: tagsArr[0]?.subtype || "",
-        text: String(it.text ?? "").replace(/[\r\n]+/g, " ").replace(/\|/g, "\\|").trim()
+        sourceTaskId: it.sourceTaskId || "",
+        text: String(it.text ?? "").replace(/[\r\n]+/g, " ").trim()
       };
     })
     .filter(it => it.text)
     .map((it, idx) => {
       const tag = formatScheduleTags(it.tags, it.hashTags);
-      return `${idx + 1}. ${tag ? tag + " " : ""}${it.text}`;
+      const value = it.sourceTaskId ? taskLinks().withSource(it.text, it.sourceTaskId) : it.text;
+      return `${idx + 1}. ${tag ? tag + " " : ""}${value.replace(/(?<!\\)\|/g, "\\|")}`;
     });
 
   const out = [
@@ -293,76 +334,123 @@ function serializeScheduleRows(map, quotePrefix = "") {
   return out;
 }
 
+function rewriteSchedule(current, mutator) {
+  if (!taskLinks() && current.includes("<!--hy-from:")) {
+    throw new Error("请先恢复关联资料组件，以免覆盖日程来源。");
+  }
+  const newline = current.includes("\r\n") ? "\r\n" : "\n";
+  const parsed = parseSchedule(current);
+  if (mutator(parsed.map) === false) return current;
+
+  const lines = current.split(/\r?\n/);
+  const hStart = lines.findIndex(l => isHeading(l, "今日日程"));
+  if (hStart < 0) throw new Error("当日日记缺少「## 今日日程」章节。");
+  let hEnd = lines.findIndex((l, i) => i > hStart && /^##? /.test(l));
+  if (hEnd < 0) hEnd = lines.length;
+
+  // 1. Check for quoted callout table (> [!note]- / > [!schedule]-) inside ## 今日日程
+  let fence = "";
+  let quotedTableStart = -1;
+  let quotedTableEnd = -1;
+  let plainTableStart = -1;
+  let plainTableEnd = -1;
+
+  for (let i = hStart + 1; i < hEnd; i++) {
+    const raw = lines[i];
+    const trimmed = raw.trim();
+    const fm = /^([`~]{3,})/.exec(trimmed);
+    if (fence) {
+      if (fm && fm[1].startsWith(fence)) fence = "";
+      continue;
+    }
+    if (fm) { fence = fm[1]; continue; }
+
+    if (/^>\s*\|.*\|$/.test(trimmed)) {
+      if (quotedTableStart < 0) quotedTableStart = i;
+      if (quotedTableEnd < 0 || quotedTableEnd === i) quotedTableEnd = i + 1;
+    }
+
+    if (/^\|.*\|$/.test(trimmed)) {
+      if (plainTableStart < 0) plainTableStart = i;
+      if (plainTableEnd < 0 || plainTableEnd === i) plainTableEnd = i + 1;
+    }
+  }
+
+  if (quotedTableStart >= 0) {
+    const nextRows = serializeScheduleRows(parsed.map, "> ");
+    lines.splice(quotedTableStart, quotedTableEnd - quotedTableStart, ...nextRows);
+    return lines.join(newline);
+  }
+
+  if (plainTableStart >= 0) {
+    const nextRows = serializeScheduleRows(parsed.map, "");
+    lines.splice(plainTableStart, plainTableEnd - plainTableStart, ...nextRows);
+    return lines.join(newline);
+  }
+
+  let insertAt = hEnd;
+  while (insertAt > hStart + 1 && !lines[insertAt - 1].trim()) insertAt--;
+  const calloutBlock = [
+    "",
+    "> [!note]- 日程源码表（自动维护序号与换行，亦可直接编辑）",
+    ...serializeScheduleRows(parsed.map, "> ")
+  ];
+  lines.splice(insertAt, 0, ...calloutBlock);
+  return lines.join(newline);
+}
+
+function notifySchedule(date) {
+  if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
+    const EventType = window.CustomEvent || globalThis.CustomEvent;
+    if (EventType) window.dispatchEvent(new EventType("diaryos-schedule-updated", {detail: {date}}));
+  }
+}
+
 async function mutateSchedule(date, mutator) {
   if (!validDate(date)) throw new Error("无效日期：" + date);
   const file = app.vault.getAbstractFileByPath(dailyPath(date));
   if (!file) throw new Error("找不到当日主日记：" + dailyPath(date));
 
+  await ensureTaskLinks();
+  let changed = false;
   await app.vault.process(file, current => {
-    const newline = current.includes("\r\n") ? "\r\n" : "\n";
-    const parsed = parseSchedule(current);
-    mutator(parsed.map);
-
-    const lines = current.split(/\r?\n/);
-    const hStart = lines.findIndex(l => isHeading(l, "今日日程"));
-    if (hStart < 0) throw new Error("当日日记缺少「## 今日日程」章节。");
-    let hEnd = lines.findIndex((l, i) => i > hStart && /^##? /.test(l));
-    if (hEnd < 0) hEnd = lines.length;
-
-    // 1. Check for quoted callout table (> [!note]- / > [!schedule]-) inside ## 今日日程
-    let fence = "";
-    let quotedTableStart = -1;
-    let quotedTableEnd = -1;
-    let plainTableStart = -1;
-    let plainTableEnd = -1;
-
-    for (let i = hStart + 1; i < hEnd; i++) {
-      const raw = lines[i];
-      const trimmed = raw.trim();
-      const fm = /^([`~]{3,})/.exec(trimmed);
-      if (fence) {
-        if (fm && fm[1].startsWith(fence)) fence = "";
-        continue;
-      }
-      if (fm) { fence = fm[1]; continue; }
-
-      if (/^>\s*\|.*\|$/.test(trimmed)) {
-        if (quotedTableStart < 0) quotedTableStart = i;
-        if (quotedTableEnd < 0 || quotedTableEnd === i) quotedTableEnd = i + 1;
-      }
-
-      if (/^\|.*\|$/.test(trimmed)) {
-        if (plainTableStart < 0) plainTableStart = i;
-        if (plainTableEnd < 0 || plainTableEnd === i) plainTableEnd = i + 1;
-      }
-    }
-
-    if (quotedTableStart >= 0) {
-      const nextRows = serializeScheduleRows(parsed.map, "> ");
-      lines.splice(quotedTableStart, quotedTableEnd - quotedTableStart, ...nextRows);
-      return lines.join(newline);
-    }
-
-    if (plainTableStart >= 0) {
-      const nextRows = serializeScheduleRows(parsed.map, "");
-      lines.splice(plainTableStart, plainTableEnd - plainTableStart, ...nextRows);
-      return lines.join(newline);
-    }
-
-    let insertAt = hEnd;
-    while (insertAt > hStart + 1 && !lines[insertAt - 1].trim()) insertAt--;
-    const calloutBlock = [
-      "",
-      "> [!note]- 日程源码表（自动维护序号与换行，亦可直接编辑）",
-      ...serializeScheduleRows(parsed.map, "> ")
-    ];
-    lines.splice(insertAt, 0, ...calloutBlock);
-    return lines.join(newline);
+    const updated = rewriteSchedule(current, mutator);
+    changed = current !== updated;
+    return updated;
   });
+  if (changed) notifySchedule(date);
+  return changed;
+}
 
-  if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
-    window.dispatchEvent(new CustomEvent("diaryos-schedule-updated", {detail: {date}}));
+// A manual row and two tasks with the same caption are distinct. Actual
+// progress can have several entries, while a plan is unique per source/period.
+function appendItem(map, period, col, item, once = false) {
+  const rows = map[period][col];
+  if (item.sourceTaskId && rows.some(row => row.sourceTaskId === item.sourceTaskId &&
+      (col === "plan" || (once && row.text === item.text)))) return false;
+  rows.push(item);
+  return true;
+}
+
+function appendTaskPlan(current, period, task) {
+  if (!schedulePeriods.includes(period)) throw new Error("时段须为 上午 / 下午 / 晚上");
+  if (!task.taskId || !taskLinks()) throw new Error("未能确认来源待办。");
+  const tags = (task.tags?.length ? task.tags : [task]).map(t => ({
+    domain: t.domain === "other" ? "life" : t.domain || "work",
+    subtype: t.subtype || ""
+  }));
+  const item = {tags, hashTags: task.hashTags || [], text: task.label, sourceTaskId: task.taskId};
+  const text = rewriteSchedule(current, map => appendItem(map, period, "plan", item));
+  return {text, added: text !== current};
+}
+
+async function scheduleTask(date, period, task) {
+  if (!validDate(date) || task?.date !== date || task?.path !== dailyPath(date)) {
+    throw new Error("只能排入来源待办所属的主日记。");
   }
+  if (!schedulePeriods.includes(period)) throw new Error("时段须为 上午 / 下午 / 晚上");
+  const tasks = await taskData();
+  return tasks.scheduleTask(task, period);
 }
 
 async function addScheduleItem(date, period, column, item) {
@@ -388,16 +476,19 @@ async function addScheduleItem(date, period, column, item) {
       : (parsed.tags || []));
   const hashTags = [...new Set([...(parsed.hashTags || []), ...(Array.isArray(item?.hashTags) ? item.hashTags : [])])];
   const first = resolvedTags[0] || { domain: "", domainLabel: "", subtype: "" };
-  await mutateSchedule(date, map => {
-    map[period][col].push({
-      domain: first.domain,
-      domainLabel: first.domainLabel,
-      subtype: first.subtype,
-      tags: resolvedTags,
-      hashTags,
-      text: parsed.text
-    });
-  });
+  const sourceTaskId = item?.sourceTaskId || parsed.sourceTaskId || "";
+  if (sourceTaskId && (!taskLinks() || !/^[A-Za-z0-9-]+$/.test(sourceTaskId))) {
+    throw new Error("日程来源不可用，请检查关联资料组件。");
+  }
+  return mutateSchedule(date, map => appendItem(map, period, col, {
+    domain: first.domain,
+    domainLabel: first.domainLabel,
+    subtype: first.subtype,
+    tags: resolvedTags,
+    hashTags,
+    sourceTaskId,
+    text: parsed.text
+  }, Boolean(item?.once)));
 }
 
 function normalizeKey(key) {
@@ -520,10 +611,12 @@ async function taskData() {
   await ensureSharedConfig();
   const file = app.vault.getAbstractFileByPath("scripts/diary-tasks/data.js");
   if (!file) throw new Error("缺少日记待办脚本 data.js");
-  const version = file.stat.mtime + ":" + file.stat.size;
+  const planScript = app.vault.getAbstractFileByPath("scripts/diary-plan/data.js");
+  const version = [file, planScript].map(f => f?.stat?.mtime + ":" + f?.stat?.size).join("|");
   if (shared.tasks?.version !== version) {
     const promise = app.vault.cachedRead(file).then(source =>
-      new Function("app", "validDate", "dailyLayout", "dailyPath", source)(app, validDate, dailyLayout, dailyPath));
+      new Function("app", "validDate", "dailyLayout", "dailyPath", "scheduleBridge", source)(
+        app, validDate, dailyLayout, dailyPath, {append: appendTaskPlan, notify: notifySchedule}));
     shared.tasks = {version, promise};
     promise.catch(() => { if (shared.tasks?.promise === promise) delete shared.tasks; });
   }
@@ -1229,6 +1322,8 @@ return {
   customModuleDefs,
   customModuleDef,
   ensureSharedConfig,
+  ensureTaskLinks,
+  scheduleTask,
   sharedConfig: sharedCfg,
   workProjects,
   sportPresets,

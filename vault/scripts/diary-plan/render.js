@@ -112,6 +112,9 @@ return (async () => {
 
     let scheduleData = {periods: [], map: {}};
     let todayTodos = [];
+    let sourcesById = new Map();
+    let linkApi = null;
+    let request = 0;
     let busy = false;
 
     const setToast = (msg, isError = false) => {
@@ -122,19 +125,27 @@ return (async () => {
 
     const loadAndDraw = async () => {
       if (!mount.isConnected) return;
+      const revision = ++request;
       const prevH = boardHost.offsetHeight || 0;
       if (boardHost.style && prevH > 0) boardHost.style.minHeight = `${prevH}px`;
       try {
-        const [rawMd, taskList] = await Promise.all([
+        // Resolve both columns and attachments from one canonical note snapshot.
+        const [rawMd, tasks, links] = await Promise.all([
           app.vault.read(dailyFile),
-          api.taskData().then(td => td.onDate(date)).catch(() => [])
+          api.taskData().catch(() => null),
+          api.ensureTaskLinks()
         ]);
-        if (!mount.isConnected) return;
+        if (!mount.isConnected || revision !== request) return;
+        linkApi = links;
         scheduleData = api.parseSchedule(rawMd);
-        todayTodos = taskList || [];
+        todayTodos = tasks?.parse({path: owner, date}, rawMd, api.dailyLayout(dailyFile, rawMd)) || [];
+        sourcesById = tasks ? new Map() : null;
+        for (const todo of todayTodos) {
+          if (todo.taskId) sourcesById.set(todo.taskId, sourcesById.has(todo.taskId) ? null : todo);
+        }
         drawSchedule();
       } finally {
-        if (boardHost.style) boardHost.style.minHeight = "";
+        if (revision === request && boardHost.style) boardHost.style.minHeight = "";
       }
     };
 
@@ -172,7 +183,9 @@ return (async () => {
         period,
         col,
         editIdx: opts.editIdx ?? null,
-        refText: opts.refText || ""
+        refText: opts.refText || "",
+        sourceTaskId: opts.sourceTaskId || "",
+        originalText: opts.text || ""
       };
       ui.draftDomain = initTags[0]?.domain || "";
       ui.draftSubtype = initTags[0]?.subtype || "";
@@ -253,16 +266,21 @@ return (async () => {
           if (busy) return;
           busy = true;
           try {
-            await api.addScheduleItem(date, period, "actual", {
+            const added = await api.addScheduleItem(date, period, "actual", {
+              sourceTaskId: ui.editor.sourceTaskId,
+              once: true,
               tags: selectedTags,
               hashTags: selectedHashTags,
               domain: firstTag.domain,
               subtype: firstTag.subtype,
               text: "按计划完成：" + ui.editor.refText
             });
-            ui.editor.refText = "";
+            if (ui.editor) {
+              ui.editor.refText = "";
+              ui.editor.sourceTaskId = "";
+            }
             ui.draftText = "";
-            setToast(`已记录「${period} · 实际推进」`);
+            setToast(added ? `已记录「${period} · 实际推进」` : "已记录过本次完成");
             await loadAndDraw();
           } catch (err) {
             setToast(err.message, true);
@@ -276,11 +294,8 @@ return (async () => {
 
       // Quick import from today's unscheduled todos (in plan mode)
       if (!isEdit && col === "plan" && todayTodos.length) {
-        const scheduledTexts = new Set();
-        for (const p of api.schedulePeriods) {
-          for (const it of (scheduleData.map[p]?.plan || [])) scheduledTexts.add(it.text.trim());
-        }
-        const candidates = todayTodos.filter(t => !t.completed && !scheduledTexts.has(t.label.trim()));
+        const scheduledIds = new Set((scheduleData.map[period]?.plan || []).map(it => it.sourceTaskId).filter(Boolean));
+        const candidates = todayTodos.filter(t => !t.resolved && !scheduledIds.has(t.taskId));
         if (candidates.length) {
           const impRow = el(form, "div", "", "diary-sched-import-row");
           el(impRow, "span", "待办快入", "diary-type-label");
@@ -296,17 +311,8 @@ return (async () => {
               if (busy) return;
               busy = true;
               try {
-                const impTags = todo.tags?.length
-                  ? todo.tags.map(t => ({ domain: t.domain === "other" ? "life" : t.domain, subtype: t.subtype || "" }))
-                  : [{ domain: todo.domain === "other" ? "life" : (todo.domain || "work"), subtype: todo.subtype || "" }];
-                await api.addScheduleItem(date, period, "plan", {
-                  tags: impTags,
-                  hashTags: todo.hashTags || [],
-                  domain: impTags[0]?.domain,
-                  subtype: impTags[0]?.subtype || "",
-                  text: todo.label
-                });
-                setToast(`已将待办排入「${period} · 计划安排」`);
+                const {added} = await api.scheduleTask(date, period, todo);
+                setToast(added ? `已将待办排入「${period} · 计划安排」` : "此待办已排入该时段");
                 ui.focusInput = true;
                 await loadAndDraw();
               } catch (err) {
@@ -339,10 +345,13 @@ return (async () => {
         if (submitBtn) submitBtn.disabled = true;
         try {
           if (isEdit) {
-            const idx = ui.editor.editIdx;
+            const editor = ui.editor;
+            const idx = editor.editIdx;
             await api.mutateSchedule(date, map => {
               const target = map[period]?.[col]?.[idx];
-              if (!target) throw new Error("原条目已变动，请重试");
+              if (!target || target.text !== editor.originalText || (target.sourceTaskId || "") !== editor.sourceTaskId) {
+                throw new Error("原条目已变动，请刷新后重试");
+              }
               const cleanedItem = api.parseSchedule(`## 今日日程\n| a | b |\n| --- | --- |\n| **上午** · ${clean.replace(/\|/g, "\\|")} | |`).map["上午"].plan[0];
               const finalTags = selectedTags.map(t => ({
                 domain: t.domain,
@@ -362,6 +371,7 @@ return (async () => {
             setToast(`已更新「${period}」第 ${idx + 1} 项`);
           } else {
             await api.addScheduleItem(date, period, col, {
+              sourceTaskId: ui.editor?.sourceTaskId || "",
               tags: selectedTags,
               hashTags: selectedHashTags,
               domain: firstTag.domain,
@@ -369,7 +379,10 @@ return (async () => {
               text: clean
             });
             ui.draftText = "";
-            if (ui.editor) ui.editor.refText = "";
+            if (ui.editor) {
+              ui.editor.refText = "";
+              ui.editor.sourceTaskId = "";
+            }
             ui.focusInput = true;
             setToast(`已自动编号写入「${period} · ${col === "plan" ? "计划安排" : "实际推进"}」`);
           }
@@ -451,6 +464,29 @@ return (async () => {
       });
 
       if (items.length) {
+        // A synchronised insert, deletion or reordering invalidates indices,
+        // even when two entries have identical titles. Check this column of
+        // this period inside vault.process, preserving unrelated edits.
+        const snapshot = JSON.stringify(items);
+        const changeItems = async (mutate, message = "") => {
+          if (busy) return;
+          busy = true;
+          const stale = new Error("这一栏日程已变动，未执行操作。请核对后重试。");
+          try {
+            await api.mutateSchedule(date, map => {
+              const live = map[period]?.[col];
+              if (JSON.stringify(live) !== snapshot) throw stale;
+              mutate(live);
+            });
+            setToast(message);
+            await loadAndDraw();
+          } catch (err) {
+            setToast(err.message, true);
+            if (err === stale) await loadAndDraw().catch(e => setToast(e.message, true));
+          } finally {
+            busy = false;
+          }
+        };
         const list = el(cell, "ol", "", "diary-sched-list");
         items.forEach((item, idx) => {
           const isEditingThis = ui.editor?.period === period && ui.editor?.col === col && ui.editor?.editIdx === idx;
@@ -463,6 +499,7 @@ return (async () => {
             : (item.domain ? [{ domain: item.domain, domainLabel: item.domainLabel, subtype: item.subtype || "" }] : []);
           const openEditThis = () => openComposer(period, col, {
             editIdx: idx,
+            sourceTaskId: item.sourceTaskId,
             tags: itemTags,
             hashTags: item.hashTags || [],
             domain: item.domain,
@@ -484,7 +521,20 @@ return (async () => {
             hb.title = "点击修改标签";
             hb.addEventListener("click", openEditThis);
           }
-          el(body, "span", item.text, "diary-sched-text");
+          const inline = item.text.includes("📎") ? linkApi?.parse(item.text) : null;
+          const caption = inline?.links?.length ? inline.title : item.text;
+          el(body, "span", caption, "diary-sched-text");
+          if (inline?.links?.length) linkApi.render(body, inline.links, {sourcePath: owner, limit: 3});
+          if (item.sourceTaskId) {
+            const source = sourcesById?.get(item.sourceTaskId);
+            if (!source) {
+              const hint = !sourcesById ? "来源待办暂时不可用" :
+                sourcesById.has(item.sourceTaskId) ? "来源待办 ID 重复" : "来源待办已删除";
+              el(body, "span", hint, "diary-badge is-other");
+            } else if (source.links?.length) {
+              linkApi?.render(body, source.links, {sourcePath: source.path, limit: 3});
+            }
+          }
 
           const actions = el(li, "div", "", "diary-sched-actions");
           if (isPlan) {
@@ -497,6 +547,7 @@ return (async () => {
                 hashTags: item.hashTags || [],
                 domain: item.domain || ui.domainByPeriod[period] || "work",
                 subtype: item.subtype || "",
+                sourceTaskId: item.sourceTaskId,
                 refText: item.text
               });
             });
@@ -506,42 +557,18 @@ return (async () => {
             const upBtn = el(actions, "button", "↑", "diary-sched-icon-btn");
             upBtn.type = "button";
             upBtn.title = "上移并自动重排编号";
-            upBtn.addEventListener("click", async () => {
-              if (busy) return;
-              busy = true;
-              try {
-                await api.mutateSchedule(date, map => {
-                  const arr = map[period][col];
-                  if (idx > 0 && idx < arr.length) {
-                    [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
-                  }
-                });
-                await loadAndDraw();
-              } finally {
-                busy = false;
-              }
-            });
+            upBtn.addEventListener("click", () => changeItems(arr => {
+              [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
+            }));
           }
 
           if (items.length > 1 && idx < items.length - 1) {
             const downBtn = el(actions, "button", "↓", "diary-sched-icon-btn");
             downBtn.type = "button";
             downBtn.title = "下移并自动重排编号";
-            downBtn.addEventListener("click", async () => {
-              if (busy) return;
-              busy = true;
-              try {
-                await api.mutateSchedule(date, map => {
-                  const arr = map[period][col];
-                  if (idx >= 0 && idx < arr.length - 1) {
-                    [arr[idx + 1], arr[idx]] = [arr[idx], arr[idx + 1]];
-                  }
-                });
-                await loadAndDraw();
-              } finally {
-                busy = false;
-              }
-            });
+            downBtn.addEventListener("click", () => changeItems(arr => {
+              [arr[idx + 1], arr[idx]] = [arr[idx], arr[idx + 1]];
+            }));
           }
 
           const editBtn = el(actions, "button", isEditingThis ? "取消" : "✎", isEditingThis ? "diary-sched-icon-btn is-active" : "diary-sched-icon-btn");
@@ -557,6 +584,7 @@ return (async () => {
               : (item.domain ? [{ domain: item.domain, subtype: item.subtype || "" }] : []);
             openComposer(period, col, {
               editIdx: idx,
+              sourceTaskId: item.sourceTaskId,
               tags: itemTags,
               hashTags: item.hashTags || [],
               domain: item.domain,
@@ -568,21 +596,10 @@ return (async () => {
           const delBtn = el(actions, "button", "×", "diary-sched-icon-btn is-danger");
           delBtn.type = "button";
           delBtn.title = "删除该条并自动重排后续序号";
-          delBtn.addEventListener("click", async () => {
-            if (busy) return;
-            busy = true;
-            try {
-              await api.mutateSchedule(date, map => {
-                map[period][col].splice(idx, 1);
-              });
-              setToast(`已删除「${period}」第 ${idx + 1} 项，序号已自动重排`);
-              await loadAndDraw();
-            } catch (err) {
-              setToast(err.message, true);
-            } finally {
-              busy = false;
-            }
-          });
+          delBtn.addEventListener("click", () => changeItems(
+            arr => arr.splice(idx, 1),
+            "已删除「" + period + "」第 " + (idx + 1) + " 项，序号已自动重排"
+          ));
         });
       } else if (!isAddingHere) {
         const emptyHint = el(
@@ -973,7 +990,7 @@ return (async () => {
     await drawModulesArea();
     drawModuleBuilder();
 
-    // Daily Quick-Memo integration widget (counts + inline preview + quick capture for this date)
+    // Daily Here·Yonder Memo integration widget (counts + inline preview + quick capture for this date)
     const memoDataFile = app.vault.getAbstractFileByPath("scripts/diary-memo/data.js");
     if (memoDataFile) {
       try {

@@ -32,43 +32,43 @@ const openMod = async (key) => {
 
 const cards = [
   {
-    label: "今日主日记",
+    label: "今日日记",
     value: day.layout ? (tasks.length ? `已完成 ${doneCount}/${tasks.length}${partialCount ? ` · 阶段${partialCount}` : ""}` : "已创建") : "待创建",
     meta: day.layout
       ? `工作 ${wTasks.filter(t => t.completed).length}/${wTasks.length} · 运动 ${sTasks.filter(t => t.completed).length}/${sTasks.length} · 反思${day.reflection ? "已写" : "待写"}`
-      : "点击开启今日工字型计划页",
+      : "打开今天的日记",
     tone: day.layout ? "ok" : "warn",
     onClick: openDaily
   },
   {
-    label: "工作与工作现场",
+    label: "工作记录",
     value: day.workLinks?.length
       ? day.workLinks.map(l => l.label).slice(0, 2).join(" · ")
       : day.workFieldLines?.length ? "已记工程结论" : carryover?.items?.length ? `待接续 ${carryover.items.length} 项` : "待记录",
     meta: day.workFieldLines?.length
       ? day.workFieldLines[0].slice(0, 36)
-      : carryover?.items?.length ? `来自 ${carryover.date}：${carryover.items[0].text.slice(0, 28)}` : "点击进入当日工作记忆台",
+      : carryover?.items?.length ? `来自 ${carryover.date}：${carryover.items[0].text.slice(0, 28)}` : "记录今天的进展和待办",
     tone: (day.workFieldLines?.length || day.workLinks?.length) ? "ok" : carryover?.items?.length ? "warn" : "muted",
     onClick: () => openMod("work")
   },
   {
-    label: "运动与专项训练",
+    label: "运动记录",
     value: day.activities?.length
       ? `${day.activities.length} 项${day.activityMinutes ? " · " + day.activityMinutes + " min" : ""}`
       : sTasks.length ? "计划待执行" : "待记录",
     meta: day.activities?.length
       ? day.activities.map(a => a.category).join(" + ") + (day.avgHr ? ` · ${day.avgHr} bpm` : "")
-      : sTasks.length ? sTasks[0].label.slice(0, 32) : "点击记录专项、心率与体感反馈",
+      : sTasks.length ? sTasks[0].label.slice(0, 32) : "记录训练、心率和感受",
     tone: day.activities?.length ? "ok" : "muted",
     onClick: () => openMod("activity")
   },
   {
-    label: "热量与自动账本",
+    label: "饮食与账本",
     value: day.finance
       ? `支出 ¥${Number(day.finance.expense || 0).toFixed(0)}`
-      : day.mealCount ? `${day.intake} kcal` : "轻量联动",
+      : day.mealCount ? `${day.intake} kcal` : "待记录",
     meta: [
-      day.mealCount ? `已记 ${day.mealCount} 餐 (${day.intake} kcal)` : "热量未记",
+      day.mealCount ? `已记 ${day.mealCount} 餐 (${day.intake} kcal)` : "还没记录饮食",
       day.finance
         ? ((day.finance.unclassified || 0) + (day.finance.largePending || 0) > 0
             ? `待核对 ${(day.finance.unclassified || 0) + (day.finance.largePending || 0)} 笔`
@@ -109,11 +109,11 @@ const reminderPlugin = app.plugins?.plugins?.["diary-reminder"];
 if (reminderPlugin?.getTodayStatus) {
   const bar = el(wrap, "div", "", "diary-home-reminder-bar");
   const left = el(bar, "div", "", "diary-home-reminder-info");
-  el(left, "span", "⏰ 定时哨兵", "diary-goal-kicker");
-  const statusTextEl = el(left, "span", "正在读取今日打卡与提醒计划…", "diary-home-reminder-text");
+  el(left, "span", "⏰ 日记提醒", "diary-goal-kicker");
+  const statusTextEl = el(left, "span", "正在检查今日记录…", "diary-home-reminder-text");
   const actions = el(bar, "div", "", "diary-home-reminder-actions");
 
-  const inspectBtn = el(actions, "button", "今日自检 / 写反思", "diary-ghost-btn");
+  const inspectBtn = el(actions, "button", "检查今日记录", "diary-ghost-btn");
   inspectBtn.type = "button";
   inspectBtn.addEventListener("click", () => reminderPlugin.openCheckinPanel());
 
@@ -129,11 +129,11 @@ if (reminderPlugin?.getTodayStatus) {
     const pending = ["daily_reflection", "module_work", "module_sport"]
       .filter(id => !snapshot.items[id]?.done)
       .map(id => snapshot.items[id].label.replace("打卡", ""));
-    const summary = pending.length ? `尚待完成：${pending.join("、")}` : "✓ 今日核心打卡与反思已闭环";
-    const nextHint = nextRule ? `  ｜  下次提醒：${nextRule.time}（${nextRule.rule.name}）` : "  ｜  今日后续无待触发规则";
+    const summary = pending.length ? `还没记录：${pending.join("、")}` : "✓ 今天的工作、运动和反思都记好了";
+    const nextHint = nextRule ? `  ｜  下次提醒：${nextRule.time}（${nextRule.rule.name}）` : "  ｜  今天没有其他提醒";
     statusTextEl.textContent = summary + nextHint;
   }).catch(() => {
-    statusTextEl.textContent = "定时提醒哨兵运行中";
+    statusTextEl.textContent = "暂时无法读取今日记录";
   });
 }
 
@@ -143,17 +143,17 @@ if (memoDataFile) {
   const mBar = el(wrap, "div", "", "diary-home-memo-bar");
   const mHead = el(mBar, "div", "", "diary-home-memo-head");
   const mLeft = el(mHead, "div", "", "diary-home-reminder-info");
-  el(mLeft, "span", "✦ 随心记全周期", "diary-goal-kicker");
-  const mText = el(mLeft, "span", "正在汇总日 / 周 / 月 / 季 / 年灵感记录…", "diary-home-reminder-text");
+  el(mLeft, "span", "✦ 随心记", "diary-goal-kicker");
+  const mText = el(mLeft, "span", "正在统计随心记…", "diary-home-reminder-text");
   const mActs = el(mHead, "div", "", "diary-home-memo-actions");
 
   const quickPlugin = app.plugins?.plugins?.["quick-memo"];
   if (quickPlugin?.openQuickCaptureModal) {
-    const capBtn = el(mActs, "button", "⚡ 极速弹窗", "diary-ghost-btn");
+    const capBtn = el(mActs, "button", "⚡ 快速记录", "diary-ghost-btn");
     capBtn.type = "button";
     capBtn.addEventListener("click", () => quickPlugin.openQuickCaptureModal());
   }
-  const openWbBtn = el(mActs, "button", "打开随心记工作台 →", "diary-ghost-btn");
+  const openWbBtn = el(mActs, "button", "打开随心记 →", "diary-ghost-btn");
   openWbBtn.type = "button";
   openWbBtn.addEventListener("click", async () => {
     if (quickPlugin?.openWorkbenchView) {
@@ -172,6 +172,6 @@ if (memoDataFile) {
     const unarch = st.yearly.unarchived;
     mText.textContent = `今日 ${st.daily.total} · 本周 ${st.weekly.total} · 本月 ${st.monthly.total} · 本季 ${st.quarterly.total} · 本年 ${st.yearly.total}  ｜  待整理 ${unarch} 条（🌱${st.yearly.inbox} / 🌿${st.yearly.growing}）`;
   }).catch(() => {
-    if (mText.isConnected) mText.textContent = "点击右侧打开随心记工作台";
+    if (mText.isConnected) mText.textContent = "暂时无法统计，点「打开随心记」查看记录";
   });
 }

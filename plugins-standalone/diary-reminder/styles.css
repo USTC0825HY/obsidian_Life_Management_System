@@ -1,4 +1,4 @@
-/* Diary Reminder · 青绿墨竹风格样式 */
+/* Here·Yonder Reminder · 青绿墨竹风格样式 */
 
 .dr-status-bar-pill {
   display: inline-flex;
@@ -395,7 +395,7 @@ button.dr-mini-chip.is-active {
   color: var(--text-muted);
 }
 
-/* HY Theme · 规则编辑器与反思弹窗分别挂载在设置页、模态框。 */
+/* Here·Yonder Theme · 规则编辑器与反思弹窗分别挂载在设置页、模态框。 */
 body[data-hu-theme] :is(.dr-modal, .dr-settings) {
   color: var(--hu-text);
 }

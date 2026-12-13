@@ -1,9 +1,9 @@
 {
   "id": "diary-reminder",
-  "name": "Diary Reminder · 定时打卡与反思提醒",
+  "name": "Here·Yonder Reminder",
   "version": "1.0.0",
   "minAppVersion": "1.4.0",
-  "description": "状态感知型定时打卡与总结反思提醒哨兵：支持自定义提醒时刻与重复周期，自动检测今日日记、工作现场、运动训练、每日反思及周/季/年复盘，完成即静默跳过，支持弹窗直写反思与桌面通知。",
-  "author": "Obsidian Diary & Memo OS",
+  "description": "按设定时间提醒你写日记、记录运动或进行复盘。已经完成的事项可以自动跳过。",
+  "author": "Here & Yonder",
   "isDesktopOnly": true
 }

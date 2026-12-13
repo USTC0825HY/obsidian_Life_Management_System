@@ -72,7 +72,7 @@ module.exports = class HYTheme extends Plugin {
       this.addSettingTab(this.tab);
     } catch (_) {
       this.onunload();
-      new Notice("HY Theme 初始化失败，请检查 scripts/diary-theme 与青瓷主题文件");
+      new Notice("主题中心加载失败，请检查 scripts/diary-theme 下的脚本和配色文件。");
     }
   }
   async loadPart(name) {
@@ -99,7 +99,7 @@ module.exports = class HYTheme extends Plugin {
         plugin.engine.attach(this.contentEl.ownerDocument);
         this.modalEl.addClass("hy-theme-modal");
         this.contentEl.addClass("hy-theme-panel");
-        this.titleEl.setText(({switch:"Diary & Memo OS 主题中心",edit:copy||!id||!id.startsWith("user-")?"创建我的主题":"编辑主题",settings:"外观偏好",import:"导入主题",export:"导出主题",confirm:"请确认"})[kind]);
+        this.titleEl.setText(({switch:"主题中心",edit:copy||!id||!id.startsWith("user-")?"新建主题":"编辑主题",settings:"外观偏好",import:"导入主题",export:"导出主题",confirm:"请确认"})[kind]);
         plugin.run(()=>view.show(kind,this,id,copy));
       }
       onClose(){
@@ -112,13 +112,13 @@ module.exports = class HYTheme extends Plugin {
   ribbon() {
     if(this.closed)return;
     const enabled=this.engine.state().data.ribbon;
-    if(enabled&&!this.icon)this.icon=this.addRibbonIcon("palette","Diary & Memo OS 主题中心",()=>this.run(()=>this.open()));
+    if(enabled&&!this.icon)this.icon=this.addRibbonIcon("palette","主题中心",()=>this.run(()=>this.open()));
     else if(!enabled&&this.icon){this.icon.remove();this.icon=null;}
   }
   async run(action){
-    try{return await action();}catch(e){this.warn(e?.message||"操作未完成，请检查主题资源");}
+    try{return await action();}catch(e){this.warn(e?.message||"操作未完成，请检查主题文件是否齐全。");}
   }
-  warn(s){if(!this.closed)new Notice("HY Theme · "+s);}
+  warn(s){if(!this.closed)new Notice("主题中心 · "+s);}
   changed(name){
     this.toast?.hide();
     const frag=this.mainDoc.createDocumentFragment();

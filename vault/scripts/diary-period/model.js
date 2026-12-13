@@ -497,7 +497,8 @@ async function periodRows(dv, app, api, kind) {
     }
   }
   const files = [...daily, ...modules].filter(file => periodKey(file.name.slice(0, 10), kind) === key);
-  const scripts = ["scripts/diary-period/model.js", "scripts/diary-plan/data.js", "scripts/diary-tasks/data.js"]
+  const scripts = ["scripts/diary-period/model.js", "scripts/diary-plan/data.js", "scripts/diary-tasks/data.js",
+    "scripts/diary-shared/task-links.js"]
     .map(path => app.vault.getAbstractFileByPath(path)).filter(Boolean);
   const weekdayNotes = taskSources.filter(source => source.weekday).map(source => source.file);
   const stamp = [...scripts,...files,...weekdayNotes].map(file => [file.path, file.stat.mtime, file.stat.size].join(":")).join("\n");

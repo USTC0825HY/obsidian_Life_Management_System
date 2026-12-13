@@ -1,4 +1,4 @@
-# Obsidian 日记与随心记系统维护规则（AGENTS）
+# Here & Yonder · 寰宇维护规则（AGENTS）
 
 1. **单一真源**：`scripts/diary-memo/` 是随心记业务唯一真源，`.obsidian/plugins/quick-memo/` 与工作台文档共同调用它；共享分类/标签配置统一收口在 `scripts/diary-shared/{config,tag-ui}.js` 与 `日记/配置/diary-config.json`。
 2. **模板目录唯一**：所有运行模板统一位于 `模板/`，保持日记模板 frontmatter 中的 `diary_layout: plan-v2` 与四态复选框（`[ ]` / `[/]` / `[x]` / `[-]`）不被破坏。
@@ -7,5 +7,5 @@
 5. **双端独立排版**：手机端字号在 `.obsidian/snippets/qingci-ink.css` 中通过 `body.is-phone` 与 Style Settings 滑块（默认 `16px`）独立控制，不与桌面端 `appearance.json` 冲突。
 6. **QuickAdd 约定**：宏脚本须采用 `module.exports = async (params) => { ... };`。
 7. **日历**：沿用共享引擎解析四态任务、日程、反思及随心记。仅在内存中缓存摘要，缺页默认先确认。
-8. **主题**：HY Theme 的配色、装饰和命令依赖 `scripts/diary-theme/`。沿用 `body[data-hu-theme]` 和 `--hu-*` 变量。停用插件应恢复原样，避免用全局字号调整手机显示。
-9. **测试验收**：在示例库根目录用 Node.js 22 运行 `node scripts/_verify/verify_memo_v1.mjs`、`node scripts/_verify/verify_v25.mjs`、`node scripts/_verify/verify_calendar_v1.mjs` 和 `node scripts/_verify/verify_theme_v1.mjs`。
+8. **主题**：Here·Yonder Theme 的配色、装饰和命令依赖 `scripts/diary-theme/`。沿用 `body[data-hu-theme]` 和 `--hu-*` 变量。停用插件应恢复原样，避免用全局字号调整手机显示。
+9. **测试验收**：在示例库根目录用 Node.js 22 运行 `node scripts/_verify/verify_memo_v1.mjs`、`node scripts/_verify/verify_v25.mjs`、`node scripts/_verify/verify_calendar_v1.mjs`、`node scripts/_verify/verify_theme_v1.mjs` 和 `node scripts/_verify/verify_task_links_v1.mjs`。

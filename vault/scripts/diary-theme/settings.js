@@ -87,7 +87,7 @@ function createUI(plugin,{setIcon,Menu}) {
       icon(head,"主题设置","settings",()=>plugin.open("settings",null,false,draw));
       const grid=el(root,"div","ht-grid");
       const pick=[];
-      for(const {id,name} of items){
+      for(const {id,name,motto} of items){
         const starred=state.data.favorites.includes(id);
         if(tab===1&&!starred||tab===2&&!id.startsWith("user-"))continue;
         const active=id===state.active;
@@ -98,6 +98,10 @@ function createUI(plugin,{setIcon,Menu}) {
         const sample=thumb(apply);
         sample.setAttribute("aria-hidden","true");
         el(apply,"span","ht-name",name+(active?" ✓":""));
+        if (motto) {
+          el(apply,"span","ht-motto",motto);
+          apply.setAttribute("aria-label",name+" · "+motto);
+        }
         const aux=el(card,"div","ht-aux");
         const dots=el(aux,"span","ht-dots");
         const star=icon(aux,starred?"取消收藏":"收藏","star",async()=>{await e.favorite(id);draw();});

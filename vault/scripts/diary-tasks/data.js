@@ -142,6 +142,12 @@ function indentWidth(raw) {
   return width;
 }
 
+const linksApi = () => app[Symbol.for("diaryos.diary.taskLinks.v1")];
+const schedule = typeof scheduleBridge === "undefined" ? null : scheduleBridge;
+function parseTaskText(text) {
+  return linksApi()?.parse(text) ?? { title: text, links: [], taskId: "" };
+}
+
 function description(text) {
   const sc = sharedCfg();
   if (sc?.parseTagTokens) {
@@ -306,6 +312,8 @@ function ranges(source, layout, lines, {headings, visible}) {
   return [{...(checklist || work), work:true}];
 }
 
+const linePositions = rows => rows.map(row => row.line).join(",");
+
 function parse(source, text, layout, revision) {
   const lines = text.replace(/^\uFEFF/, "").split(/\r\n|\n|\r/);
   const structure = outline(lines);
@@ -320,7 +328,8 @@ function parse(source, text, layout, revision) {
       while (stack.length && stack[stack.length - 1].indent >= indent) stack.pop();
       const parent = stack[stack.length - 1] ?? null;
       const body = (match[4] ?? "").trim();
-      const parsed = description(body);
+      const meta = parseTaskText(body);
+      const parsed = description(meta.title);
       if (!parsed.label || (layout !== "plan-v2" && /^(?:关键|推进|收尾|普通|常规)任务[ \t]*\d+$/u.test(parsed.label))) continue;
 
       let domain = parsed.domain;
@@ -363,7 +372,9 @@ function parse(source, text, layout, revision) {
         line,
         raw,
         revision,
-        text: body,
+        text: meta.title,
+        links: meta.links,
+        taskId: meta.taskId,
         label: parsed.label,
         work,
         sport,
@@ -388,6 +399,19 @@ function parse(source, text, layout, revision) {
       stack.push(item);
     }
   }
+  // If an identical neighbour slides into a deleted row, its raw text and
+  // line number alone are indistinguishable. Keep the group footprint in memory.
+  const groups = new Map();
+  for (const item of result) {
+    if (item.taskId) continue;
+    if (!groups.has(item.raw)) groups.set(item.raw, []);
+    groups.get(item.raw).push(item);
+  }
+  for (const group of groups.values()) {
+    if (group.length < 2) continue;
+    const positions = linePositions(group);
+    for (const item of group) Object.defineProperty(item, "sameTextRows", { value: positions });
+  }
   return result;
 }
 
@@ -395,11 +419,12 @@ function readSource(source) {
   const {file, path} = source;
   const revision = stamp(file);
   const saved = entries.get(file);
-  if (saved?.revision === revision && saved.path === path) return saved.promise;
+  const api = linksApi();
+  if (saved?.revision === revision && saved.path === path && saved.api === api) return saved.promise;
   const promise = app.vault.cachedRead(file).then(text => parse(
     source, text, source.weekday ? "legacy" : dailyLayout(file, text), revision
   ));
-  entries.set(file, {path, revision, promise});
+  entries.set(file, {path, revision, promise, api});
   promise.catch(() => { if (entries.get(file)?.promise === promise) entries.delete(file); });
   return promise;
 }
@@ -445,17 +470,117 @@ function buildTaskBody({title, tags, hashTags, domain = "work", subtype = "", pr
   return [tagToken, prioToken, projToken, cleanTitle].filter(Boolean).join(" ");
 }
 
+// Resolve against the live task section inside vault.process. A matching caption
+// elsewhere is not an identity. Only an existing, unique block ID may follow a move.
+function locateTask(file, text, task) {
+  const source = sourceForPath(file.path);
+  if (!source || source.path !== task.path) return -1;
+  const layout = source.weekday ? "legacy" : dailyLayout(file, text);
+  const rows = parse(source, text, layout, task.revision);
+  const current = rows.find(row => task.taskId ? row.taskId === task.taskId : row.line === task.line);
+  if (!current) return -1;
+  requireLinksIfAnnotated(current.raw);
+  if (current.taskId) checkUniqueId(text, current.taskId, current.line);
+  if (current.raw === task.raw) return current.sameTextRows === task.sameTextRows ? current.line : -1;
+  // Scheduling can have just appended an ID to this very same checkbox.
+  if (!task.taskId && current.taskId && current.raw.trimEnd() === task.raw.trimEnd() + " ^" + current.taskId) {
+    const group = rows.filter(row => row === current || row.raw === task.raw);
+    if (linePositions(group) === (task.sameTextRows ?? String(task.line))) return current.line;
+  }
+  return -1;
+}
+
+function linkedBody(input, layout, requireId = false) {
+  const api = linksApi();
+  const parsed = parseTaskText(String(input.title ?? ""));
+  const links = input.links?.length ? input.links : parsed.links;
+  const needId = requireId || links.length || input.taskId || parsed.taskId;
+  if (needId && !api) throw new Error("关联资料组件未加载，请恢复脚本后重试。");
+  const taskId = input.taskId || parsed.taskId || (needId ? api.newId() : "");
+  const body = buildTaskBody({...input, title: parsed.title}, layout);
+  return { text: api && needId ? api.format(body, links, taskId) : body, taskId };
+}
+
+function hasBlockId(text, taskId, ignore = -1) {
+  return text.split(/\r\n?|\n/).some((line, i) =>
+    i !== ignore && line.trimEnd().endsWith("^" + taskId) && parseTaskText(line).taskId === taskId);
+}
+
+function checkUniqueId(text, taskId, ignore = -1) {
+  if (!taskId) return;
+  if (!/^[A-Za-z0-9-]+$/.test(taskId) || hasBlockId(text, taskId, ignore)) {
+    throw new Error("块 ID 无效或重复，请在原日记中修正后刷新待办。");
+  }
+}
+
+function requireLinksIfAnnotated(text) {
+  if (!linksApi() && /(?:^|\s)📎|[ \t]+\^[A-Za-z0-9-]+[ \t]*$/u.test(text)) {
+    throw new Error("请先恢复关联资料组件，以免覆盖已有资料。");
+  }
+}
+
+function taskById(file, text, taskId) {
+  const source = sourceForPath(file.path);
+  const layout = source.weekday ? "legacy" : dailyLayout(file, text);
+  const hits = parse(source, text, layout, stamp(file)).filter(t => t.taskId === taskId);
+  if (hits.length !== 1) throw new Error("无法唯一确认来源待办，请检查块 ID。");
+  return hits[0];
+}
+
+// The optional plan is written alongside the ID in one vault transaction.
+// No history scan or migration: only the selected checkbox is ever annotated.
+async function identifyTask(task, period = "") {
+  const api = linksApi();
+  if (!api || (period && !schedule)) throw new Error("请先恢复关联资料组件。");
+  const file = app.vault.getAbstractFileByPath(task.path);
+  const stale = new Error("原待办已变动，请刷新后重试。");
+  if (!file || !sourceForPath(file.path)) throw stale;
+  if (period && file.path !== dailyPath(task.date)) throw new Error("只能将主日记中的待办排入当日日程。");
+  let result;
+  try {
+    await app.vault.process(file, current => {
+      if (file.path !== task.path) throw stale;
+      let updated = current, id = task.taskId;
+      if (!id) {
+        const parts = current.split(lineBreak);
+        const idx = locateTask(file, current, task);
+        if (idx < 0) throw stale;
+        const match = checkbox.exec(parts[idx * 2]);
+        if (!match) throw stale;
+        const info = api.parse(match[4] || "");
+        id = info.taskId || api.newId();
+        if (!info.taskId) parts[idx * 2] = parts[idx * 2].trimEnd() + " ^" + id;
+        updated = parts.join("");
+      }
+      // The source may have moved, changed title or gained an attachment.
+      // Schedule its current snapshot. Never overwrite it with the button's stale text.
+      const source = taskById(file, updated, id);
+      checkUniqueId(updated, id, source.line);
+      const record = period ? schedule.append(updated, period, source) : {text: updated, added: false};
+      result = {task: source, added: record.added};
+      return record.text;
+    });
+  } finally {
+    entries.delete(file);
+  }
+  if (period && result.added) schedule.notify(task.date);
+  return result;
+}
+
+async function ensureTaskId(task) {
+  return (await identifyTask(task)).task;
+}
+
 async function setStatus(task, statusOrBool) {
   const file = app.vault.getAbstractFileByPath(task.path);
-  const stale = new Error("原任务所在的笔记已变动，列表已刷新。请重新操作。");
+  const stale = new Error("原待办已变动，请刷新后重试。");
   if (!file || !sourceForPath(file.path)) throw stale;
   const mark = markFromStatus(statusOrBool);
   try {
     await app.vault.process(file, text => {
       const parts = text.split(lineBreak);
-      const lines = parts.filter((_, i) => i % 2 === 0);
-      const lineIdx = lines[task.line] === task.raw ? task.line : lines.findIndex(l => l === task.raw);
-      if (file.path !== task.path || lineIdx < 0) throw stale;
+      const lineIdx = locateTask(file, text, task);
+      if (lineIdx < 0) throw stale;
       const index = lineIdx * 2;
       const current = parts[index];
       const match = checkbox.exec(current);
@@ -466,6 +591,7 @@ async function setStatus(task, statusOrBool) {
   } finally {
     entries.delete(file);
   }
+  schedule?.notify(task.date);
 }
 
 function setCompleted(task, checked) {
@@ -474,20 +600,22 @@ function setCompleted(task, checked) {
 
 async function updateTask(task, patch = {}) {
   const file = app.vault.getAbstractFileByPath(task.path);
-  const stale = new Error("原任务所在的笔记已变动，列表已刷新。");
+  const stale = new Error("原待办已变动，请刷新后重试。");
   if (!file || !sourceForPath(file.path)) throw stale;
   try {
     await app.vault.process(file, text => {
       const layout = dailyLayout(file, text);
       const parts = text.split(lineBreak);
-      const lines = parts.filter((_, i) => i % 2 === 0);
-      const lineIdx = lines[task.line] === task.raw ? task.line : lines.findIndex(l => l === task.raw);
+      const lineIdx = locateTask(file, text, task);
       if (lineIdx < 0) throw stale;
       const current = parts[lineIdx * 2];
       const match = checkbox.exec(current);
       if (!match) throw stale;
       const mark = patch.status !== undefined ? markFromStatus(patch.status) : match[2];
-      const body = buildTaskBody({
+      const previous = parseTaskText(match[4] || "");
+      const body = linkedBody({
+        links: patch.links ?? previous.links,
+        taskId: previous.taskId || patch.taskId || "",
         title: patch.title !== undefined ? patch.title : task.label,
         tags: patch.tags !== undefined ? patch.tags : (patch.domain === undefined ? task.tags : undefined),
         hashTags: patch.hashTags !== undefined ? patch.hashTags : task.hashTags,
@@ -496,23 +624,24 @@ async function updateTask(task, patch = {}) {
         priority: patch.priority !== undefined ? patch.priority : (task.priority || ""),
         project: patch.project !== undefined ? patch.project : (task.project || "")
       }, layout);
-      parts[lineIdx * 2] = match[1] + mark + "] " + body;
+      if (body.taskId && body.taskId !== previous.taskId) checkUniqueId(text, body.taskId, lineIdx);
+      parts[lineIdx * 2] = match[1] + mark + "] " + body.text;
       return parts.join("");
     });
   } finally {
     entries.delete(file);
   }
+  schedule?.notify(task.date);
 }
 
 async function removeTask(task) {
   const file = app.vault.getAbstractFileByPath(task.path);
-  const stale = new Error("原任务所在的笔记已变动，列表已刷新。");
+  const stale = new Error("原待办已变动，请刷新后重试。");
   if (!file || !sourceForPath(file.path)) throw stale;
   try {
     await app.vault.process(file, text => {
       const parts = text.split(lineBreak);
-      const lines = parts.filter((_, i) => i % 2 === 0);
-      const lineIdx = lines[task.line] === task.raw ? task.line : lines.findIndex(l => l === task.raw);
+      const lineIdx = locateTask(file, text, task);
       if (lineIdx < 0) throw stale;
       const pIdx = lineIdx * 2;
       if (pIdx + 1 < parts.length) parts.splice(pIdx, 2);
@@ -523,6 +652,7 @@ async function removeTask(task) {
   } finally {
     entries.delete(file);
   }
+  schedule?.notify(task.date);
 }
 
 async function addTask(date, options = {}) {
@@ -532,24 +662,17 @@ async function addTask(date, options = {}) {
 
   const opts = typeof options === "string" ? {title: options} : options;
   const domain = opts.domain || "work";
+  const period = opts.schedulePeriod || "";
+  if (period && !schedule) throw new Error("请通过日记视图添加日程。");
+  let added;
 
-  await app.vault.process(file, text => {
+  function insert(text, body, layout) {
     const parts = text.split(lineBreak);
     const lines = parts.filter((_, index) => index % 2 === 0);
     const structure = outline(lines);
-    const layout = dailyLayout(file, text);
     const scope = ranges(sourceForPath(path), layout, lines, structure)[0];
     if (!scope) throw new Error("当日日记里找不到待办区。");
 
-    const body = buildTaskBody({
-      title: opts.title,
-      tags: opts.tags,
-      hashTags: opts.hashTags,
-      domain,
-      subtype: opts.subtype || "",
-      priority: opts.priority || "",
-      project: opts.project || ""
-    }, layout);
     const eol = parts[1] || "\n";
 
     // 1. Prefer folded > [!todo] callout inside ## 今日待办 if present
@@ -621,8 +744,28 @@ async function addTask(date, options = {}) {
     if (insertAt >= lines.length) parts.push(eol, row);
     else parts.splice(insertAt * 2, 0, row, eol);
     return parts.join("");
+  }
+
+  await app.vault.process(file, current => {
+    if (path !== file.path) throw new Error("日记路径已变更，请刷新后重试。");
+    const layout = dailyLayout(file, current);
+    const body = linkedBody({...opts, domain}, layout, Boolean(period));
+    if (period && opts.taskId && hasBlockId(current, body.taskId)) {
+      // A retry with the same caller-supplied ID must not create a second checkbox.
+      added = taskById(file, current, body.taskId);
+      if (checkbox.exec(added.raw)?.[4]?.trim() !== body.text) throw new Error("同一块 ID 对应其他待办，未写入。");
+      checkUniqueId(current, body.taskId, added.line);
+      return schedule.append(current, period, added).text;
+    }
+    checkUniqueId(current, body.taskId);
+    const next = insert(current, body.text, layout);
+    if (!body.taskId) return next;
+    added = taskById(file, next, body.taskId);
+    return period ? schedule.append(next, period, added).text : next;
   });
   entries.delete(file);
+  schedule?.notify(date);
+  return added;
 }
 
 function addWorkTask(date, title, priority = "", subtype = "", project = "") {
@@ -654,6 +797,8 @@ return {
   setStatus,
   setCompleted,
   addTask,
+  ensureTaskId,
+  scheduleTask: identifyTask,
   updateTask,
   removeTask,
   addWorkTask,

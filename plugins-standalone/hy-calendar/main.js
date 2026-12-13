@@ -74,7 +74,11 @@ class CalendarView extends ItemView {
     this.ready = false;
   }
   getViewType() { return VIEW; }
-  getDisplayText() { return "HY Calendar"; }
+  getDisplayText() {
+    const root = this.app?.workspace?.rootSplit;
+    const full = !Platform.isMobile && root && this.leaf?.getRoot?.() === root;
+    return (full && this.plugin?.manifest?.name) || "日历";
+  }
   getIcon() { return "calendar-days"; }
   async onOpen() {
     this.plugin.views.add(this);
@@ -85,7 +89,7 @@ class CalendarView extends ItemView {
     } catch {
       if (!this.ready) return;
       this.contentEl.empty();
-      this.contentEl.createEl("p",{text:"HY Calendar 加载失败，请检查日历脚本是否同步完整。"});
+      this.contentEl.createEl("p",{text:"日历加载失败，请检查日历脚本是否已同步。"});
       choice(this.contentEl,"重试",() => this.plugin.reloadScripts());
     }
   }
@@ -102,15 +106,16 @@ class CalendarView extends ItemView {
       open:(file,opts) => this.openFileTarget(file,opts),
       showMonth:key => {
         this.screen.showMonth(key);
-        notify("没有对应月记，已定位到日历月度统计。");
+        notify("本月还没有月记，已打开月度统计。");
       }
     };
     const nav = this.nav = p.navigation(this.app,ui);
     const initialDate = prev || (p.settings.interaction.followActiveDiary && p.lastDiary) || p.model.today();
     this.screen = p.render(root,{
-      phone: phone(), themes:p.themes, model:p.model, index:p.index, nav, initialDate,
+      identity:p.identity, phone: phone(), themes:p.themes, model:p.model, index:p.index, nav, initialDate,
       settings:() => p.settings,
       icon:setIcon, notify,
+      taskLinks:() => this.app[Symbol.for("diaryos.diary.taskLinks.v1")],
       refresh:() => p.refresh(true),
       chooseMonth:(key,pick) => chooseMonth(this.app,key,pick),
       menu:(e,date,select) => this.menu(e,date,select),
@@ -196,7 +201,7 @@ class CalendarSettings extends PluginSettingTab {
     const button = (title,action) => new Setting(box).setName(title)
       .addButton(c => c.setButtonText(title).onClick(action));
     heading("打开方式");
-    const positions = {right:"右侧边栏",tab:"独立标签页"};
+    const positions = {right:"右侧栏",tab:"独立标签页"};
     dropdown("general","desktopPosition","桌面默认位置",positions);
     dropdown("general","mobilePosition","手机默认位置",positions);
     toggle("general","ribbon","显示功能区图标");
@@ -225,7 +230,7 @@ class CalendarSettings extends PluginSettingTab {
     heading("维护");
     button("刷新当前月份",() => p.refresh(true));
     button("重建日历索引",() => p.reloadScripts());
-    button("检查系统依赖",() => p.check());
+    button("检查日历依赖",() => p.check());
     button("恢复默认设置",async () => { await p.update(p.themes.defaults);this.display(); });
   }
 }
@@ -239,7 +244,7 @@ module.exports = class HYCalendar extends Plugin {
     this.registerView(VIEW,leaf => new CalendarView(leaf,this));
     const cmd = (id,name,callback) => this.addCommand({id,name,callback:() => this.run(callback)});
     cmd("open","打开日历",() => this.show());
-    cmd("open-right","在右侧边栏打开",() => this.show("right"));
+    cmd("open-right","在右侧栏打开",() => this.show("right"));
     cmd("open-tab","在独立标签页打开",() => this.show("tab"));
     cmd("today","返回今天",async () => (await this.show()).screen.select(this.model.today()));
     cmd("open-today","打开今日日记",async () => (await this.show()).nav.openDailyNote(this.model.today()));
@@ -285,7 +290,7 @@ module.exports = class HYCalendar extends Plugin {
   }
   async run(action) {
     try { if (!this.stopped) return await action(); }
-    catch { if (!this.stopped) notify("HY Calendar 暂不可用，请检查脚本是否同步完整后重试。"); }
+    catch { if (!this.stopped) notify("日历暂时无法打开，请确认脚本已同步后重试。"); }
   }
   async boot() {
     if (!this.loading) this.loading = this.loadScripts().catch(e => {this.loading = null;throw e;});
@@ -299,6 +304,9 @@ module.exports = class HYCalendar extends Plugin {
     }));
     if (this.stopped) return;
     const [m,i,t,r,n,p] = texts;
+    const conf = this.app.vault.getAbstractFileByPath("scripts/diary-shared/config.js");
+    this.identity = conf && new Function("app",await this.app.vault.cachedRead(conf))(this.app).identity;
+    if (this.stopped) return;
     const model = new Function(m)();
     model.periodKey = new Function(p)().periodKey;
     const index = new Function("app","model",i)(this.app,model);
@@ -354,7 +362,7 @@ module.exports = class HYCalendar extends Plugin {
   }
   syncRibbon() {
     if (this.settings.general.ribbon && !this.ribbon)
-      this.ribbon = this.addRibbonIcon("calendar-days","HY 日历",() => this.run(() => this.show()));
+      this.ribbon = this.addRibbonIcon("calendar-days","日历",() => this.run(() => this.show()));
     else if (!this.settings.general.ribbon && this.ribbon) {this.ribbon.remove(); this.ribbon = null;}
   }
   async show(position = null, startup = false) {
@@ -383,7 +391,7 @@ module.exports = class HYCalendar extends Plugin {
   showSettings() {
     const s = this.app.setting;
     if (s?.open && s?.openTabById) {s.open();s.openTabById(this.manifest.id);}
-    else notify("请前往设置 → HY Calendar");
+    else notify("请在「设置 → Here·Yonder Calendar」中调整日历选项。");
   }
   change(group,key,value) {
     return this.update({...this.settings,[group]:{...this.settings[group],[key]:value}});
@@ -404,7 +412,7 @@ module.exports = class HYCalendar extends Plugin {
     const missing = CHECK.filter(p => !this.app.vault.getAbstractFileByPath(p));
     const qm = this.app.plugins?.getPlugin?.("quick-memo");
     notify(missing.length ? "缺少日历所需文件\n"+missing.join("\n") :
-      "日历脚本和模板齐全。"+(qm?.openWorkbenchForDate ? "随心记日期筛选可用。" : "随心记将回退到已有月流。"));
+      "日历脚本和模板齐全。"+(qm?.openWorkbenchForDate ? "随心记日期筛选可用。" : "只能打开已有的月度随心记文件。"));
   }
   onunload() {
     this.stopped = true;

@@ -1,9 +1,9 @@
 {
   "id": "hy-calendar",
-  "name": "HY Calendar",
+  "name": "Here·Yonder Calendar",
   "version": "1.0.0",
   "minAppVersion": "1.7.2",
-  "description": "Diary & Memo OS 日历，查看每日进度、日程和随心记，按日期进入日记与周期复盘。",
-  "author": "Obsidian Diary & Memo OS",
+  "description": "在日历上查看每天的任务、日程和随心记，打开日记或进行周期复盘。",
+  "author": "Here & Yonder",
   "isDesktopOnly": false
 }

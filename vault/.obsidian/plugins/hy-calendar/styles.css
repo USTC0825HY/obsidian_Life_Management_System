@@ -1,4 +1,4 @@
-/* HY Calendar · palettes live on the calendar element, including floating previews. */
+/* Here·Yonder Calendar · palettes live on the calendar element, including floating previews. */
 .hy-cal-root {
   --hy-cal-bg:var(--qi-paper,#eef6f0);
   --hy-cal-surface:var(--qi-panel,#f7fbf8);
@@ -175,6 +175,11 @@
 .hy-cal-root .hy-cal-plan button.hy-cal-disclosure {font-size:.93em;color:var(--hy-cal-accent);font-weight:500}
 .hy-cal-subtitle {display:block;margin-top:7px}
 .hy-cal-entry {font-size:.95em;white-space:pre-wrap;overflow-wrap:anywhere;margin:3px 0}
+.hy-cal-attachments {min-width:0;margin:2px 0 8px;padding-inline-start:.8em;overflow-wrap:anywhere}
+.hy-cal-root .hy-cal-attachments button {
+  min-width:0;max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere;
+  color:var(--hy-cal-accent);padding:3px 6px;border:1px solid var(--hy-cal-border);
+}
 .hy-cal-actions {gap:7px}
 .hy-cal-root button:is(.hy-cal-primary,.hy-cal-secondary) {
   flex:1 1 auto;border:1px solid var(--hy-cal-border);padding:8px 3px;font-size:.94em;font-weight:550;
@@ -225,7 +230,7 @@
   .hy-cal-counts {justify-content:flex-start}
 }
 
-/* HY Theme opt-in. No UI state changes or index rebuilds when the host changes colour. */
+/* Here·Yonder Theme opt-in. No UI state changes or index rebuilds when the host changes colour. */
 @media screen {
 body[data-hu-theme] .hy-cal-root[data-theme="qingci"]:not([data-mode="dark"]) {
   --hy-cal-bg:#eef6f0;--hy-cal-surface:#f7fbf8;--hy-cal-text:#234237;
@@ -300,3 +305,20 @@ body[data-hu-theme] .hy-cal-root[data-theme="hu"][data-mode="dark"] {
 }
 }
 @media print {.hy-cal-root .hy-cal-sheet::before {display:none!important}}
+
+.hy-cal-root .hy-cal-brand {
+  font-family:var(--yonder-font-latin,Georgia,serif);font-weight:400;
+  min-width:0;line-height:1.25;letter-spacing:0;white-space:nowrap;
+}
+.hy-cal-root .hy-cal-verse {
+  font:400 15px/1.5 var(--yonder-font-verse,STKaiti,KaiTi,serif);
+  color:var(--hy-cal-muted);text-align:center;letter-spacing:.08em;
+}
+.hy-cal-short-name {display:none;font-family:var(--yonder-font-heading,serif)}
+.hy-cal-root[data-density="compact"] .hy-cal-verse {display:none}
+@container hy-calendar (max-width:319px) {
+  .hy-cal-verse,.hy-cal-long-name {display:none}
+  .hy-cal-short-name {display:inline}
+}
+.hy-cal-bar.hy-cal-narrow .hy-cal-long-name {display:none}
+.hy-cal-bar.hy-cal-narrow .hy-cal-short-name {display:inline}

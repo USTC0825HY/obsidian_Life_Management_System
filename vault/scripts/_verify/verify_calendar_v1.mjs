@@ -15,7 +15,8 @@ const scripts = [
 const templates = ["日", "周", "季", "年"].map(prefix => "模板/" + prefix + "记模板.md");
 const manifest = JSON.parse(read(plugin + "manifest.json"));
 assert.equal(manifest.id, "hy-calendar");
-assert.equal(manifest.name, "HY Calendar");
+assert.equal(manifest.name, "Here·Yonder Calendar");
+assert.equal(manifest.author, "Here & Yonder");
 assert.equal(manifest.isDesktopOnly, false);
 const main = read(plugin + "main.js");
 assert.match(main, /\bregisterView\s*\(/);
@@ -42,6 +43,7 @@ for (const ch of css.replace(/\/\*[^]*?\*\//g, "").match(/[{}]/g) ?? []) {
 }
 assert.equal(depth, 0);
 const themes = new Function(read(engine + "themes.js"))();
+assert.equal(themes.getAvailableThemes().find(t => t.id === "hu")?.name, "跟随 Here·Yonder");
 for (const name of ["getAvailableThemes","getCurrentTheme","applyTheme","applyColorMode","applyDecoration","resetAppearance"]) {
   assert.equal(typeof themes[name], "function", name);
 }
@@ -65,7 +67,7 @@ assert.equal(swatch.dataset.decoration,"none");
 assert.equal(custom.interaction.confirmBeforeCreate,true);
 assert.ok(!("memoBody" in custom));
 assert.equal(themes.getCurrentTheme(themes.resetAppearance(custom)),"qingci");
-console.log("OK HY Calendar manifest, mobile boundaries, styles and preferences");
+console.log("OK Here·Yonder Calendar manifest, mobile boundaries, styles and preferences");
 
 const model = new Function(read(engine + "model.js"))();
 const mkIndex = new Function("app", "model", read(engine + "index.js"));
@@ -458,7 +460,7 @@ for (const phone of [false,true]) {
 }
 console.log("OK desktop/mobile selection, private previews, rapid month changes and view disposal");
 
-// Exercise the actual Quick Memo renderer without a browser, user notes or saved drafts.
+// Exercise the actual Here·Yonder Memo renderer without a browser, user notes or saved drafts.
 {
   const {app,put,writes} = fixture();
   put(stream("2026-12"),[
@@ -501,7 +503,7 @@ console.log("OK desktop/mobile selection, private previews, rapid month changes 
   assert.equal(draft.value,"UNSAVED");
   assert.deepEqual(writes,[]);
 }
-console.log("OK Quick Memo date filter, archived cards, clear filter and draft protection");
+console.log("OK Here·Yonder Memo date filter, archived cards, clear filter and draft protection");
 
 // Start and unload the native shell twice. No actual timers or file listeners
 // are installed by this mock; registrations are tracked like Obsidian Component.
@@ -519,10 +521,11 @@ console.log("OK Quick Memo date filter, archived cards, clear filter and draft p
   class Plugin {
     app = app;
     commands = new Map();
+    commandNames = new Map();
     events = [];
     intervals = [];
     registerView(id,create) { assert.equal(id,"hy-calendar"); this.create = create; }
-    addCommand(cmd) { assert.ok(!this.commands.has(cmd.id)); this.commands.set(cmd.id,cmd.callback); }
+    addCommand(cmd) { assert.ok(!this.commands.has(cmd.id)); this.commands.set(cmd.id,cmd.callback); this.commandNames.set(cmd.id,cmd.name); }
     addRibbonIcon() { return {remove(){}}; }
     addSettingTab() {}
     async loadData() { return {}; }
@@ -549,6 +552,11 @@ console.log("OK Quick Memo date filter, archived cards, clear filter and draft p
     await cal.onload();
     await layoutReady();
     assert.equal(cal.lastDiary,T);
+    assert.equal(cal.commandNames.get("open"),"打开日历");
+    assert.equal(cal.commandNames.get("open-right"),"在右侧栏打开");
+    assert.equal(cal.commandNames.get("today"),"返回今天");
+    assert.equal(cal.commandNames.get("open-today"),"打开今日日记");
+    assert.equal(cal.commandNames.get("open-week"),"打开本周周记");
     assert.equal(cal.views.size,0,"Phone should not open a sidebar on startup");
     for (const id of ["open","open-right","open-tab","today","open-today","locate","open-week","refresh","check"])
       assert.equal(typeof cal.commands.get(id),"function",id);

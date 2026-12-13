@@ -1,4 +1,4 @@
-// Shared persistent configuration hub + unified multi-tag parser for Diary & Quick Memo OS.
+// Shared persistent configuration hub + unified multi-tag parser for Here & Yonder.
 // Evaluate with: new Function("app", src)(app)
 const CONFIG_DIR = "日记/配置";
 const CONFIG_PATH = "日记/配置/diary-config.json";
@@ -901,7 +901,41 @@ function buildCustomModuleMarkdown(date, modDef) {
   return parts.join("\n");
 }
 
+// Display-only copy. Never serialized by loadConfig/saveConfig.
+const identity = Object.freeze({
+  name: "Here & Yonder", chinese: "寰宇", prefix: "Here·Yonder",
+  calendar: "Here·Yonder Calendar", memo: "Here·Yonder Memo",
+  theme: "Here·Yonder Theme", reminder: "Here·Yonder Reminder",
+  verse: Object.freeze({
+    home: "落笔记朝夕，举目望星河。",
+    daily: "一日长短，几行小记。",
+    memo: "偶得一念，且寄纸上。",
+    calendar: "日往月来，四时有序。",
+    review: "循旧迹，知来路。",
+    draft: "拾零成篇，缀字成章。"
+  })
+});
+
+function titlePage(host) {
+  const part = (tag, cls, text) => {
+    const node = host.ownerDocument.createElement(tag);
+    node.className = "yonder-" + cls;
+    node.textContent = text;
+    host.appendChild(node);
+    return node;
+  };
+  host.classList.add("yonder-front");
+  const h = part("h1", "latin", identity.name);
+  h.setAttribute("aria-label", identity.name + " · " + identity.chinese);
+  part("div", "chinese", identity.chinese).setAttribute("aria-hidden", "true");
+  part("span", "rule", "◇").setAttribute("aria-hidden", "true");
+  part("p", "verse", identity.verse.home);
+  const today = host.ownerDocument.defaultView?.moment?.();
+  if (today) part("div", "today", today.locale("zh-cn").format("YYYY 年 M 月 D 日 · dddd"));
+}
+
 return {
+  identity, titlePage,
   CONFIG_DIR,
   CONFIG_PATH,
   TONE_OPTIONS,

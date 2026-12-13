@@ -1,4 +1,4 @@
-// Quick Memo ("随心记") data layer: stream storage, thread CRUD, custom promote routing & draft assembly.
+// Here·Yonder Memo ("随心记") data layer: stream storage, thread CRUD, custom promote routing & draft assembly.
 const MEMO_ROOT = "00_Inbox_收集箱/个人随记";
 const STREAM_DIR = "00_Inbox_收集箱/个人随记/随心记流";
 const WORKBENCH_PATH = "00_Inbox_收集箱/个人随记/00_随心记工作台.md";
@@ -597,7 +597,7 @@ async function appendToExistingNote(memo, targetPath, { markArchived = true } = 
 }
 
 async function assembleDraftFromMemos(memos, { title, targetId = "article", customFolder = "", markArchived = false } = {}) {
-  if (!memos?.length) throw new Error("请至少勾选 1 条随心记用于拼装。");
+  if (!memos?.length) throw new Error("请至少选择一条随心记，再整理成文章。");
   syncFromSharedConfig();
   const target = PROMOTE_TARGETS.find(t => t.id === targetId) || PROMOTE_TARGETS.find(t => t.id === "article") || PROMOTE_TARGETS[0];
   const folder = cleanFolderInput(customFolder || target.folder);

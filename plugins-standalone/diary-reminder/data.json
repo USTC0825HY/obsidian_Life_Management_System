@@ -13,7 +13,7 @@
   "rules": [
     {
       "id": "daily-reflection",
-      "name": "今日总结与认知反思",
+      "name": "今日反思",
       "enabled": true,
       "time": "21:45",
       "frequency": "daily",
@@ -33,7 +33,7 @@
     },
     {
       "id": "weekly-review",
-      "name": "本周周记复盘",
+      "name": "本周复盘",
       "enabled": true,
       "time": "20:30",
       "frequency": "weekly",

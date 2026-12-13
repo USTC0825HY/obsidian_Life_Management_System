@@ -103,9 +103,23 @@ const wrap = el(root,"div","layout");
 const main = el(wrap,"section","main");
 const bar = el(main,"div","bar");
 env.icon(el(bar,"span","stamp"),"calendar-days");
-el(bar,"strong","brand","HY Calendar");
+const label = env.identity?.calendar || "Here·Yonder Calendar";
+const nameplate = el(bar,"strong","brand");
+nameplate.setAttribute("aria-label",label);
+nameplate.title = label;
+const longName = el(nameplate,"span","long-name",label);
+el(nameplate,"span","short-name","日历");
 iconBtn(bar,"refresh-cw","刷新当前月份",() => env.refresh());
 iconBtn(bar,"settings-2","日历设置",() => env.settingsPanel());
+if (env.identity) el(main,"div","verse",env.identity.verse.calendar);
+// Respond to pane resizing and device UI scale without touching the index.
+const measure = win?.ResizeObserver && new win.ResizeObserver(() => {
+  if (disposed) return;
+  bar.classList.remove("hy-cal-narrow");
+  if (longName.offsetWidth && bar.scrollWidth > bar.clientWidth + 1)
+    bar.classList.add("hy-cal-narrow");
+});
+measure?.observe(bar);
 const card = el(main,"div","sheet");
 const top = el(card,"div","monthbar");
 iconBtn(top,"chevron-left","上个月",() => move(-1));
@@ -278,6 +292,7 @@ function drawDetails() {
   if (!d.error) metric(metrics,"计划 / 实际",fmt(d.planCount)+" / "+fmt(d.actualCount));
   if (prefs.display.showMemo) metric(metrics,"随心记",d.memo?.error ? "未知" : fmt(d.memo?.total)+(d.memo?" 条":""));
   if (prefs.display.showReflection) metric(metrics,"每日反思",reflectionLabel(d));
+  if (prefs.display.showTasks && details?.linkCount) metric(metrics,"关联资料",fmt(details.linkCount)+" 份");
   const mods = details?.modules || [];
   for (const mod of mods) {
     if (mod.path) {
@@ -294,16 +309,23 @@ function drawDetails() {
   const pane = el(detail,"div","plan");
   group(pane,expanded?"收起当日计划":"展开当日计划",expanded,() => { expanded=!expanded;drawDetails(); });
   if (expanded && details) {
+    const links = prefs.display.showTasks ? env.taskLinks?.() : null;
+    const entry = (text, ref) => {
+      el(pane,"div","entry",text);
+      if (!links?.render || !ref?.links?.length) return;
+      const host = el(pane,"div","attachments");
+      links.render(host,ref.links,{sourcePath:ref.sourcePath,limit:3,newTab:true});
+    };
     const titles = prefs.display.showTasks ? details.taskTitles || [] : [];
     if (titles.length) {
       el(pane,"strong","subtitle","任务");
-      for (const text of titles) el(pane,"div","entry",text);
+      titles.forEach((text,i) => entry(text,details.taskLinks?.[i]));
     }
     const timeline = (details.schedule || []).filter(t => t.plan.length || t.actual.length);
     for (const t of timeline) {
       el(pane,"strong","subtitle",t.period);
       for (const [k,label] of [["plan","计划"],["actual","实际"]]) {
-        t[k].forEach((item,i) => el(pane,"div","entry",label+" "+(i+1)+" · "+item));
+        t[k].forEach((item,i) => entry(label+" "+(i+1)+" · "+item,t[k+"Links"]?.[i]));
       }
     }
     if (!titles.length && !timeline.length) el(pane,"div","muted",details.error ? "记录未能载入" : "暂无计划");
@@ -394,7 +416,7 @@ return {
   refresh, select, showMonth, applySettings, clearPreview,
   current: () => selected,
   destroy() {
-    disposed = true; epoch++; detailEpoch++; clearPreview();
+    disposed = true; measure?.disconnect(); epoch++; detailEpoch++; clearPreview();
     root.removeEventListener("scroll",clearPreview);
     root.replaceChildren(); cells.clear();
     gridData = details = null;

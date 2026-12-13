@@ -115,7 +115,7 @@ const parseWorkTime = (text) => {
   const effectiveRows = rows.filter(row => row.isClosed || row.isActiveCandidate);
   const completedSegments = rows.filter(row => row.isClosed).length;
   const draftCount = rows.filter(row => row.isDraft).length;
-  const status = active ? `进行中：${active.period}` : (effectiveRows.length ? "已收工" : "待打卡");
+  const status = active ? `进行中：${active.period}` : (effectiveRows.length ? "已收工" : "未开始");
   return { rows, periodTotals, totalMinutes, firstStart, lastEnd, active, segmentCount: effectiveRows.length, completedSegments, draftCount, allRowCount: rows.length, status };
 };
 const rows = [];

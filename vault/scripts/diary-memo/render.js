@@ -74,6 +74,7 @@ return (async () => {
   if (input?.date) selectDate(input.date);
 
   const root = create(mount, "section", "", "dm-workbench");
+  const identity = memoApi.sharedConfig?.()?.identity;
   const toastEl = create(root, "p", "", "dm-toast");
   const bodyHost = create(root, "div");
 
@@ -235,12 +236,12 @@ return (async () => {
   function renderComposer(parent) {
     const form = create(parent, "form", "", "dm-composer");
     const head = create(form, "div", "", "dm-composer-head");
-    create(head, "span", "随心捕捉 · 点开即写", "dm-composer-title");
-    create(head, "span", ui.filterDate ? "正在查看 " + ui.filterDate + " 的随心记，新记录仍写入今天。" : "像文件传输助手一样随时记下灵感、金句、摘录或录音笔链接（Ctrl+Enter 发送）", "dm-composer-sub");
+    create(head, "span", "写一条随心记", "dm-composer-title");
+    create(head, "span", ui.filterDate ? "正在查看 " + ui.filterDate + " 的随心记，新记录仍写入今天。" : "按 Ctrl / Cmd + Enter 保存", "dm-composer-sub");
 
     const textarea = create(form, "textarea", "", "dm-composer-input");
     textarea.rows = 3;
-    textarea.placeholder = "此刻想记什么？支持多段文字，直接粘贴标题+链接会自动整理成可点击链接…";
+    textarea.placeholder = "随手记下想法，也可以粘贴标题和链接。";
     textarea.value = ui.draftText || "";
     textarea.addEventListener("input", () => {
       ui.draftText = textarea.value;
@@ -278,7 +279,7 @@ return (async () => {
     if (ui.customTagOpen) {
       const cIn = create(chips, "input", "", "dm-mini-input");
       cIn.type = "text";
-      cIn.placeholder = "新标签回车（永久入库）";
+      cIn.placeholder = "输入标签，按回车添加";
       cIn.value = ui.customTagDraft || "";
       cIn.addEventListener("input", () => { ui.customTagDraft = cIn.value; });
       cIn.addEventListener("keydown", async e => {
@@ -342,7 +343,7 @@ return (async () => {
         await memoApi.addMemo({ content: val, tags: ui.draftTags });
         ui.draftText = "";
         ui.focusComposer = true;
-        setToast("已记入随心记灵感流 ✓");
+        setToast("随心记已保存");
         await reload();
       } catch (err) {
         setToast(err.message, true);
@@ -394,7 +395,7 @@ return (async () => {
     const rightTools = create(top, "div", "", "dm-right-tools");
     const searchIn = create(rightTools, "input", "", "dm-search-input");
     searchIn.type = "search";
-    searchIn.placeholder = "检索随心记内容或标签…";
+    searchIn.placeholder = "搜索内容或标签";
     searchIn.value = ui.searchQuery || "";
     searchIn.addEventListener("input", () => {
       ui.searchQuery = searchIn.value;
@@ -404,7 +405,7 @@ return (async () => {
     const asmToggle = create(
       rightTools,
       "button",
-      ui.assembleMode ? "退出拼装模式" : "✦ 多选拼装成稿",
+      ui.assembleMode ? "退出整理" : "整理成文章",
       `dm-accent-btn${ui.assembleMode ? " is-active" : ""}`
     );
     asmToggle.type = "button";
@@ -461,7 +462,7 @@ return (async () => {
       create(fRow, "span", "存放目录", "dm-row-label");
       const folderIn = create(fRow, "input", "", "dm-line-input");
       folderIn.type = "text";
-      folderIn.placeholder = "例如：00_工作与项目/03_工程/03_灵感归档（可填新目录，自动创建）";
+      folderIn.placeholder = "例如：写作/草稿。目录不存在时会自动创建。";
       folderIn.value = folderVal || "";
       const previewEl = create(fieldGrid, "div", "", "dm-promote-preview");
       const updatePreview = () => {
@@ -487,14 +488,14 @@ return (async () => {
       if (sc?.upsertPromoteTarget) {
         const savePreBtn = create(fRow, "button", "☆ 存为常用", "dm-ghost-btn");
         savePreBtn.type = "button";
-        savePreBtn.title = "把当前填写的目录加入上方快捷去向按钮";
+        savePreBtn.title = "将这个目录加入常用目录";
         savePreBtn.addEventListener("click", async () => {
           const cleanDir = String(folderIn.value || "").trim().replace(/^\/+|\/+$/g, "");
           if (!cleanDir) return;
           const tail = cleanDir.split("/").pop() || cleanDir;
           await sc.upsertPromoteTarget({ label: `自定义 · ${tail}`, folder: cleanDir });
           memoApi.syncFromSharedConfig?.();
-          setToast(`已保存常用去向目录：${cleanDir}`);
+          setToast(`已保存常用目录：${cleanDir}`);
           draw();
         });
       }
@@ -548,8 +549,13 @@ return (async () => {
     // Assemble Workbench Bar when assembleMode is active
     if (ui.assembleMode) {
       const box = create(bar, "form", "", "dm-assemble-box");
+      if (identity) {
+        const caption = create(box, "header", "", "yonder-draft");
+        create(caption, "strong", "整理成文章", "yonder-chinese");
+        create(caption, "div", identity.verse.draft, "yonder-verse");
+      }
       const topRow = create(box, "div", "", "dm-assemble-row");
-      create(topRow, "span", `已勾选 ${ui.selectedIds.size} 条灵感（点击下方卡片选择）`, "dm-assemble-count");
+      create(topRow, "span", `已选 ${ui.selectedIds.size} 条随心记`, "dm-assemble-count");
 
       const { folderIn, titleIn } = renderDestinationPicker(box, {
         folderVal: ui.assembleFolder,
@@ -558,7 +564,7 @@ return (async () => {
         onTargetSelect: (id, folder) => { ui.assembleTargetId = id; ui.assembleFolder = folder; },
         titleVal: ui.assembleTitle,
         onTitleChange: v => { ui.assembleTitle = v; },
-        titlePlaceholder: "输入拼装文章文件名（例如：消除模糊与构建认知骨架的方法论）",
+        titlePlaceholder: "输入文章草稿的文件名",
         browseKey: "assembleFolderBrowse"
       });
 
@@ -568,16 +574,16 @@ return (async () => {
       archCb.type = "checkbox";
       archCb.checked = Boolean(ui.assembleArchive);
       archCb.addEventListener("change", () => { ui.assembleArchive = archCb.checked; });
-      create(archLbl, "span", "拼装后将所选随心记标为「已归档」");
+      create(archLbl, "span", "生成草稿后归档所选随心记");
 
-      const genBtn = create(footRow, "button", "生成完整文章草稿 ↗", "dm-primary-btn");
+      const genBtn = create(footRow, "button", "生成文章草稿", "dm-primary-btn");
       genBtn.type = "submit";
       box.addEventListener("submit", async e => {
         e.preventDefault();
         if (busy) return;
         const picked = memos.filter(m => ui.selectedIds.has(m.id));
         if (!picked.length) {
-          setToast("请先在下方卡片上勾选至少 1 条随心记。", true);
+          setToast("请先在下方选择至少一条随心记。", true);
           return;
         }
         busy = true;
@@ -592,7 +598,7 @@ return (async () => {
           ui.assembleTitle = "";
           ui.selectedIds.clear();
           ui.assembleMode = false;
-          setToast(`已生成作品草稿：${created.path} ✓`);
+          setToast(`已生成文章草稿：${created.path} ✓`);
           await reload();
           await app.workspace.getLeaf(false).openFile(created);
         } catch (err) {
@@ -613,7 +619,7 @@ return (async () => {
 
     if (panel.mode === "thread") {
       const form = create(card, "form", "", "dm-subpanel");
-      create(form, "div", "↳ 延伸追记（顺着当前想法继续拆解，将自动附带时间戳归于本条下方）", "dm-subpanel-title");
+      create(form, "div", "延伸追记 · 自动记录时间", "dm-subpanel-title");
       const submitThread = async () => {
         const cleanTh = String(inp.value ?? "").replace(/[\r\n]+/g, " ").trim();
         if (busy || !cleanTh) return;
@@ -632,7 +638,7 @@ return (async () => {
       const inp = tagUi?.createAutoTextarea
         ? tagUi.createAutoTextarea(form, {
             value: panel.text || "",
-            placeholder: "例如：把数学家的抽象思考方式也内化到这套方法里…（Enter 追加）",
+            placeholder: "补充这条想法，按回车保存。",
             className: "dm-line-input dm-thread-textarea",
             rows: 2,
             onInput: val => { panel.text = val; },
@@ -647,7 +653,7 @@ return (async () => {
             return ta;
           })();
       const acts = create(form, "div", "", "dm-subpanel-actions");
-      const btn = create(acts, "button", "追加延伸", "dm-primary-btn is-sm");
+      const btn = create(acts, "button", "保存追记", "dm-primary-btn is-sm");
       btn.type = "submit";
       const cancel = create(acts, "button", "取消", "dm-ghost-btn");
       cancel.type = "button";
@@ -752,10 +758,10 @@ return (async () => {
     if (panel.mode === "promote") {
       const box = create(card, "div", "", "dm-subpanel");
       const tabRow = create(box, "div", "", "dm-tabs");
-      const tNew = create(tabRow, "button", "新建正式卡片 / 作品（可指定目录与文件名）", `dm-tab${ui.promoteTab === "new" ? " is-active" : ""}`);
+      const tNew = create(tabRow, "button", "新建笔记或草稿", `dm-tab${ui.promoteTab === "new" ? " is-active" : ""}`);
       tNew.type = "button";
       tNew.addEventListener("click", () => { ui.promoteTab = "new"; drawCardsOnly(); });
-      const tApp = create(tabRow, "button", "追加到库内已有笔记", `dm-tab${ui.promoteTab === "append" ? " is-active" : ""}`);
+      const tApp = create(tabRow, "button", "追加到已有笔记", `dm-tab${ui.promoteTab === "append" ? " is-active" : ""}`);
       tApp.type = "button";
       tApp.addEventListener("click", () => { ui.promoteTab = "append"; drawCardsOnly(); });
 
@@ -777,7 +783,7 @@ return (async () => {
         create(fRow, "span", "存放目录", "dm-row-label");
         const folderIn = create(fRow, "input", "", "dm-line-input");
         folderIn.type = "text";
-        folderIn.placeholder = "自定义目标文件夹（支持任意目录名，不存在会自动创建）";
+        folderIn.placeholder = "输入目录，若不存在会自动创建。";
         folderIn.value = ui.promoteFolder || "";
 
         const browseBtn = create(fRow, "button", ui.promoteFolderBrowse ? "收起目录" : "📁 浏览目录", "dm-ghost-btn");
@@ -793,7 +799,7 @@ return (async () => {
             if (!cleanDir) return;
             await sc.upsertPromoteTarget({ label: `自定义 · ${cleanDir.split("/").pop()}`, folder: cleanDir });
             memoApi.syncFromSharedConfig?.();
-            setToast(`已保存常用目录预设：${cleanDir}`);
+            setToast(`已保存常用目录：${cleanDir}`);
             drawCardsOnly();
           });
         }
@@ -852,7 +858,7 @@ return (async () => {
         archCb.addEventListener("change", () => { ui.promoteArchive = archCb.checked; });
         create(archLbl, "span", "升格后标为「🌲 已归档」");
 
-        const goBtn = create(acts, "button", "创建正式笔记并打开 ↗", "dm-primary-btn is-sm");
+        const goBtn = create(acts, "button", "创建并打开笔记", "dm-primary-btn is-sm");
         goBtn.type = "button";
         goBtn.addEventListener("click", async () => {
           if (busy) return;
@@ -883,7 +889,7 @@ return (async () => {
       } else {
         const qIn = create(box, "input", "", "dm-line-input");
         qIn.type = "search";
-        qIn.placeholder = "搜索目标笔记名称或路径（例如：示例条目、示例专题、永久笔记）…";
+        qIn.placeholder = "搜索笔记名称或路径";
         qIn.value = ui.appendQuery || "";
         const resList = create(box, "div", "", "dm-append-results");
 
@@ -903,7 +909,7 @@ return (async () => {
               try {
                 await memoApi.appendToExistingNote(memo, f.path, { markArchived: ui.promoteArchive });
                 ui.activePanel = null;
-                setToast(`已追加沉淀至「${f.basename}」✓`);
+                setToast(`已追加到「${f.basename}」✓`);
                 await reload();
               } catch (err) {
                 setToast(err.message, true);
@@ -927,7 +933,7 @@ return (async () => {
     cardsHost.replaceChildren();
     const list = filteredMemos();
     if (!list.length) {
-      create(cardsHost, "div", ui.filterDate ? ui.filterDate + " 没有符合筛选条件的随心记。" : memos.length ? "当前筛选条件下暂无随心记。" : "还没有随心记，在上方输入框写下今天的第一条想法吧！", "dm-empty");
+      create(cardsHost, "div", ui.filterDate ? ui.filterDate + " 没有符合筛选条件的随心记。" : memos.length ? "当前筛选条件下暂无随心记。" : "还没有随心记。可以在上方写下第一条想法。", "dm-empty");
       return;
     }
 
@@ -940,7 +946,7 @@ return (async () => {
       const metaLeft = create(cHead, "div", "", "dm-card-meta");
 
       if (ui.assembleMode) {
-        const selBtn = create(metaLeft, "button", isSelected ? "✓ 已选入成稿" : "+ 选入成稿", `dm-select-pill${isSelected ? " is-active" : ""}`);
+        const selBtn = create(metaLeft, "button", isSelected ? "✓ 已选择" : "+ 选择", `dm-select-pill${isSelected ? " is-active" : ""}`);
         selBtn.type = "button";
         selBtn.addEventListener("click", () => {
           if (ui.selectedIds.has(memo.id)) ui.selectedIds.delete(memo.id);
@@ -1137,6 +1143,12 @@ return (async () => {
 
   function draw() {
     bodyHost.replaceChildren();
+    if (identity && !ui.assembleMode) {
+      const heading = create(bodyHost, "header", "", "yonder-memo");
+      create(heading, "span", identity.memo, "yonder-latin");
+      create(heading, "strong", "随心记", "yonder-chinese");
+      create(heading, "div", identity.verse.memo, "yonder-verse");
+    }
     renderComposer(bodyHost);
     renderPeriodStrip(bodyHost);
     renderFilterAndAssembleBar(bodyHost);

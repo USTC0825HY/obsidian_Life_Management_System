@@ -8,10 +8,10 @@ const entries = [
   ["forest","森林松绿","pine","山间松林"],
   ["midnight","暗夜星辰","stars","月与星轨"],
   ["monochrome","极简黑白","grid","细线网格"],
-  ["ustc","中科大·红专并进","campus","红砖与星轨"],
-  ["ccnu","华中师大·忠诚博雅","laurel","桂树与学堂"],
+  ["ustc","中国科大·红专并进","campus","孺子牛与老北门","红专并进，理实交融。"],
+  ["ccnu","华中师大·忠诚博雅","laurel","桂子山与博雅广场","忠诚博雅，朴实刚毅。"],
   ["satellite","卫星·宇宙","orbit","地球与卫星"]
-].map(([id,name,art,artName])=>({id,name,art,artName}));
+].map(([id,name,art,artName,motto])=>({id,name,art,artName,motto}));
 const defaults = {
   "schemaVersion": 1,
   "shared": {

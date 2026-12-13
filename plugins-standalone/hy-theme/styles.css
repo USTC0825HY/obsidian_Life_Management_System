@@ -244,3 +244,9 @@ body[data-hu-theme] .hy-theme-panel .ht-grid {align-items:stretch}
   background:color-mix(in srgb,var(--hu-surface) 70%,var(--hu-panel));
   border:1px solid var(--hu-border);box-shadow:var(--hu-shadow);
 }
+
+.hy-theme-panel .ht-card .ht-name {font-family:var(--yonder-font-heading,serif)}
+.hy-theme-panel .ht-card .ht-motto {
+  display:block;white-space:normal;text-wrap:balance;padding:2px 5px;
+  font:400 15px/1.5 var(--yonder-font-verse,STKaiti,KaiTi,serif);color:var(--hu-muted,var(--text-muted));
+}

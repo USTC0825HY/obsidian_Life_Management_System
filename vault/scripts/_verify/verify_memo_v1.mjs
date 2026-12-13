@@ -309,9 +309,9 @@ const memoApi = new Function("app", dataSrc)(seedApp.app);
 
 // 3a. smartNormalizeInput (长链接AI recorder card + r.qq.com URL pairing)
 const norm1 = memoApi.smartNormalizeInput(
-  "读书会讨论纪要\nhttps://example.com/voicerecorder?demo=one"
+  "会议录音整理\nhttps://example.com/voicerecorder?demo=one"
 );
-assert.equal(norm1, "[读书会讨论纪要](https://example.com/voicerecorder?demo=one)");
+assert.equal(norm1, "[会议录音整理](https://example.com/voicerecorder?demo=one)");
 
 const norm2 = memoApi.smartNormalizeInput("第一行灵感\nhttps://example.com/a\n第二行补充");
 assert.ok(norm2.includes("https://example.com/a"), "Non-paired multi-line should remain intact");
@@ -460,7 +460,7 @@ assert.ok(cards.length >= 2, "Unarchived stream should display newly added memo 
 assert.ok(container.textContent.includes("在界面里测试一条新的随手闪念。"));
 
 // Verify multi-select assemble mode toggle works cleanly
-const asmBtn = container.findAll(n => n.tagName === "BUTTON" && n.textContent.includes("多选拼装成稿"))[0];
+const asmBtn = container.findAll(n => n.tagName === "BUTTON" && n.textContent.includes("整理成文章"))[0];
 assert.ok(asmBtn, "Assemble mode toggle button should exist");
 await asmBtn.dispatch("click");
 assert.ok(container.findOne(n => n.tagName === "FORM" && n.className === "dm-assemble-box"), "Assemble box should appear");
@@ -474,6 +474,8 @@ console.log("[5/5] Testing .obsidian/plugins/quick-memo plugin lifecycle, view, 
 
 const qmManifest = JSON.parse(readRel(".obsidian/plugins/quick-memo/manifest.json"));
 assert.equal(qmManifest.id, "quick-memo");
+assert.equal(qmManifest.name, "Here·Yonder Memo");
+assert.equal(qmManifest.author, "Here & Yonder");
 assert.equal(qmManifest.isDesktopOnly, false);
 
 const qmData = JSON.parse(readRel(".obsidian/plugins/quick-memo/data.json"));
@@ -606,13 +608,20 @@ await plugin.onload();
 
 assert.equal(ribbonCalls.length, 1, "Should register left ribbon button");
 assert.equal(ribbonCalls[0].icon, "feather");
+assert.equal(ribbonCalls[0].title, "随心记");
+assert.deepEqual(Object.fromEntries(commandCalls.map(c => [c.id, c.name])), {
+  "open-quick-memo-default":"打开随心记", "open-quick-memo-tab":"在主窗口标签页打开",
+  "open-quick-memo-right":"在右侧栏打开", "open-quick-memo-left":"在左侧栏打开",
+  "open-quick-memo-capture":"快速记录", "open-quick-memo-stream":"打开本月随心记"
+});
 assert.equal(commandCalls.length, 6, "Should register 6 workspace commands");
 
 // Click left ribbon button -> opens QuickMemoView in main tab
 await ribbonCalls[0].cb();
 assert.equal(leaves.length, 1);
 assert.equal(leaves[0].view.getViewType(), "quick-memo-workbench");
-assert.ok(leaves[0].view.contentEl.textContent.includes("随心记 · Quick Memo"));
+assert.equal(leaves[0].view.getDisplayText(), "Here·Yonder Memo");
+assert.equal(leaves[0].view.contentEl.findOne(n => n.className === "qm-topbar-name").textContent, "随心记");
 
 // Open QuickCaptureModal and save a 长链接memo
 await plugin.openQuickCaptureModal();
@@ -620,6 +629,7 @@ const { QuickCaptureModal } = QuickMemoPlugin;
 const { memoApi: modalApi } = await plugin.loadWorkbenchScripts();
 const modal = new QuickCaptureModal(uiApp.app, plugin, modalApi);
 modal.open();
+assert.ok(modal.contentEl.textContent.includes("快速记录"));
 const mTa = modal.contentEl.findOne(n => n.tagName === "TEXTAREA");
 mTa.value = "左边栏插件弹窗记录的一条随笔";
 const saveBtn = modal.contentEl.findAll(n => n.tagName === "BUTTON" && n.textContent.includes("保存随心记"))[0];
@@ -632,8 +642,9 @@ assert.ok(afterModal.some(x => x.content.includes("左边栏插件弹窗记录�
 // Also verify opening left sidebar leaf directly
 await plugin.openWorkbenchView("left");
 assert.ok(leaves.some(l => l.getRoot() === leftSplit), "Should support docking inside left sidebar");
+assert.equal(leaves.find(l => l.getRoot() === leftSplit).view.getDisplayText(),"随心记");
 
-console.log("[PASS] Quick Memo plugin Ribbon, Tab, Left Sidebar, and Modal capture all verified!");
+console.log("[PASS] Here·Yonder Memo plugin Ribbon, Tab, Left Sidebar, and Modal capture all verified!");
 
 // ---------------------------------------------------------------------------
 // 6. Test 5-Period Stats (Daily/Weekly/Monthly/Quarterly/Yearly) & Diary Link
@@ -712,7 +723,7 @@ assert.ok(homeMount.findOne(n => n.className === "diary-home-memo-bar"), "Home h
 
 // Verify open-source ZIP artifact exists in live workspace
 if (isLiveVault) {
-  const osZipPath = path.join(ROOT, "00_Inbox_收集箱/分享包/Obsidian-Diary-Memo-OS_开源发行包_v1.0.zip");
+  const osZipPath = path.join(ROOT, "00_Inbox_收集箱/分享包/Here-and-Yonder_开源发行包_v1.0.zip");
   assert.ok(fs.existsSync(osZipPath) && fs.statSync(osZipPath).size > 50000, "Sanitized open-source ZIP bundle should exist");
 }
 

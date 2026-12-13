@@ -24,17 +24,17 @@ const REFLECTION_PROMPTS = new Set([
 ]);
 
 const CHECK_CATALOG = [
-  { id: "daily_exists", label: "今日主日记", actionLabel: "打开/创建主日记", group: "daily" },
-  { id: "daily_todos", label: "今日待办闭环", actionLabel: "定位今日待办", group: "daily" },
-  { id: "daily_schedule_actual", label: "日程实际推进与偏差", actionLabel: "定位今日日程", group: "daily" },
-  { id: "module_work", label: "工作记忆打卡", actionLabel: "打开工作记忆台", group: "module" },
-  { id: "module_sport", label: "运动专项打卡", actionLabel: "打开运动训练台", group: "module" },
-  { id: "module_calories", label: "饮食热量打卡", actionLabel: "打开饮食热量台", group: "module" },
-  { id: "daily_reflection", label: "今日总结与认知反思", actionLabel: "定位今日反思", group: "daily" },
-  { id: "weekly_review", label: "本周周记复盘", actionLabel: "打开本周周记", group: "period" },
-  { id: "quarterly_review", label: "本季季度复盘", actionLabel: "打开本季季记", group: "period" },
-  { id: "yearly_review", label: "年度战略复盘", actionLabel: "打开本年年记", group: "period" },
-  { id: "custom", label: "自定义定时事项", actionLabel: "打开目标笔记", group: "custom" }
+  { id: "daily_exists", label: "今日日记", actionLabel: "打开今日日记", group: "daily" },
+  { id: "daily_todos", label: "今日待办", actionLabel: "查看待办", group: "daily" },
+  { id: "daily_schedule_actual", label: "实际日程", actionLabel: "查看日程", group: "daily" },
+  { id: "module_work", label: "工作记录", actionLabel: "打开工作记录", group: "module" },
+  { id: "module_sport", label: "运动记录", actionLabel: "打开运动记录", group: "module" },
+  { id: "module_calories", label: "饮食记录", actionLabel: "打开饮食记录", group: "module" },
+  { id: "daily_reflection", label: "今日反思", actionLabel: "查看反思", group: "daily" },
+  { id: "weekly_review", label: "本周复盘", actionLabel: "打开本周周记", group: "period" },
+  { id: "quarterly_review", label: "季度复盘", actionLabel: "打开本季季记", group: "period" },
+  { id: "yearly_review", label: "年度复盘", actionLabel: "打开本年年记", group: "period" },
+  { id: "custom", label: "自定义提醒", actionLabel: "打开目标笔记", group: "custom" }
 ];
 
 const WEEKDAY_LABELS = [
@@ -65,7 +65,7 @@ const DEFAULT_SETTINGS = {
   rules: [
     {
       id: "midday-check",
-      name: "午间进度轻核",
+      name: "午间进度检查",
       enabled: false,
       time: "14:30",
       frequency: "daily",
@@ -78,7 +78,7 @@ const DEFAULT_SETTINGS = {
     },
     {
       id: "work-sport-checkin",
-      name: "工作现场与运动打卡",
+      name: "工作与运动记录",
       enabled: true,
       time: "20:30",
       frequency: "daily",
@@ -91,7 +91,7 @@ const DEFAULT_SETTINGS = {
     },
     {
       id: "daily-reflection",
-      name: "今日总结与认知反思",
+      name: "今日反思",
       enabled: true,
       time: "21:45",
       frequency: "daily",
@@ -104,7 +104,7 @@ const DEFAULT_SETTINGS = {
     },
     {
       id: "bedtime-closure",
-      name: "睡前全项闭环收口",
+      name: "睡前检查",
       enabled: true,
       time: "22:45",
       frequency: "daily",
@@ -117,7 +117,7 @@ const DEFAULT_SETTINGS = {
     },
     {
       id: "weekly-review",
-      name: "本周周记复盘与下周焦点",
+      name: "本周复盘",
       enabled: true,
       time: "20:30",
       frequency: "weekly",
@@ -130,7 +130,7 @@ const DEFAULT_SETTINGS = {
     },
     {
       id: "quarterly-review",
-      name: "本季战役复盘与季记校准",
+      name: "季度复盘",
       enabled: true,
       time: "20:00",
       frequency: "quarter_end",
@@ -143,7 +143,7 @@ const DEFAULT_SETTINGS = {
     },
     {
       id: "yearly-review",
-      name: "年度战略复盘与年记收官",
+      name: "年度复盘",
       enabled: true,
       time: "20:00",
       frequency: "year_end",
@@ -301,7 +301,16 @@ function parseDailyTodosStats(dailyMarkdown) {
     if (fm) { fence = fm[1]; continue; }
     const m = cbRe.exec(raw);
     if (!m) continue;
-    let body = (m[4] || "")
+    // Keep attachment destinations and Obsidian block IDs out of reminders.
+    // This plugin also runs on its own, without the task renderer.
+    const body = (m[4] || "")
+      .replace(/(?:^|\s)📎\s+(?=\[).*$/u, "")
+      .replace(/(?:^|\s)\^[a-zA-Z0-9-]+\s*$/, "")
+      // Plain links can also appear in the title. Notifications may show
+      // their display text, never a vault path or a URL with private parameters.
+      .replace(/!?\[\[[^\]|\n]+(?:\|([^\]\n]*))?\]\]/g, (_, alias) => alias?.trim() || "笔记")
+      .replace(/!?\[([^\[\]\n]*)\]\((?:[^()\n]|\([^()\n]*\))*\)/g, (_, label) => label.trim() || "链接")
+      .replace(/<?https?:\/\/[^\s<>，。！？、；）]+>?/gi, "链接")
       .replace(/(?:\[|【)[^\]】\n]+(?:\]|】)/g, "")
       .replace(/(?<![\\#\p{L}\p{N}_/-])#[\p{L}_][\p{L}\p{N}_/-]{0,36}(?![\p{L}\p{N}_/-])/gu, "")
       .trim();
@@ -486,69 +495,69 @@ async function evaluateSnapshot(app, dateStr, state, now = new Date()) {
   const items = {
     daily_exists: {
       id: "daily_exists",
-      label: "今日主日记",
+      label: "今日日记",
       done: dailyRes.exists,
-      detail: dailyRes.exists ? "今日主日记已创建" : "今日主日记尚未创建",
+      detail: dailyRes.exists ? "今日日记已创建" : "今日日记尚未创建",
       path: dailyPath,
       heading: ""
     },
     daily_todos: {
       id: "daily_todos",
-      label: "今日待办闭环",
+      label: "今日待办",
       done: !dailyRes.exists ? false : (todos.total === 0 || todos.done === todos.total),
       detail: !dailyRes.exists
-        ? "主日记未创建，待办未开启"
+        ? "还没有今日日记"
         : todos.total === 0
-          ? (todos.canceled > 0 ? `今日事项已归档 (${todos.canceled} 项已略过)` : "今日暂未添加待办")
+          ? (todos.canceled > 0 ? `今天有 ${todos.canceled} 项已略过` : "今日暂未添加待办")
           : todos.done === todos.total
             ? `已全部完成 (${todos.done}/${todos.total})`
-            : `尚余 ${todos.total - todos.done} 项待收口${todos.partial ? `（含阶段完成 ${todos.partial} 项）` : ""}：${todos.pending.slice(0, 2).join("、")}${todos.pending.length > 2 ? "…" : ""}`,
+            : `还有 ${todos.total - todos.done} 项未完成${todos.partial ? `（含阶段完成 ${todos.partial} 项）` : ""}：${todos.pending.slice(0, 2).join("、")}${todos.pending.length > 2 ? "…" : ""}`,
       path: dailyPath,
       heading: "今日待办"
     },
     daily_schedule_actual: {
       id: "daily_schedule_actual",
-      label: "日程实际推进与偏差",
+      label: "实际日程",
       done: schedActualDone,
-      detail: schedActualDone ? "今日日程已有实际推进记录" : "「今日日程」右侧实际推进与偏差尚未记录",
+      detail: schedActualDone ? "已记录实际日程" : "尚未填写日程右侧的实际记录",
       path: dailyPath,
       heading: "今日日程"
     },
     module_work: {
       id: "module_work",
-      label: "工作记忆打卡",
+      label: "工作记录",
       done: workDone,
-      detail: workDone ? "今日工作记忆台已沉淀" : (workRes.exists ? "工作模块已创建但正文仍为空" : "今日工作记忆台尚未记录"),
+      detail: workDone ? "已记录今天的工作" : (workRes.exists ? "工作记录还是空的" : "还没有今天的工作记录"),
       path: workPath,
       heading: "实验与工程现场"
     },
     module_sport: {
       id: "module_sport",
-      label: "运动专项打卡",
+      label: "运动记录",
       done: sportDone,
-      detail: sportDone ? "今日运动训练已打卡" : (sportRes.exists ? "运动模块已创建但无训练记录" : "今日运动训练台尚未记录"),
+      detail: sportDone ? "已记录今天的运动" : (sportRes.exists ? "运动记录还是空的" : "还没有今天的运动记录"),
       path: sportPrim.exists || !sportLeg.exists ? sportPathPrimary : sportPathLegacy,
       heading: "训练记录"
     },
     module_calories: {
       id: "module_calories",
-      label: "饮食热量打卡",
+      label: "饮食记录",
       done: calDone,
-      detail: calDone ? "今日餐次热量已记录" : "今日热量表尚未记录",
+      detail: calDone ? "已记录今天的饮食" : "还没有今天的饮食记录",
       path: calPath,
       heading: "餐次记录"
     },
     daily_reflection: {
       id: "daily_reflection",
-      label: "今日总结与认知反思",
+      label: "今日反思",
       done: reflectionDone,
-      detail: reflectionDone ? "今日「## 反思」已填写" : "今日总结与认知反思尚未填写",
+      detail: reflectionDone ? "已填写今日反思" : "今日反思尚未填写",
       path: dailyPath,
       heading: "反思"
     },
     weekly_review: {
       id: "weekly_review",
-      label: `本周周记复盘 (${wk})`,
+      label: `本周复盘 (${wk})`,
       done: weekDone,
       detail: weekDone ? `${wk} 本周复盘已填写` : (weekRes.exists ? `${wk}「本周复盘」表格尚为空` : `${wk} 周记尚未创建`),
       path: weekPath,
@@ -558,7 +567,7 @@ async function evaluateSnapshot(app, dateStr, state, now = new Date()) {
     },
     quarterly_review: {
       id: "quarterly_review",
-      label: `本季季度复盘 (${qk})`,
+      label: `季度复盘 (${qk})`,
       done: quarterDone,
       detail: quarterDone ? `${qk} 季度复盘已填写` : (quarterRes.exists ? `${qk}「季度复盘」表格尚为空` : `${qk} 季记尚未创建`),
       path: quarterPath,
@@ -568,7 +577,7 @@ async function evaluateSnapshot(app, dateStr, state, now = new Date()) {
     },
     yearly_review: {
       id: "yearly_review",
-      label: `年度战略复盘 (${yk})`,
+      label: `年度复盘 (${yk})`,
       done: yearDone,
       detail: yearDone ? `${yk} 年度复盘已填写` : (yearRes.exists ? `${yk}「年度复盘」表格尚为空` : `${yk} 年记尚未创建`),
       path: yearPath,
@@ -599,7 +608,7 @@ function evaluateRule(rule, snapshot) {
         id: "custom",
         label: rule.name || "自定义提醒",
         done: customDone,
-        detail: rule.customNote || (customDone ? "已标记今日完成" : "到点提醒事项（完成后可手动标为已做）"),
+        detail: rule.customNote || (customDone ? "已标记今日完成" : "做完后可以手动标记为已完成。"),
         path: rule.customTargetPath || snapshot.items.daily_exists.path,
         heading: ""
       });
@@ -843,23 +852,23 @@ class DiaryReminderPlugin extends Plugin {
       }
     });
 
-    this.addRibbonIcon("bell-ring", "今日打卡与反思自检", () => this.openCheckinPanel());
+    this.addRibbonIcon("bell-ring", "日记提醒", () => this.openCheckinPanel());
 
     this.addCommand({
       id: "open-checkin-panel",
-      name: "打开今日打卡与反思自检窗口",
+      name: "检查今日记录",
       callback: () => this.openCheckinPanel()
     });
 
     this.addCommand({
       id: "quick-write-reflection",
-      name: "快速记录今日总结与反思",
+      name: "写今日反思",
       callback: () => this.openCheckinPanel({ focusReflection: true })
     });
 
     this.addCommand({
       id: "test-reminder-alert",
-      name: "测试当前打卡定时提醒",
+      name: "测试提醒",
       callback: () => this.triggerTestReminder()
     });
 
@@ -925,7 +934,7 @@ class DiaryReminderPlugin extends Plugin {
     this.statusBarEl.removeClass("is-ok", "is-warn");
     if (totalPendingCount === 0) {
       this.statusBarEl.addClass("is-ok");
-      this.statusBarEl.textContent = "✓ 今日已闭环";
+      this.statusBarEl.textContent = "✓ 今日记录已完成";
     } else {
       this.statusBarEl.addClass("is-warn");
       const labels = corePending.map(id => {
@@ -934,16 +943,16 @@ class DiaryReminderPlugin extends Plugin {
         return "运动";
       }).join("·");
       const nextTag = this.settings.statusBarShowNext && nextRule ? ` | ⏰${nextRule.time}` : "";
-      this.statusBarEl.textContent = `待打卡:${labels}${nextTag}`;
+      this.statusBarEl.textContent = `待记录：${labels}${nextTag}`;
     }
 
     const lines = [
-      `Obsidian Diary & Memo OS · ${snapshot.date}`,
+      `Here & Yonder · 日记提醒 · ${snapshot.date}`,
       `今日反思：${snapshot.items.daily_reflection.detail}`,
-      `工作记忆：${snapshot.items.module_work.detail}`,
-      `运动打卡：${snapshot.items.module_sport.detail}`,
-      nextRule ? `下次提醒：${nextRule.time} ${nextRule.rule.name}` : "今日后续暂无待触发定时提醒",
-      "点击打开打卡与反思面板"
+      `工作记录：${snapshot.items.module_work.detail}`,
+      `运动记录：${snapshot.items.module_sport.detail}`,
+      nextRule ? `下次提醒：${nextRule.time} ${nextRule.rule.name}` : "今天没有其他提醒",
+      "点击检查今日记录"
     ];
     this.statusBarEl.setAttribute("aria-label", lines.join("\n"));
     return { snapshot, nextRule };
@@ -1027,8 +1036,8 @@ class DiaryReminderPlugin extends Plugin {
       ? `⏰ ${triggeredRules.map(r => r.name).join(" + ")}`
       : `⏰ ${rule.name}`;
     const body = pendingLabels.length
-      ? `待补卡 / 待记录：${pendingLabels.join("、")}`
-      : (rule.customNote || "定时事项提醒时间到");
+      ? `待完成：${pendingLabels.join("、")}`
+      : (rule.customNote || "到了设定的提醒时间。");
 
     this.playChimeSound();
     new Notice(`${title}\n${body}`, 6500);
@@ -1049,7 +1058,7 @@ class DiaryReminderPlugin extends Plugin {
       this.activeModal.open();
     };
 
-    this.sendDesktopNotification(title, body, openPopup);
+    this.sendDesktopNotification("Here & Yonder · " + title, body, openPopup);
     openPopup();
   }
 
@@ -1061,7 +1070,7 @@ class DiaryReminderPlugin extends Plugin {
       allIds.push("weekly_review");
     }
     this.activeModal = new ReminderModal(this.app, this, {
-      rule: { id: "manual-inspect", name: "今日打卡与总结自检台", time: formatTimeLocal(), checks: allIds },
+      rule: { id: "manual-inspect", name: "今日记录检查", time: formatTimeLocal(), checks: allIds },
       triggeredRules: [],
       checkIds: allIds,
       snapshot,
@@ -1224,7 +1233,7 @@ class DiaryReminderPlugin extends Plugin {
       const base = this.app.vault.adapter?.getBasePath?.();
       const pluginDir = this.getPluginFolderPath();
       if (!base || !pluginDir) {
-        new Notice("仅支持 Windows 桌面端目录操作。");
+        new Notice("后台提醒仅支持 Windows。");
         return;
       }
       const scriptPath = `${pluginDir}\\windows-watchdog.ps1`;
@@ -1235,22 +1244,22 @@ class DiaryReminderPlugin extends Plugin {
         const psCmd = `powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "${scriptPath}" -VaultPath "${base}" -VaultName "${vaultName}"`;
         execFile("schtasks.exe", ["/Create", "/F", "/SC", "DAILY", "/ST", time, "/TN", TASK_NAME, "/TR", psCmd], (err, _out, stderr) => {
           if (err) new Notice("注册 Windows 任务失败：" + (stderr || err.message), 6000);
-          else new Notice(`已注册 Windows 系统定时提醒：每天 ${time}（${TASK_NAME}）`, 5000);
+          else new Notice(`已设置 Windows 日记提醒，每天 ${time} 提醒。`, 5000);
         });
       } else if (action === "uninstall") {
         execFile("schtasks.exe", ["/Delete", "/F", "/TN", TASK_NAME], (err, _out, stderr) => {
           if (err) new Notice("卸载提示：" + (stderr || err.message), 5000);
-          else new Notice(`已卸载 Windows 定时任务 ${TASK_NAME}`, 4000);
+          else new Notice(`已移除 Windows 日记提醒。`, 4000);
         });
       } else if (action === "test") {
         execFile("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", scriptPath, "-VaultPath", base, "-VaultName", vaultName, "-ForceTest"], (err, out, stderr) => {
           if (err) new Notice("试运行失败：" + (stderr || err.message), 6000);
-          else new Notice(out?.trim() || "已触发 Windows Toast 测试通知", 4500);
+          else new Notice(out?.trim() || "已发送 Windows 测试通知。", 4500);
         });
       } else if (action === "query") {
         execFile("schtasks.exe", ["/Query", "/TN", TASK_NAME], (err) => {
-          if (err) new Notice("当前尚未注册 Windows 后台定时任务（可直接点击注册）。", 4500);
-          else new Notice(`Windows 后台任务「${TASK_NAME}」已处于启用状态。`, 4500);
+          if (err) new Notice("尚未注册 Windows 后台任务。", 4500);
+          else new Notice(`Windows 日记提醒已启用。`, 4500);
         });
       }
     } catch (e) {
@@ -1288,7 +1297,7 @@ class ReminderModal extends Modal {
     // Header
     const head = contentEl.createDiv("dr-modal-head");
     const titleWrap = head.createDiv("dr-modal-title-wrap");
-    titleWrap.createSpan({ text: isManual ? "打卡自检" : `定时提醒 · ${rule.time || ""}`, cls: "dr-kicker" });
+    titleWrap.createSpan({ text: isManual ? "日记提醒" : `定时提醒 · ${rule.time || ""}`, cls: "dr-kicker" });
     titleWrap.createEl("h2", { text: rule.name, cls: "dr-modal-title" });
     head.createSpan({ text: `${snapshot.date} · ${snapshot.weekKey}`, cls: "dr-date-pill" });
 
@@ -1305,11 +1314,11 @@ class ReminderModal extends Modal {
     const toolbar = contentEl.createDiv("dr-toolbar-row");
     const pendingCount = evalSummary.pending.length;
     toolbar.createSpan({
-      text: pendingCount === 0 ? "✓ 当前检测项已全部完成" : `还有 ${pendingCount} 项待打卡 / 待填写`,
+      text: pendingCount === 0 ? "✓ 已全部完成" : `还有 ${pendingCount} 项未完成`,
       cls: pendingCount === 0 ? "dr-summary-pill is-ok" : "dr-summary-pill is-warn"
     });
     const toggleAllBtn = toolbar.createEl("button", {
-      text: this.showAll ? "只看本次规则项" : "查看今日全项状态",
+      text: this.showAll ? "只看本次提醒" : "查看全部记录",
       cls: "dr-ghost-btn"
     });
     toggleAllBtn.type = "button";
@@ -1358,7 +1367,7 @@ class ReminderModal extends Modal {
     if (shouldShowReflectBox) {
       const box = contentEl.createDiv("dr-reflect-box");
       const bHead = box.createDiv("dr-reflect-head");
-      bHead.createSpan({ text: "✍️ 今日总结与反思快记（直接写入今日主日记「## 反思」）", cls: "dr-reflect-title" });
+      bHead.createSpan({ text: "今日反思", cls: "dr-reflect-title" });
       const chips = bHead.createDiv("dr-prompt-chips");
       for (const prefix of ["今日收获：", "问题/偏差：", "明日最关键一步："]) {
         const c = chips.createEl("button", { text: `+ ${prefix}`, cls: "dr-chip-btn" });
@@ -1376,8 +1385,8 @@ class ReminderModal extends Modal {
         attr: {
           rows: "3",
           placeholder: snapshot.items.daily_reflection.done
-            ? "今日已写反思，可继续在此补充一条反思或认知觉察…"
-            : "写 1~2 句今日最深的复盘、实验心得或训练体感，提交后自动完成今日反思打卡…"
+            ? "今天已写过反思，可以继续补充。"
+            : "今天有什么收获？明天想做哪些调整？"
         }
       });
       textarea.value = this.reflectionDraft;
@@ -1387,14 +1396,14 @@ class ReminderModal extends Modal {
 
       const submitRow = box.createDiv("dr-reflect-actions");
       const writeBtn = submitRow.createEl("button", {
-        text: "写入「## 反思」并完成打卡 ✓",
+        text: "保存到今日日记",
         cls: "dr-primary-btn"
       });
       writeBtn.type = "button";
       writeBtn.addEventListener("click", async () => {
         const val = textarea.value.trim();
         if (!val) {
-          new Notice("请先输入 1~2 句总结内容");
+          new Notice("请先写下今日反思。");
           textarea.focus();
           return;
         }
@@ -1402,7 +1411,7 @@ class ReminderModal extends Modal {
         try {
           await this.plugin.writeQuickReflection(snapshot.date, val);
           this.reflectionDraft = "";
-          new Notice(`已写入 ${snapshot.date} 的「## 反思」并完成打卡 ✓`);
+          new Notice(`已保存到 ${snapshot.date} 日记的「反思」中。`);
           this.opts.snapshot = (await this.plugin.getTodayStatus()).snapshot;
           this.render();
         } catch (err) {
@@ -1426,7 +1435,7 @@ class ReminderModal extends Modal {
         sBtn.type = "button";
         sBtn.addEventListener("click", async () => {
           await this.plugin.snoozeRules(triggeredRules, mins, snapshot.date);
-          new Notice(`已延后 ${mins} 分钟后再次提醒`);
+          new Notice(`将在 ${mins} 分钟后再次提醒。`);
           this.close();
         });
       }
@@ -1434,7 +1443,7 @@ class ReminderModal extends Modal {
       skipBtn.type = "button";
       skipBtn.addEventListener("click", async () => {
         await this.plugin.dismissRulesToday(triggeredRules, snapshot.date);
-        new Notice("今日已跳过该项提醒");
+        new Notice("今天已略过这项提醒。");
         this.close();
       });
     } else {
@@ -1442,8 +1451,8 @@ class ReminderModal extends Modal {
       testBtn.type = "button";
       testBtn.addEventListener("click", () => {
         this.plugin.playChimeSound();
-        this.plugin.sendDesktopNotification("⏰ 日记打卡测试通知", "通知通道工作正常，点击可拉回 Obsidian", () => {});
-        new Notice("已触发提示音与桌面通知测试");
+        this.plugin.sendDesktopNotification("Here & Yonder · 日记提醒测试", "桌面通知正常。点击返回 Obsidian。", () => {});
+        new Notice("已发送测试通知。");
       });
     }
 
@@ -1472,15 +1481,15 @@ class DiaryReminderSettingTab extends PluginSettingTab {
     containerEl.empty();
     containerEl.addClass("dr-settings");
 
-    containerEl.createEl("h2", { text: "Diary Reminder · 定时打卡与总结反思提醒" });
+    containerEl.createEl("h2", { text: "日记提醒" });
     containerEl.createEl("p", {
-      text: "自动结合你的日记多模块结构检测真实完成度：未完成时按自定义时间提醒，已完成则自动静默。",
+      text: "选择提醒时间和要检查的记录。已完成的事项可以自动跳过。",
       cls: "dr-settings-desc"
     });
 
     new Setting(containerEl)
-      .setName("仅在事项未完成时提醒（防警报疲劳）")
-      .setDesc("到点时自动读取对应日记/模块；若已经填写反思或打完卡，则静默跳过不弹窗。")
+      .setName("仅提醒未完成的事项")
+      .setDesc("到点时检查日记和相关记录。如果都已完成，就不再弹窗。")
       .addToggle(t => t
         .setValue(this.plugin.settings.onlyRemindWhenIncomplete)
         .onChange(async v => {
@@ -1490,7 +1499,7 @@ class DiaryReminderSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName("启用 Windows 桌面通知")
-      .setDesc("当 Obsidian 在后台最小化或你正在使用其他软件时，通过系统右下角横幅提醒。")
+      .setDesc("在其他应用中工作时，也能收到系统通知。")
       .addToggle(t => t
         .setValue(this.plugin.settings.showDesktopNotification)
         .onChange(async v => {
@@ -1503,7 +1512,7 @@ class DiaryReminderSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName("启用轻柔提示音")
-      .setDesc("弹窗提醒时播放柔和的双音风铃提示音（纯本地合成，无需外部音频）。")
+      .setDesc("弹窗出现时播放两声轻柔的提示音。")
       .addToggle(t => t
         .setValue(this.plugin.settings.playChime)
         .onChange(async v => {
@@ -1511,13 +1520,13 @@ class DiaryReminderSettingTab extends PluginSettingTab {
           await this.plugin.savePluginData();
         }))
       .addButton(b => b
-        .setButtonText("立即测试提醒弹窗")
+        .setButtonText("测试提醒")
         .setCta()
         .onClick(() => this.plugin.triggerTestReminder()));
 
     new Setting(containerEl)
-      .setName("休眠 / 晚开软件补检窗口（分钟）")
-      .setDesc("若设定时间点刚好电脑休眠或 Obsidian 未启动，在该分钟数内打开软件仍会补检一次。")
+      .setName("错过提醒后的补查时限（分钟）")
+      .setDesc("若提醒时电脑正在休眠或 Obsidian 未启动，在这段时间内重新打开仍会检查一次。")
       .addText(text => text
         .setValue(String(this.plugin.settings.missedGraceMinutes))
         .onChange(async v => {
@@ -1540,8 +1549,8 @@ class DiaryReminderSettingTab extends PluginSettingTab {
 
     // Rules Section
     const rulesHead = containerEl.createDiv("dr-settings-section-head");
-    rulesHead.createEl("h3", { text: "定时提醒规则配置（可随时改时间、增删规则）" });
-    const addRuleBtn = rulesHead.createEl("button", { text: "+ 新增定时规则", cls: "mod-cta" });
+    rulesHead.createEl("h3", { text: "提醒规则" });
+    const addRuleBtn = rulesHead.createEl("button", { text: "+ 添加提醒", cls: "mod-cta" });
     addRuleBtn.type = "button";
     addRuleBtn.addEventListener("click", async () => {
       this.plugin.settings.rules.push({
@@ -1618,7 +1627,7 @@ class DiaryReminderSettingTab extends PluginSettingTab {
       const freqSel = freqRow.createEl("select", { cls: "dr-rule-select" });
       for (const [val, label] of [
         ["daily", "每天"],
-        ["weekdays", "仅工作日（周一~五）"],
+        ["weekdays", "周一至周五"],
         ["weekends", "仅周末"],
         ["weekly", "指定星期几"],
         ["quarter_end", "季末最后 N 天"],
@@ -1659,7 +1668,7 @@ class DiaryReminderSettingTab extends PluginSettingTab {
       const forceLbl = freqRow.createEl("label", { cls: "dr-force-toggle" });
       const forceCb = forceLbl.createEl("input", { attr: { type: "checkbox" } });
       forceCb.checked = Boolean(rule.forceNotify);
-      forceLbl.createSpan({ text: "忽略已完成直接强制提醒" });
+      forceLbl.createSpan({ text: "已完成也提醒" });
       forceCb.addEventListener("change", async () => {
         rule.forceNotify = forceCb.checked;
         await this.plugin.savePluginData();
@@ -1687,7 +1696,7 @@ class DiaryReminderSettingTab extends PluginSettingTab {
       if (rule.checks.includes("custom")) {
         const customRow = card.createDiv("dr-rule-row");
         customRow.createSpan({ text: "备注：", cls: "dr-rule-label" });
-        const noteIn = customRow.createEl("input", { cls: "dr-rule-note-input", attr: { type: "text", value: rule.customNote || "", placeholder: "自定义提醒文字（如：准备明天实验 U 盘）" } });
+        const noteIn = customRow.createEl("input", { cls: "dr-rule-note-input", attr: { type: "text", value: rule.customNote || "", placeholder: "例如：准备明天的会议资料" } });
         noteIn.addEventListener("change", async () => {
           rule.customNote = noteIn.value;
           await this.plugin.savePluginData();
@@ -1696,8 +1705,8 @@ class DiaryReminderSettingTab extends PluginSettingTab {
     });
 
     new Setting(containerEl)
-      .setName("恢复预设默认规则")
-      .setDesc("若想重置回初始的早/晚打卡、反思与周/季/年复盘规则，可点击右侧恢复。")
+      .setName("恢复默认提醒")
+      .setDesc("用默认规则替换现有的提醒规则，包括你自己添加的规则。")
       .addButton(b => b
         .setButtonText("恢复默认规则")
         .onClick(async () => {
@@ -1705,19 +1714,19 @@ class DiaryReminderSettingTab extends PluginSettingTab {
           await this.plugin.savePluginData();
           await this.plugin.refreshStatusBar();
           this.display();
-          new Notice("已恢复预设定时规则");
+          new Notice("已恢复默认提醒规则。");
         }));
 
     // Windows External Watchdog Section
-    containerEl.createEl("h3", { text: "Windows 后台保底唤醒（可选 · 解决完全关闭 Obsidian 时的提醒）" });
+    containerEl.createEl("h3", { text: "Windows 后台提醒（可选）" });
     containerEl.createEl("p", {
-      text: "当 Obsidian 被完全关闭时，可通过 Windows 任务计划程序每天定时运行纯只读检查脚本（windows-watchdog.ps1），若当日反思或工作/运动仍未完成，则发送系统通知并一键唤醒 Obsidian。",
+      text: "注册后，Windows 每天会运行只读检查脚本。即使 Obsidian 已关闭，若反思、工作或运动记录未完成，仍会收到桌面通知。",
       cls: "dr-settings-desc"
     });
 
     new Setting(containerEl)
-      .setName("Windows 外部保底检查时刻")
-      .setDesc(`任务名：${TASK_NAME}`)
+      .setName("每天检查时间")
+      .setDesc(`按 24 小时制填写，例如 21:50。`)
       .addText(text => text
         .setValue(this.plugin.settings.windowsTaskTime || "21:50")
         .onChange(async v => {
@@ -1727,7 +1736,7 @@ class DiaryReminderSettingTab extends PluginSettingTab {
           }
         }))
       .addButton(b => b
-        .setButtonText("一键注册系统定时任务")
+        .setButtonText("注册定时任务")
         .setCta()
         .onClick(() => this.plugin.runWindowsTaskAction("install")))
       .addButton(b => b

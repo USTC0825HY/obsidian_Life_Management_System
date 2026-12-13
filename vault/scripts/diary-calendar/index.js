@@ -12,6 +12,7 @@ const paths = {
   memo: "scripts/diary-memo/data.js",
   period: "scripts/diary-period/model.js",
   shared: "scripts/diary-shared/config.js",
+  links: "scripts/diary-shared/task-links.js",
   settings: "日记/配置/diary-config.json"
 };
 let loaded;
@@ -152,20 +153,27 @@ async function readCounters(date, sources, { plan, tasks, period }, details) {
     try {
       const body = await vault.cachedRead(source.file);
       const layout = source.weekday ? "legacy" : plan.dailyLayout(source.file, body);
+      const periods = layout === "plan-v2" ? plan.parseSchedule(body).periods : [];
       if (layout === "plan-v2") {
         counts.reflection ||= !!plan.parseReflection(body);
-        for (const row of plan.parseSchedule(body).periods) {
+        for (const row of periods) {
           counts.planCount += row.plan.length;
           counts.actualCount += row.actual.length;
-          if (details) details.schedule.push({
-            period: row.period, plan: row.plan.map(item => item.text), actual: row.actual.map(item => item.text)
-          });
         }
       } else {
         counts.reflection ||= !!period.legacyDay(date, body).reflection?.trim();
       }
-      for (const task of tasks.parse(source, body, layout, stamp(source.file))) {
-        if (details) details.taskTitles.push("[" + tasks.markFromStatus(task.status) + "] " + task.label);
+      // Only the selected date needs attachment metadata. A block ID is
+      // local to its source file, and an ambiguous ID must never cross-link.
+      const byId = details ? new Map() : null;
+      if (!tasks) counts.error = true;
+      for (const task of tasks?.parse(source, body, layout, stamp(source.file)) || []) {
+        if (details) {
+          details.taskTitles.push("[" + tasks.markFromStatus(task.status) + "] " + task.label);
+          const ref = task.links?.length ? { sourcePath: task.path, links: task.links } : null;
+          details.taskLinks.push(ref);
+          if (task.taskId) byId.set(task.taskId, byId.has(task.taskId) ? null : ref);
+        }
         if (task.canceled) {
           counts.skipped++;
           continue;
@@ -174,6 +182,13 @@ async function readCounters(date, sources, { plan, tasks, period }, details) {
         if (task.completed) counts.done++;
         else if (task.partial) counts.partial++;
         else counts.pending++;
+      }
+      if (details) {
+        const fromTask = item => byId.get(item.sourceTaskId) || null;
+        for (const row of periods) details.schedule.push({
+          period: row.period, plan: row.plan.map(item => item.text), actual: row.actual.map(item => item.text),
+          planLinks: row.plan.map(fromTask), actualLinks: row.actual.map(fromTask)
+        });
       }
     } catch (_) {
       counts.error = true;
@@ -243,7 +258,7 @@ function describeModules(date, plan, day) {
 }
 
 async function getDayDetails(date) {
-  const result = { taskTitles: [], schedule: [], modules: [] };
+  const result = { taskTitles: [], taskLinks: [], linkCount: 0, schedule: [], modules: [] };
   const engines = await dependencies();
   const { plan } = engines;
   if (!plan || !plan.validDate(date)) return { ...result, error: true };
@@ -252,6 +267,8 @@ async function getDayDetails(date) {
   const sources = selectSources([date], engines).get(date);
   const counts = await readCounters(date, sources, engines, result);
   if (counts.error) result.error = true;
+  const links = app[Symbol.for("diaryos.diary.taskLinks.v1")];
+  if (links?.unique) result.linkCount = links.unique(result.taskLinks.flatMap(ref => ref?.links || [])).length;
   try {
     const day = await plan.readDay(date, { finance: false, tasks: false });
     result.modules = describeModules(date, plan, day);

@@ -281,7 +281,7 @@ body .workspace-leaf-content[data-type="markdown"] .markdown-preview-view {
   }
 }
 
-/* Diary & Memo OS · 长文标题、引文和表格，阅读与编辑共用标题色 */
+/* Here & Yonder · 长文标题、引文和表格，阅读与编辑共用标题色 */
 @media screen {
   body[data-hu-theme] .markdown-preview-view.article-note :is(h1, h2, h3, h4),
   body[data-hu-theme] .markdown-source-view.mod-cm6.article-note :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4) {

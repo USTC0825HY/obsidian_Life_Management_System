@@ -1,4 +1,4 @@
-/* Quick Memo Workbench (Qingci Ink) */
+/* Here·Yonder Memo Workbench (Qingci Ink) */
 .dm-workbench {
   --dm-accent: var(--qi-accent, #2f6954);
   --dm-accent-hover: var(--qi-accent-hover, #245440);
@@ -850,7 +850,7 @@ button.diary-mgr-pill-act.is-danger:hover { color: var(--hu-danger, var(--dm-dan
   color: var(--dm-ink);
 }
 
-/* HY Theme · 随心记。弹窗、侧栏和周期页上的快捷按钮不一定在 .dm-workbench 内。 */
+/* Here·Yonder Theme · 随心记。弹窗、侧栏和周期页上的快捷按钮不一定在 .dm-workbench 内。 */
 body[data-hu-theme] {
   --dm-accent: var(--hu-accent);
   --dm-accent-hover: var(--hu-accent-hover);

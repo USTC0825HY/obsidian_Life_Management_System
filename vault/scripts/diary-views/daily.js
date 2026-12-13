@@ -283,13 +283,13 @@ const parseWorkTime = (text) => {
   const completedSegments = rows.filter(row => row.isClosed).length;
   const draftCount = rows.filter(row => row.isDraft).length;
   const activeConflictCount = Math.max(0, activeRows.length - 1);
-  const status = active ? `进行中：${active.period}` : (completedSegments ? "已收工" : "待打卡");
+  const status = active ? `进行中：${active.period}` : (completedSegments ? "已收工" : "未开始");
   return { rows, periodTotals, periodSegments, totalMinutes, firstStart, lastEnd, active, activeConflictCount, segmentCount: effectiveRows.length, completedSegments, draftCount, allRowCount: rows.length, status };
 };
 const summary = ((body) => memo("dca73dd0bbbe67ff:parseWorkTime", body, () => parseWorkTime(body)))(text);
 const cards = [
   ["工作状态", summary.status, summary.active ? `${summary.active.start} 开始` : (summary.segmentCount ? "今日闭合时段已统计" : "先开始一个工作时段"), summary.active ? "warn" : (summary.segmentCount ? "ok" : "muted")],
-  ["上班时间", summary.firstStart || "未记录", summary.firstStart ? "当天首条开始时间" : "尚未打卡", summary.firstStart ? "ok" : "muted"],
+  ["上班时间", summary.firstStart || "未记录", summary.firstStart ? "当天首条开始时间" : "暂无开始时间", summary.firstStart ? "ok" : "muted"],
   ["下班时间", summary.lastEnd || (summary.active ? "进行中" : "未记录"), summary.lastEnd ? "当天最后一条结束时间" : (summary.active ? "有进行中的时段" : "尚未收工"), summary.lastEnd ? "ok" : (summary.active ? "warn" : "muted")],
   ["上午工时", formatWorkMinutes(summary.periodTotals["上午"] || 0), `闭合 ${Number(summary.periodSegments["上午"] || 0)} 段`, (summary.periodTotals["上午"] || 0) > 0 ? "ok" : "muted"],
   ["下午工时", formatWorkMinutes(summary.periodTotals["下午"] || 0), `闭合 ${Number(summary.periodSegments["下午"] || 0)} 段`, (summary.periodTotals["下午"] || 0) > 0 ? "ok" : "muted"],

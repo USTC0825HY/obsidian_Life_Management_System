@@ -40,11 +40,11 @@ const RIBBON_ICON_OPTIONS = {
 };
 
 const OPEN_MODE_OPTIONS = {
-  tab: "主窗口标签页（宽屏推荐，已打开则直接跳转）",
-  right: "右侧边栏（看笔记时对照速记）",
-  left: "左侧边栏（直接嵌在左侧栏区）",
-  modal: "极速悬浮弹窗（写完回车即走）",
-  note: "原始 Markdown 工作台文档"
+  tab: "主窗口标签页",
+  right: "右侧栏",
+  left: "左侧栏",
+  modal: "快速记录",
+  note: "随心记工作台文档"
 };
 
 function notify(msg) {
@@ -70,7 +70,7 @@ class QuickCaptureModal extends Modal {
     contentEl.addClass("quick-memo-modal");
 
     const header = contentEl.createDiv({ cls: "qm-modal-head" });
-    header.createEl("h3", { text: "⚡ 极速随心记" });
+    header.createEl("h3", { text: "快速记录" });
     header.createSpan({
       cls: "qm-modal-sub",
       text: `写入 ${this.memoApi.STREAM_DIR}/${this.memoApi.nowParts().monthKey}.md`
@@ -80,7 +80,7 @@ class QuickCaptureModal extends Modal {
       cls: "qm-modal-textarea",
       attr: {
         rows: "5",
-        placeholder: "此刻想到什么？支持多段、网页标题+链接或语音转写长文本自动整理（Ctrl+Enter 立即记录）"
+        placeholder: "记下想法，或粘贴标题和链接。按 Ctrl / Cmd + Enter 保存。"
       }
     });
     textarea.value = this.draftText;
@@ -113,7 +113,7 @@ class QuickCaptureModal extends Modal {
 
       const customIn = tagWrap.createEl("input", {
         cls: "dm-mini-input",
-        attr: { type: "text", placeholder: "+ 自定义标签回车（永久保存）" }
+        attr: { type: "text", placeholder: "输入标签，按回车添加" }
       });
       customIn.value = this.customTag;
       customIn.addEventListener("input", () => {
@@ -170,7 +170,7 @@ class QuickCaptureModal extends Modal {
 
     const foot = contentEl.createDiv({ cls: "qm-modal-foot" });
     const openFullBtn = foot.createEl("button", {
-      text: "展开完整工作台 ↗",
+      text: "打开随心记",
       cls: "dm-ghost-btn",
       attr: { type: "button" }
     });
@@ -205,7 +205,7 @@ class QuickCaptureModal extends Modal {
       try {
         await this.memoApi.addMemo({ content: text, tags: this.selectedTags });
         this.plugin.broadcastUpdate();
-        notify("已记入随心记灵感流 ✓");
+        notify("随心记已保存");
         if (keepOpen) {
           this.draftText = "";
           textarea.value = "";
@@ -252,7 +252,9 @@ class QuickMemoView extends ItemView {
   }
 
   getDisplayText() {
-    return "随心记工作台";
+    const root = this.app?.workspace?.rootSplit;
+    const full = !obsidian.Platform?.isMobile && root && this.leaf?.getRoot?.() === root;
+    return (full && this.plugin?.manifest?.name) || "随心记";
   }
 
   getIcon() {
@@ -266,27 +268,27 @@ class QuickMemoView extends ItemView {
 
     const topBar = contentEl.createDiv({ cls: "qm-topbar" });
     const titleBox = topBar.createDiv({ cls: "qm-topbar-title" });
-    titleBox.createSpan({ text: "随心记 · Quick Memo", cls: "qm-topbar-name" });
-    titleBox.createSpan({ text: "点开即写 · 延伸 · 升格 · 成稿", cls: "qm-topbar-sub" });
+    titleBox.createSpan({ text: "随心记", cls: "qm-topbar-name" });
+    titleBox.createSpan({ text: "记录、追记和整理想法", cls: "qm-topbar-sub" });
 
     const btnGroup = topBar.createDiv({ cls: "qm-topbar-actions" });
 
     const captureBtn = btnGroup.createEl("button", {
-      text: "⚡ 弹窗速记",
+      text: "快速记录",
       cls: "qm-mini-btn",
-      attr: { type: "button", title: "弹出极速输入框" }
+      attr: { type: "button", title: "快速记录" }
     });
     captureBtn.addEventListener("click", () => this.plugin.openQuickCaptureModal());
 
     const streamBtn = btnGroup.createEl("button", {
-      text: "📅 当月流",
+      text: "本月随心记",
       cls: "qm-mini-btn",
-      attr: { type: "button", title: "打开本月随心记流 Markdown 文件" }
+      attr: { type: "button", title: "打开本月随心记" }
     });
     streamBtn.addEventListener("click", () => this.plugin.openCurrentStreamNote());
 
     const docBtn = btnGroup.createEl("button", {
-      text: "📄 文档版",
+      text: "文档版",
       cls: "qm-mini-btn",
       attr: { type: "button", title: "打开 00_随心记工作台.md" }
     });
@@ -295,7 +297,7 @@ class QuickMemoView extends ItemView {
     const refreshBtn = btnGroup.createEl("button", {
       text: "↻ 刷新",
       cls: "qm-mini-btn",
-      attr: { type: "button", title: "重新读取最新随心记流" }
+      attr: { type: "button", title: "重新读取随心记" }
     });
     refreshBtn.addEventListener("click", () => this.renderWorkbench(true));
 
@@ -387,11 +389,11 @@ class QuickMemoSettingTab extends PluginSettingTab {
   display() {
     const { containerEl } = this;
     containerEl.empty();
-    containerEl.createEl("h2", { text: "随心记 Quick Memo 设置" });
+    containerEl.createEl("h2", { text: "随心记设置" });
 
     new Setting(containerEl)
-      .setName("点击左侧边栏图标时如何打开")
-      .setDesc("推荐「主窗口标签页」或「右侧边栏」；如果只想写完就走，可选「极速悬浮弹窗」。")
+      .setName("默认打开方式")
+      .setDesc("点击侧栏图标时，可以打开标签页、侧栏或快速记录窗口。")
       .addDropdown(dd => {
         for (const [k, label] of Object.entries(OPEN_MODE_OPTIONS)) {
           dd.addOption(k, label);
@@ -404,8 +406,8 @@ class QuickMemoSettingTab extends PluginSettingTab {
       });
 
     new Setting(containerEl)
-      .setName("左侧边栏图标样式")
-      .setDesc("更改后重新加载 Obsidian 即可在左侧功能栏生效。")
+      .setName("侧栏图标")
+      .setDesc("重新加载插件后生效。")
       .addDropdown(dd => {
         for (const [k, label] of Object.entries(RIBBON_ICON_OPTIONS)) {
           dd.addOption(k, label);
@@ -418,8 +420,8 @@ class QuickMemoSettingTab extends PluginSettingTab {
       });
 
     new Setting(containerEl)
-      .setName("额外显示一个「极速弹窗速记」左边栏按钮")
-      .setDesc("开启后会在左侧边栏多放一个闪念弹窗专用小图标（更改后重载生效）。")
+      .setName("在侧栏显示快速记录按钮")
+      .setDesc("增加一个直接打开快速记录窗口的按钮。重新加载插件后生效。")
       .addToggle(t => {
         t.setValue(Boolean(this.plugin.settings.showCaptureRibbon));
         t.onChange(async value => {
@@ -429,8 +431,8 @@ class QuickMemoSettingTab extends PluginSettingTab {
       });
 
     new Setting(containerEl)
-      .setName("打开工作台时自动聚焦输入框")
-      .setDesc("点击图标或使用快捷键打开后，光标直接落在随心记文本框里，立刻可打字。")
+      .setName("打开随心记时自动定位到输入框")
+      .setDesc("打开后可以直接输入文字。")
       .addToggle(t => {
         t.setValue(this.plugin.settings.focusInputOnOpen !== false);
         t.onChange(async value => {
@@ -440,12 +442,12 @@ class QuickMemoSettingTab extends PluginSettingTab {
       });
 
     new Setting(containerEl)
-      .setName("快速打开测试")
-      .setDesc("立即测试不同位置的随心记打开效果。")
-      .addButton(b => b.setButtonText("主标签页打开").onClick(() => this.plugin.openWorkbenchView("tab")))
-      .addButton(b => b.setButtonText("右侧边栏打开").onClick(() => this.plugin.openWorkbenchView("right")))
-      .addButton(b => b.setButtonText("左侧边栏打开").onClick(() => this.plugin.openWorkbenchView("left")))
-      .addButton(b => b.setButtonText("极速弹窗").setCta().onClick(() => this.plugin.openQuickCaptureModal()));
+      .setName("试用打开方式")
+      .setDesc("选择一个位置查看效果。")
+      .addButton(b => b.setButtonText("主窗口标签页").onClick(() => this.plugin.openWorkbenchView("tab")))
+      .addButton(b => b.setButtonText("右侧栏打开").onClick(() => this.plugin.openWorkbenchView("right")))
+      .addButton(b => b.setButtonText("左侧栏打开").onClick(() => this.plugin.openWorkbenchView("left")))
+      .addButton(b => b.setButtonText("快速记录").setCta().onClick(() => this.plugin.openQuickCaptureModal()));
   }
 }
 
@@ -457,46 +459,46 @@ class QuickMemoPlugin extends Plugin {
 
     this.addRibbonIcon(
       this.settings.ribbonIcon || "feather",
-      "随心记工作台（点击立即开启）",
+      "随心记",
       () => this.executeDefaultOpen()
     );
 
     if (this.settings.showCaptureRibbon) {
       this.addRibbonIcon(
         "message-square-plus",
-        "极速随心记弹窗",
+        "快速记录",
         () => this.openQuickCaptureModal()
       );
     }
 
     this.addCommand({
       id: "open-quick-memo-default",
-      name: "打开随心记工作台（按默认配置）",
+      name: "打开随心记",
       callback: () => this.executeDefaultOpen()
     });
     this.addCommand({
       id: "open-quick-memo-tab",
-      name: "随心记：在主窗口标签页打开",
+      name: "在主窗口标签页打开",
       callback: () => this.openWorkbenchView("tab")
     });
     this.addCommand({
       id: "open-quick-memo-right",
-      name: "随心记：在右侧边栏打开",
+      name: "在右侧栏打开",
       callback: () => this.openWorkbenchView("right")
     });
     this.addCommand({
       id: "open-quick-memo-left",
-      name: "随心记：在左侧边栏打开",
+      name: "在左侧栏打开",
       callback: () => this.openWorkbenchView("left")
     });
     this.addCommand({
       id: "open-quick-memo-capture",
-      name: "随心记：打开极速输入弹窗",
+      name: "快速记录",
       callback: () => this.openQuickCaptureModal()
     });
     this.addCommand({
       id: "open-quick-memo-stream",
-      name: "随心记：打开当月灵感流文件",
+      name: "打开本月随心记",
       callback: () => this.openCurrentStreamNote()
     });
 
@@ -609,7 +611,7 @@ class QuickMemoPlugin extends Plugin {
       const { memoApi } = await this.loadWorkbenchScripts();
       new QuickCaptureModal(this.app, this, memoApi).open();
     } catch (err) {
-      notify("打开随心记弹窗失败：" + (err?.message || err));
+      notify("无法打开快速记录窗口：" + (err?.message || err));
     }
   }
 
@@ -634,7 +636,7 @@ class QuickMemoPlugin extends Plugin {
       }
       if (file) await this.app.workspace.getLeaf(false).openFile(file);
     } catch (err) {
-      notify("打开当月灵感流失败：" + (err?.message || err));
+      notify("无法打开本月随心记：" + (err?.message || err));
     }
   }
 }
