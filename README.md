@@ -1,6 +1,6 @@
 [![Here & Yonder · 寰宇，落笔记朝夕，举目望星河。](docs/images/here-yonder-cover.png)](docs/images/here-yonder-cover.png)
 
-**[下载空白起步版](https://github.com/USTC0825HY/obsidian_Life_Management_System/raw/refs/heads/master/Here-and-Yonder-Clean-v1.0.zip)**　·　**[下载示例体验版](https://github.com/USTC0825HY/obsidian_Life_Management_System/raw/refs/heads/master/Here-and-Yonder-Demo-v1.0.zip)**　·　[自定义首页](#自定义首页)　·　[安装说明](#安装与迁移)　·　[11 套主题](#11-套主题实拍)　·　[常见问题](#常见问题)
+**[下载空白起步版](https://github.com/USTC0825HY/obsidian_Life_Management_System/releases/download/v1.0.0/Here-and-Yonder-Clean-v1.0.zip)**　·　**[下载示例体验版](https://github.com/USTC0825HY/obsidian_Life_Management_System/releases/download/v1.0.0/Here-and-Yonder-Demo-v1.0.zip)**　·　[自定义首页](#自定义首页)　·　[安装说明](#安装与迁移)　·　[11 套主题](#11-套主题实拍)　·　[常见问题](#常见问题)
 
 自己开始记，选**空白版**。想先看看待办、日程和随心记怎么用，选**体验版**。解压后用 Obsidian 打开里面的 `vault` 文件夹。
 
