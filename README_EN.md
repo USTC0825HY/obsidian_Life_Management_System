@@ -18,9 +18,7 @@ Both downloads contain the same tools. The demo adds fictional entries to explor
 
 In the demo, choose **训练示例** (training example), then **运动** (exercise). Open the training plan next to the task. The link at the bottom takes you to that day's journal. Return to Home to review the week or collect writing ideas. The full journal view requires [Dataview setup](docs/getting-started/installation.md).
 
-The clips show the previous header. The steps are unchanged.
-
-![From Home to a workout plan, the daily schedule, a weekly review and the writing dashboard](docs/demos/overview.gif)
+![Between Earth and Moon in dark mode. From Home to a workout plan, the daily schedule, a weekly review and the writing dashboard](docs/demos/overview.gif)
 
 [Follow the demo step by step](docs/getting-started/first-use.md) · [Dashboards](#make-home-your-own) · [Themes](#eleven-themes) · [Help](#common-questions)
 

@@ -20,9 +20,7 @@
 
 首页可以直接用。要看动图里的完整日记，先[安装 Dataview](docs/getting-started/installation.md)。
 
-动图录自上一版，首页题签以本页新版截图为准。操作步骤相同。
-
-![从首页打开训练计划，查看当天日程、本周复盘和创作页](docs/demos/overview.gif)
+![「地月之间」深色主题实录，从首页打开训练计划，查看当天日程、本周复盘和创作页](docs/demos/overview.gif)
 
 [跟着示例操作](docs/getting-started/first-use.md) · [自定义首页](#自定义首页) · [11 套主题](#11-套主题实拍) · [常见问题](#常见问题)
 
